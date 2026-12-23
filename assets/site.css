@@ -31,7 +31,10 @@ input,textarea,select{font:inherit;color:inherit}
 
 /* Wordmark */
 .wordmark{display:flex;align-items:center;gap:8px;text-decoration:none}
-.wordmark .mark{width:24px;height:24px;border-radius:7px;background:var(--amber);color:var(--amber-ink);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
+/* Logo mark: the existing sarf.space logo (logo-sarf.webp / .png), shown in a circle as on the live site */
+.wordmark .mark{width:30px;height:30px;border-radius:50%;overflow:hidden;background:#111;display:inline-flex;align-items:center;justify-content:center;flex:none;box-shadow:0 0 16px rgba(245,168,0,.35)}
+.wordmark .mark picture{display:contents}
+.wordmark .mark img{width:110%;height:110%;object-fit:cover}
 .wordmark .name{font-weight:700;font-size:18px;color:var(--cream)}
 
 /* Type helpers */
