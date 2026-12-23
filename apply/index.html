@@ -516,6 +516,7 @@ body{min-height:100vh;position:relative;overflow-x:hidden}
     var v = V[id]();
     var p = $('progress'); p.innerHTML = '';
     if(!v.noProgress){ for(var i = 1; i <= 8; i++){ var s = document.createElement('span'); if(i <= v.step) s.className = 'on'; p.appendChild(s); } }
+    if(['AF01','AF02','AF15','AF03','AF04','AF05','AF06','AF06A','AF06C'].indexOf(id) < 0) S.account = true;
     var nr = $('nav-right');
     var inAccount = S.account && ['AF01','AF02','AF15','AF03','AF04','AF05','AF06','AF06A'].indexOf(id) < 0;
     nr.textContent = inAccount ? 'Your account' : 'Sign in';
