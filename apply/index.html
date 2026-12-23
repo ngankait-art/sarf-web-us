@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Sarf | Apply (design preview)</title>
+<meta name="description" content="Design preview of the Sarf application flow. Nothing entered on this page is sent or saved.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/png" sizes="64x64" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+body{min-height:100vh;position:relative;overflow-x:hidden}
+.glow{position:absolute;left:min(900px,62vw);top:-260px;width:700px;height:700px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(245,168,0,.20) 0%,rgba(245,168,0,.06) 42%,rgba(245,168,0,0) 70%);z-index:0}
+.preview-banner{position:relative;z-index:5;background:var(--chip);color:var(--cream);font-size:12px;text-align:center;padding:8px 16px}
+.preview-banner b{color:var(--amber)}
+.topbar{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:28px 64px 20px}
+.progress{position:relative;z-index:2;display:flex;gap:4px;padding:0 64px}
+.progress span{flex:1;height:4px;border-radius:2px;background:var(--track);transition:background .3s}
+.progress span.on{background:var(--amber)}
+.body{position:relative;z-index:2;display:flex;justify-content:center;gap:120px;padding:72px 64px 120px}
+.body.wide{gap:80px}
+.intro{width:480px;flex:none;display:flex;flex-direction:column;gap:18px}
+.body.wide .intro{width:380px}
+.intro .h-display{font-size:52px;line-height:58px}
+.body.wide .intro .h-display{font-size:44px;line-height:50px}
+.intro .sub{font-size:17px;line-height:26px;color:var(--muted)}
+.content{width:560px;flex:none;display:flex;flex-direction:column;gap:16px}
+.body.wide .content{width:800px}
+.foot-note{font-size:12px;line-height:17px;color:var(--muted);text-align:center}
+.notice{border-radius:14px;padding:17px;border:1px solid}
+.notice.warn{background:rgba(245,168,0,.08);border-color:rgba(245,168,0,.4)}
+.notice.err{background:rgba(239,122,106,.08);border-color:rgba(239,122,106,.4)}
+.notice .t{font-weight:600;font-size:15px;margin-bottom:6px}
+.notice .d{font-size:14px;line-height:19px;color:var(--muted)}
+
+/* Choice list */
+.choices{display:flex;flex-direction:column;gap:10px}
+.choice{display:flex;align-items:center;gap:14px;padding:18px;border-radius:14px;background:var(--surface);border:1px solid var(--border);cursor:pointer;text-align:left;font-size:15px;font-weight:500;transition:border-color .15s,background .15s}
+.choice:hover{background:var(--surface-2)}
+.choice .dot{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--track);flex:none;display:grid;place-content:center}
+.choice[aria-checked="true"]{border-color:var(--amber);background:rgba(245,168,0,.06)}
+.choice[aria-checked="true"] .dot{border-color:var(--amber)}
+.choice[aria-checked="true"] .dot::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--amber)}
+
+/* Amount chips */
+.amounts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.amt{padding:20px 0;border-radius:14px;background:var(--surface);border:1px solid var(--border);font-size:20px;font-weight:700;text-align:center;transition:border-color .15s,background .15s}
+.amt:hover{background:var(--surface-2)}
+.amt[aria-pressed="true"]{border-color:var(--amber);background:rgba(245,168,0,.08);color:var(--amber)}
+.money-input{position:relative}
+.money-input span{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.money-input .input{padding-left:28px}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}
+.form{display:flex;flex-direction:column;gap:16px}
+
+/* OTP */
+.otp{display:flex;gap:10px}
+.otp input{width:100%;height:64px;text-align:center;font-size:24px;font-weight:700;border-radius:12px;background:var(--surface);border:1px solid var(--border);outline:none;color:var(--cream)}
+.otp input:focus{border-color:var(--amber)}
+
+/* Loaders */
+.loader{display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding:8px 0}
+.spinner{width:44px;height:44px;border-radius:50%;border:3px solid var(--track);border-top-color:var(--amber);animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.checklist{display:flex;flex-direction:column}
+.ck{display:flex;align-items:center;gap:14px;padding:16px 14px;font-size:15px;color:var(--muted);transition:color .3s}
+.ck + .ck{border-top:1px solid var(--border)}
+.ck .st{width:24px;height:24px;border-radius:50%;border:2px solid var(--track);flex:none;display:grid;place-content:center}
+.ck.active{color:var(--cream)}
+.ck.active .st{border-color:var(--track);border-top-color:var(--amber);animation:spin .9s linear infinite}
+.ck.done{color:var(--cream)}
+.ck.done .st{background:var(--amber);border-color:var(--amber);color:var(--amber-ink)}
+.ck.done .st svg{width:14px;height:14px}
+
+/* Steps list (AF07) */
+.nsteps{display:flex;flex-direction:column}
+.nstep{display:flex;gap:14px;padding:16px 14px}
+.nstep + .nstep{border-top:1px solid var(--border)}
+.nstep .n{width:32px;height:32px;border-radius:9px;background:var(--chip);color:var(--amber);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;flex:none}
+.nstep .t1{font-weight:600}
+.nstep .t2{font-size:13px;color:var(--muted)}
+
+/* Offer options (AF10) */
+.options{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.opt{padding:19px;display:flex;flex-direction:column;gap:14px}
+.opt .ttl{font-size:20px;font-weight:700;line-height:24px}
+.opt .amt-big{font-size:36px;font-weight:700;letter-spacing:-.02em;line-height:1}
+.opt .amt-sub{font-size:13px;color:var(--muted);margin-top:6px}
+.kv{display:flex;flex-direction:column;border-top:1px solid var(--border)}
+.kv div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--border);font-size:13px}
+.kv div span:first-child{color:var(--muted);flex:none}
+.kv div span:last-child{text-align:right}
+
+/* Offer summary */
+.summary{padding:20px}
+.summary .big{font-size:44px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.sline{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid var(--border);font-size:14px}
+.sline .tag{font-size:11px;color:var(--amber);background:var(--chip);border-radius:999px;padding:3px 8px;margin-left:8px}
+.sline.total{font-weight:700;font-size:16px}
+.sched{padding:6px 20px}
+.sched h3{font-size:15px;font-weight:600;padding:14px 0 6px}
+.sched .sline:first-of-type{border-top:0}
+.agreement{height:180px;overflow:auto;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:16px;font-size:13px;color:var(--muted)}
+
+/* Card (AF19) */
+.vcard{width:420px;max-width:100%;aspect-ratio:420/230;border-radius:18px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(135deg,#2a1d00 0%,#120d04 55%,#000 100%);border:1px solid rgba(245,168,0,.35);box-shadow:0 30px 80px rgba(245,168,0,.12)}
+.vcard .top{display:flex;justify-content:space-between;align-items:center}
+.vcard .brand{font-weight:800;font-size:18px;letter-spacing:.08em;color:var(--amber)}
+.vcard .type{font-size:10px;letter-spacing:.12em;color:var(--muted)}
+.vcard .num{font-size:20px;letter-spacing:.12em;font-weight:600}
+.vcard .bot{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.08em;color:var(--muted)}
+.box{padding:17px}
+.wallets{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+/* Toast */
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 16px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:90}
+.toast.show{opacity:1;transform:translateX(-50%)}
+
+/* Preview controls */
+.pc-btn{position:fixed;right:20px;bottom:20px;z-index:60;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:10px 16px;font-size:13px;font-weight:600}
+.pc{position:fixed;right:20px;bottom:70px;z-index:60;width:340px;max-height:70vh;overflow:auto;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px;display:none}
+.pc.open{display:block}
+.pc h4{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:6px 0 8px}
+.pc button.s{display:block;width:100%;text-align:left;padding:7px 8px;border-radius:8px;font-size:13px;color:var(--cream)}
+.pc button.s:hover,.pc button.s.cur{background:var(--surface-2);color:var(--amber)}
+.pc .row2{display:flex;gap:8px;align-items:center;font-size:13px;margin-bottom:8px}
+.pc .row2 .input{padding:8px 10px;font-size:13px}
+
+@media (max-width:1100px){
+  .body,.body.wide{flex-direction:column;align-items:center;gap:32px;padding:48px 24px 96px}
+  .intro,.body.wide .intro,.content,.body.wide .content{width:100%;max-width:640px}
+  .options{grid-template-columns:1fr}
+  .topbar{padding:22px 24px 16px}
+  .progress{padding:0 24px}
+}
+@media (max-width:560px){
+  .intro .h-display,.body.wide .intro .h-display{font-size:36px;line-height:42px}
+  .grid2,.grid3{grid-template-columns:1fr}
+  .amounts{grid-template-columns:repeat(2,1fr)}
+  .otp input{height:54px}
+  .pc{left:12px;right:12px;width:auto}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-coin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.5c-.4-.9-1.3-1.5-2.5-1.5-1.5 0-2.5.8-2.5 2s1 1.7 2.5 2 2.5.8 2.5 2-1 2-2.5 2c-1.2 0-2.1-.6-2.5-1.5M12 6.5v1.5M12 16v1.5"/></symbol>
+    <symbol id="i-bank" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 4l9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"/><path d="M3 20h18"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></symbol>
+  </defs>
+</svg>
+<div class="preview-banner"><b>Design preview.</b> Nothing you enter on this page is sent or saved, and no loan is offered.</div>
+<div class="glow" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="wordmark" href="/" aria-label="Sarf home"><span class="mark">S</span><span class="name">Sarf</span></a>
+  <a class="link-btn" id="nav-right" href="#AF15">Sign in</a>
+</header>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<main class="body" id="screen" aria-live="polite"></main>
+
+<div class="toast" id="toast" role="status"></div>
+
+<button class="pc-btn" id="pc-btn" aria-expanded="false" aria-controls="pc">Preview screens</button>
+<div class="pc" id="pc" role="dialog" aria-label="Preview controls">
+  <h4>Demo data</h4>
+  <div class="row2"><label for="pc-earned" style="flex:1">Earned wages found</label><input class="input" id="pc-earned" type="number" min="0" max="1500" step="50" style="width:110px"></div>
+  <h4>Jump to a screen</h4>
+  <div id="pc-list"></div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ------------------------------------------------------------------
+     Everything stays in this page's memory. No network requests, no
+     storage. Plaid, Pinwheel, SMS and identity checks are simulated.
+     ------------------------------------------------------------------ */
+  var S = {
+    work:'', amount:0, first:'', last:'', email:'', phone:'',
+    earned:1000,          // demo: earned wages "found" by payroll
+    choice:'earned',      // 'earned' | 'extra'
+    account:false
+  };
+  var EXTRA_MAX = 700;    // live site: bridge-loan portion is capped at $700
+  var FEE_EARNED = 10, FEE_EXTRA = 35;   // per Figma AF10
+  var MIN = 200;
+
+  var SCREENS = [
+    ['AF01','Welcome'],['AF03','Employment check'],['AF04','How much do you need'],
+    ['AF05','Contact information'],['AF06','Verify mobile number'],['AF06A','Identity verification'],
+    ['AF06C','Creating your account'],['AF07','What happens next'],['AF08','Connect payroll (Pinwheel)'],
+    ['AF09','Checking your income'],['AF10','Choose borrowing option'],['AF11','Connect bank (Plaid)'],
+    ['AF11B','Checking banking information'],['AF13','Your offer'],['AF13A','Change your amount'],
+    ['AF16','Review and sign'],['AF17','Set up auto pay'],['AF19','Card and funding result'],
+    ['AF02','Daily lending limit reached'],['AF12','No offer'],['AF18','Auto pay needs another try'],
+    ['AF15','Sign in']
+  ];
+
+  var $ = function(id){ return document.getElementById(id); };
+  var screenEl = $('screen'), timers = [];
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function usd(n, cents){ return '$' + n.toLocaleString('en-US', cents ? {minimumFractionDigits:2, maximumFractionDigits:2} : {maximumFractionDigits:2}); }
+  function toast(msg){ var t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(function(){ t.classList.remove('show'); }, 2600); }
+  function later(fn, ms){ timers.push(setTimeout(fn, ms)); }
+  function go(id){ if(location.hash.slice(1) === id) render(id); else location.hash = id; }
+
+  /* Pay dates: next Friday at least 4 days out, then every 14 days */
+  function payDates(n){
+    var d = new Date(); d.setHours(12,0,0,0);
+    d.setDate(d.getDate() + 4);
+    while(d.getDay() !== 5) d.setDate(d.getDate() + 1);
+    var out = [];
+    for(var i = 0; i < n; i++){ var x = new Date(d); x.setDate(d.getDate() + 14*i); out.push(x); }
+    return out;
+  }
+  function fmtDate(d, year){ return d.toLocaleDateString('en-US', year ? {month:'short', day:'numeric', year:'numeric'} : {month:'short', day:'numeric'}); }
+
+  function offer(){
+    var earnedPart = Math.min(S.amount, S.earned);
+    var extra = S.choice === 'extra' ? Math.min(Math.max(S.amount - S.earned, 0), EXTRA_MAX) : 0;
+    var fee = extra > 0 ? FEE_EXTRA : FEE_EARNED;
+    var dates = payDates(4);
+    var pays = [{d:dates[0], amt:earnedPart + fee, next:true}];
+    if(extra > 0){
+      var base = Math.floor(extra / 3 * 100) / 100;
+      var last = Math.round((extra - base*2) * 100) / 100;
+      pays.push({d:dates[1], amt:base}, {d:dates[2], amt:base}, {d:dates[3], amt:last});
+    }
+    return {earned:earnedPart, extra:extra, fee:fee, receive:earnedPart + extra, total:earnedPart + extra + fee, pays:pays};
+  }
+
+  function schedRows(o){
+    return o.pays.map(function(p){
+      return '<div class="sline"><span>' + fmtDate(p.d, true) + (p.next ? ' · Next paycheck' : '') + '</span><b>' + usd(p.amt, !p.next) + '</b></div>';
+    }).join('');
+  }
+
+  function row(icon, t1, t2){ return '<div class="row"><span class="icon-chip"><svg><use href="#i-' + icon + '"/></svg></span><div><div class="t1">' + t1 + '</div><div class="t2">' + t2 + '</div></div></div>'; }
+  var BENEFITS = '<div class="card rows">' +
+    row('coin','Already Earned','Access what you’ve already earned.') +
+    row('bank','Borrowed Extra','Need more? Borrow the rest at 0% interest.') +
+    row('shield','No credit checks','No hard credit pulls. No impact to your score.') +
+    row('bolt','Fast and secure','Get funds quickly and safely to your account.') + '</div>';
+
+  function checklist(items){ return '<div class="card checklist">' + items.map(function(t, i){ return '<div class="ck" data-i="' + i + '"><span class="st"></span><span>' + t + '</span></div>'; }).join('') + '</div>'; }
+  function runChecklist(next){
+    var cks = screenEl.querySelectorAll('.ck'), i = 0;
+    function step(){
+      if(i > 0){ cks[i-1].classList.remove('active'); cks[i-1].classList.add('done'); cks[i-1].querySelector('.st').innerHTML = '<svg><use href="#i-check"/></svg>'; }
+      if(i < cks.length){ cks[i].classList.add('active'); i++; later(step, 900); }
+      else later(next, 600);
+    }
+    step();
+  }
+  function loader(text){ return '<div class="loader"><div class="spinner" aria-hidden="true"></div><p class="lede">' + text + '</p></div>'; }
+
+  /* ---------------- Screens ---------------- */
+  var V = {};
+
+  V.AF01 = function(){ return {step:1, eyebrow:'Getting started', title:'Get up to $1,500 when you need it.', label:'Step 1 of 8',
+    html: BENEFITS + '<button class="btn btn-primary btn-block" data-go="AF03">Let’s get started →</button><p class="foot-note">Takes about 5 minutes. US workers only.</p>'}; };
+
+  V.AF03 = function(){
+    var opts = ['Employee (W-2)','Self-employed or contract worker (1099)','Both','Not currently working'];
+    return {step:1, eyebrow:'Getting started', title:'Which best describes your work?', label:'Step 1 of 8',
+      sub:'Your loan is based on your work income. We\'ll ask you to connect to payroll to verify your employment, earnings and ability to repay.',
+      html:'<div class="choices" role="radiogroup" aria-label="Your work">' + opts.map(function(o){ return '<button class="choice" role="radio" aria-checked="' + (S.work === o) + '" data-work="' + esc(o) + '"><span class="dot"></span>' + o + '</button>'; }).join('') + '</div>' +
+        '<p class="error-text" id="err">Please choose one option.</p><button class="btn btn-primary btn-block" id="cont">Continue</button>',
+      bind:function(){
+        screenEl.querySelectorAll('[data-work]').forEach(function(b){ b.onclick = function(){ S.work = b.getAttribute('data-work'); screenEl.querySelectorAll('[data-work]').forEach(function(x){ x.setAttribute('aria-checked', x === b); }); }; });
+        $('cont').onclick = function(){ if(!S.work){ $('err').style.display = 'block'; return; } go('AF04'); };
+      }};
+  };
+
+  V.AF04 = function(){
+    var preset = [200,500,750,1000,1250,1500];
+    return {step:1, eyebrow:'Getting started', title:'How much do you need today?', sub:'Choose an amount or enter your own.', label:'Step 1 of 8',
+      html:'<div class="amounts">' + preset.map(function(a){ return '<button class="amt" aria-pressed="' + (S.amount === a) + '" data-amt="' + a + '">' + usd(a) + '</button>'; }).join('') + '</div>' +
+        '<div class="field"><label for="own">Enter your own amount</label><div class="money-input"><span>$</span><input class="input" id="own" inputmode="numeric" placeholder="Whole dollars" value="' + (S.amount && preset.indexOf(S.amount) < 0 ? S.amount : '') + '"></div><span class="hint">Min $200 · Max $1,500</span></div>' +
+        '<p class="error-text" id="err">Choose an amount between $200 and $1,500.</p><button class="btn btn-primary btn-block" id="cont">Continue →</button>',
+      bind:function(){
+        var own = $('own');
+        screenEl.querySelectorAll('[data-amt]').forEach(function(b){ b.onclick = function(){ S.amount = +b.getAttribute('data-amt'); own.value = ''; screenEl.querySelectorAll('[data-amt]').forEach(function(x){ x.setAttribute('aria-pressed', x === b); }); }; });
+        own.oninput = function(){ own.value = own.value.replace(/[^0-9]/g,''); S.amount = +own.value || 0; screenEl.querySelectorAll('[data-amt]').forEach(function(x){ x.setAttribute('aria-pressed', false); }); };
+        $('cont').onclick = function(){ if(!(S.amount >= MIN && S.amount <= 1500)){ $('err').style.display = 'block'; return; } go('AF05'); };
+      }};
+  };
+
+  V.AF05 = function(){ return {step:2, eyebrow:'Your information', title:'Nice! Let\'s get your info', label:'Step 2 of 8',
+    html:'<div class="form">' +
+      '<div class="grid2"><div class="field"><label for="fn">Legal first name</label><input class="input" id="fn" autocomplete="given-name" placeholder="First name" value="' + esc(S.first) + '"></div>' +
+      '<div class="field"><label for="ln">Legal last name</label><input class="input" id="ln" autocomplete="family-name" placeholder="Last name" value="' + esc(S.last) + '"></div></div>' +
+      '<span class="hint" style="margin-top:-8px">Enter your legal name as it appears on your government-issued ID.</span>' +
+      '<div class="field"><label for="em">Email address</label><input class="input" id="em" type="email" autocomplete="email" placeholder="you@example.com" value="' + esc(S.email) + '"></div>' +
+      '<div class="field"><label for="ph">US mobile number</label><input class="input" id="ph" type="tel" autocomplete="tel" placeholder="(555) 555-0123" value="' + esc(S.phone) + '"></div>' +
+      '<label class="check"><input type="checkbox" id="terms"><span><span style="font-size:14px">I agree to the Sarf terms.</span><br><span class="hint">Final consent wording pending. <span class="amber">Sarf terms · Privacy Policy · Electronic Communication Consent</span></span></span></label>' +
+      '<label class="check"><input type="checkbox" id="mkt"><span><span style="font-size:14px">I\'d like marketing texts and emails from Sarf.</span><br><span class="hint">Optional.</span></span></label>' +
+      '<p class="error-text" id="err">Fill in every field and agree to the terms to continue.</p>' +
+      '<button class="btn btn-primary btn-block" id="cont">Continue</button></div>',
+    bind:function(){
+      $('cont').onclick = function(){
+        S.first = $('fn').value.trim(); S.last = $('ln').value.trim(); S.email = $('em').value.trim(); S.phone = $('ph').value.trim();
+        var ok = S.first && S.last && S.email.indexOf('@') > 0 && S.phone.replace(/\D/g,'').length >= 10 && $('terms').checked;
+        if(!ok){ $('err').style.display = 'block'; return; }
+        go('AF06');
+      };
+    }}; };
+
+  V.AF06 = function(){
+    var last4 = (S.phone.replace(/\D/g,'').slice(-4)) || '0123';
+    return {step:2, eyebrow:'Your information', title:'Verify your mobile number', sub:'Enter the code we texted to ••• ••• ' + esc(last4) + '.', label:'Step 2 of 8',
+      html:'<div class="otp" role="group" aria-label="Verification code">' + [0,1,2,3,4].map(function(i){ return '<input inputmode="numeric" maxlength="1" aria-label="Digit ' + (i+1) + '">'; }).join('') + '</div>' +
+        '<p class="hint">Your code expires in 15 minutes. In this preview, any 5 digits work.</p>' +
+        '<p class="error-text" id="err">Enter all 5 digits.</p>' +
+        '<button class="btn btn-primary btn-block" id="cont">Verify</button><button class="text-btn" id="resend">Resend code</button>',
+      bind:function(){
+        var ins = screenEl.querySelectorAll('.otp input');
+        ins.forEach(function(inp, i){
+          inp.oninput = function(){ inp.value = inp.value.replace(/\D/g,'').slice(0,1); if(inp.value && ins[i+1]) ins[i+1].focus(); };
+          inp.onkeydown = function(e){ if(e.key === 'Backspace' && !inp.value && ins[i-1]) ins[i-1].focus(); };
+          inp.onpaste = function(e){ var t = (e.clipboardData.getData('text') || '').replace(/\D/g,'').slice(0,5); if(t){ e.preventDefault(); t.split('').forEach(function(c, j){ ins[j].value = c; }); } };
+        });
+        ins[0].focus();
+        $('resend').onclick = function(){ toast('Preview only: no text was sent.'); };
+        $('cont').onclick = function(){ var code = Array.prototype.map.call(ins, function(x){ return x.value; }).join(''); if(code.length < 5){ $('err').style.display = 'block'; return; } go('AF06A'); };
+      }};
+  };
+
+  V.AF06A = function(){
+    var name = (S.first || S.last) ? esc(S.first + ' ' + S.last) : 'Devon Smith';
+    return {step:3, eyebrow:'Verify identity', title:'Let\'s verify your identity', label:'Step 3 of 8',
+      sub:'We use your date of birth and Social Security number to verify your identity and help prevent fraud.',
+      html:'<div class="form">' +
+        '<div class="card" style="padding:14px 16px;display:flex;justify-content:space-between;align-items:center"><div><div class="hint">Legal name</div><div style="font-weight:600">' + name + '</div></div><a class="link-btn" href="#AF05">Edit name</a></div>' +
+        '<div class="grid2"><div class="field"><label for="dob">Date of birth</label><input class="input" id="dob" inputmode="numeric" autocomplete="off" placeholder="MM / DD / YYYY"></div>' +
+        '<div class="field"><label for="ssn">Social Security number</label><input class="input" id="ssn" type="password" inputmode="numeric" autocomplete="off" placeholder="9-digit SSN"><button class="link-btn" type="button" id="showssn" style="text-align:left;font-size:12px">Masked by default. Show SSN.</button></div></div>' +
+        '<div class="field"><label for="st">Street address</label><input class="input" id="st" autocomplete="off" placeholder="Start typing your address"></div>' +
+        '<div class="field"><label for="apt">Apartment / unit (optional)</label><input class="input" id="apt" autocomplete="off" placeholder="Apt / unit"></div>' +
+        '<div class="grid3"><div class="field"><label for="city">City</label><input class="input" id="city" autocomplete="off" placeholder="City"></div>' +
+        '<div class="field"><label for="state">State</label><input class="input" id="state" autocomplete="off" placeholder="State" maxlength="2"></div>' +
+        '<div class="field"><label for="zip">ZIP code</label><input class="input" id="zip" inputmode="numeric" autocomplete="off" placeholder="ZIP" maxlength="5"></div></div>' +
+        '<label class="check"><input type="checkbox" id="idc"><span><span style="font-size:14px">Identity-verification consent.</span><br><span class="hint">Approved Plaid-sharing disclosure and privacy links required; final legal text pending.</span></span></label>' +
+        '<p class="hint">Preview only: please do not enter a real Social Security number. Any values move you forward.</p>' +
+        '<p class="error-text" id="err">Tick the consent box to continue.</p>' +
+        '<button class="btn btn-primary btn-block" id="cont">Verify identity</button></div>',
+      bind:function(){
+        $('showssn').onclick = function(){ var s = $('ssn'); s.type = s.type === 'password' ? 'text' : 'password'; };
+        $('cont').onclick = function(){ if(!$('idc').checked){ $('err').style.display = 'block'; return; } go('AF06C'); };
+      }};
+  };
+
+  V.AF06C = function(){ return {step:3, eyebrow:'Your information', title:'Creating your account', label:'Step 3 of 8',
+    html: loader('Your mobile number and identity are verified.<br>Please keep this page open.'),
+    bind:function(){ later(function(){ S.account = true; go('AF07'); }, 1800); }}; };
+
+  V.AF07 = function(){ return {step:4, eyebrow:'Verify income', title:'Here\'s what happens next', label:'Step 4 of 8',
+    html:'<div class="card nsteps">' +
+      [['Connect your payroll','We\'ll check income and pay dates.'],['Choose your borrowing option','Extra borrowing needs a bank/cash-flow review.'],['Review and sign','Check your fee and repayments.'],['Set up auto pay','Approve repayment from your paycheck.']]
+        .map(function(s, i){ return '<div class="nstep"><span class="n">' + (i+1) + '</span><div><div class="t1">' + s[0] + '</div><div class="t2">' + s[1] + '</div></div></div>'; }).join('') + '</div>' +
+      '<button class="btn btn-primary btn-block" data-go="AF08">Connect your payroll</button>' +
+      '<p class="foot-note">Identity verification is complete. Connecting payroll alone does not commit you to a loan or set up payments.</p>'}; };
+
+  V.AF08 = function(){ return {step:4, eyebrow:'Verify income', title:'Connecting you to Pinwheel…', label:'Step 4 of 8',
+    html: loader('Securely connecting to your payroll.') + '<p class="hint">Preview only: the Pinwheel window is simulated.</p>',
+    bind:function(){ later(function(){ go('AF09'); }, 1800); }}; };
+
+  V.AF09 = function(){ return {step:4, eyebrow:'Verify income', title:'Checking your income', label:'Step 4 of 8',
+    html: checklist(['Verifying your income and employment','Reviewing your earnings and pay schedule','Generating your personalized earned wage offer']),
+    bind:function(){ runChecklist(function(){
+      if(S.earned <= 0){ go('AF12'); return; }
+      if(!S.amount) S.amount = Math.min(S.earned, 1500);
+      if(S.amount > S.earned){ go('AF10'); } else { S.choice = 'earned'; go('AF13'); }
+    }); }}; };
+
+  V.AF10 = function(){
+    var extraAmt = Math.min(S.amount - S.earned, EXTRA_MAX), total = S.earned + extraAmt;
+    var dates = payDates(1);
+    return {wide:true, step:5, eyebrow:'Your offer', title:'Want to borrow more than you\'ve earned?', label:'Step 5 of 8',
+      sub:'You requested ' + usd(S.amount) + '. Choose how you\'d like to continue.',
+      html:'<div class="options">' +
+        '<div class="card opt"><div class="eyebrow">Already earned</div><div class="ttl">Borrow what I\'ve earned</div><div><div class="amt-big">' + usd(S.earned) + '</div><div class="amt-sub">Already Earned only</div></div>' +
+          '<div class="kv"><div><span>Fee</span><span>' + usd(FEE_EARNED) + '</span></div><div><span>Repayment</span><span>' + usd(S.earned + FEE_EARNED) + ' next paycheck (' + fmtDate(dates[0]) + ')</span></div><div><span>Bank connection</span><span>Not needed</span></div><div><span>Additional review</span><span>No extra cash-flow review</span></div></div>' +
+          '<button class="btn btn-secondary btn-block" id="use-earned">Use ' + usd(S.earned) + '</button></div>' +
+        '<div class="card opt" style="border-color:rgba(245,168,0,.45)"><div class="eyebrow">Borrowed extra</div><div class="ttl">Borrow more than I\'ve earned</div><div><div class="amt-big">' + usd(total) + '</div><div class="amt-sub">' + usd(S.earned) + ' earned + ' + usd(extraAmt) + ' extra' + (S.amount - S.earned > EXTRA_MAX ? ' (extra is capped at ' + usd(EXTRA_MAX) + ')' : '') + '</div></div>' +
+          '<div class="kv"><div><span>Fee</span><span>' + usd(FEE_EXTRA) + ' if accepted</span></div><div><span>Repayment</span><span>' + usd(S.earned + FEE_EXTRA) + ' next paycheck; ' + usd(extraAmt) + ' over the following 3 paychecks</span></div><div><span>Bank connection</span><span>Connect your checking account through Plaid.</span></div><div><span>Additional review</span><span>We review recent expenses to check what you can repay.</span></div></div>' +
+          '<button class="btn btn-primary btn-block" id="use-extra">Check ' + usd(total) + '</button></div>' +
+        '</div><p class="foot-note">Choosing an option takes you to the next step. Extra borrowing is subject to approval.</p><button class="text-btn" data-later>Finish later</button>',
+      bind:function(){
+        $('use-earned').onclick = function(){ S.choice = 'earned'; S.amount = S.earned; go('AF13'); };
+        $('use-extra').onclick = function(){ S.choice = 'extra'; S.amount = total; go('AF11'); };
+      }};
+  };
+
+  V.AF11 = function(){ return {step:5, eyebrow:'Check borrowed extra', title:'Connecting to Plaid…', label:'Step 5 of 8',
+    html: loader('Securely connecting your bank for Borrowed Extra.') + '<p class="hint">Preview only: the Plaid window is simulated.</p>',
+    bind:function(){ later(function(){ go('AF11B'); }, 1800); }}; };
+
+  V.AF11B = function(){ return {step:5, eyebrow:'Check borrowed extra', title:'Checking your banking information', label:'Step 5 of 8',
+    html: checklist(['Verifying your banking information','Reviewing your monthly expenses','Checking what you can repay','Generating your personalized offer']),
+    bind:function(){ runChecklist(function(){ go('AF13'); }); }}; };
+
+  V.AF13 = function(){
+    if(!S.amount){ S.amount = Math.min(S.earned, 1500); }
+    var o = offer();
+    return {step:5, eyebrow:'Your offer', title:'Your offer', label:'Step 5 of 8',
+      html:'<div class="card summary"><div style="display:flex;justify-content:space-between;align-items:flex-start"><div><div class="hint">You receive</div><div class="big">' + usd(o.receive) + '</div></div><a class="link-btn" href="#AF13A">Change amount</a></div>' +
+        '<div style="margin-top:14px"><div class="sline"><span>Already Earned</span><span>' + usd(o.earned) + '</span></div>' +
+        (o.extra ? '<div class="sline"><span>Borrowed Extra<span class="tag">0% interest</span></span><span>' + usd(o.extra) + '</span></div>' : '') +
+        '<div class="sline"><span>Fee</span><span>' + usd(o.fee) + '</span></div><div class="sline total"><span>Total to repay</span><span>' + usd(o.total) + '</span></div></div></div>' +
+        '<div class="card sched"><h3>Your repayment schedule</h3>' + schedRows(o) + '</div>' +
+        '<button class="link-btn" data-toast="Full loan details will link to the final disclosure.">View full loan details</button>' +
+        '<button class="btn btn-primary btn-block" data-go="AF16">Review and sign</button><button class="text-btn" data-later>Finish later</button>'};
+  };
+
+  V.AF13A = function(){
+    var max = S.earned + EXTRA_MAX, o = offer();
+    return {step:5, eyebrow:'Your offer', title:'Change your amount', sub:'Your current offer stays saved until you update it.', label:'Step 5 of 8',
+      html:'<div class="card summary"><div class="hint">Current offer</div><div class="big" style="font-size:32px">' + usd(o.receive) + '</div><div class="hint">Already Earned ' + usd(o.earned) + (o.extra ? ' + extra ' + usd(o.extra) : '') + '</div></div>' +
+        '<div class="field"><label for="na">New amount</label><div class="money-input"><span>$</span><input class="input" id="na" inputmode="numeric" value="' + o.receive + '"></div><span class="hint">Enter whole dollars. Min ' + usd(MIN) + ' · Max ' + usd(Math.min(max,1500)) + '.</span></div>' +
+        '<p class="hint">Moving from earned-only to extra borrowing shows both choices before changing the offer.</p>' +
+        '<p class="error-text" id="err">Enter an amount in the range shown.</p>' +
+        '<button class="btn btn-primary btn-block" id="cont">Continue</button><button class="text-btn" data-go="AF13">Cancel</button>',
+      bind:function(){
+        var na = $('na'); na.oninput = function(){ na.value = na.value.replace(/[^0-9]/g,''); };
+        $('cont').onclick = function(){
+          var v = +na.value;
+          if(!(v >= MIN && v <= Math.min(max,1500))){ $('err').style.display = 'block'; return; }
+          var wasEarned = S.choice === 'earned';
+          S.amount = v;
+          if(v > S.earned && wasEarned){ go('AF10'); return; }
+          if(v <= S.earned) S.choice = 'earned';
+          go('AF13');
+        };
+      }};
+  };
+
+  V.AF16 = function(){
+    var o = offer(), today = fmtDate(new Date(), true);
+    return {step:6, eyebrow:'Review & sign', title:'Review and sign', sub:'Please review your loan details, repayment information and agreement.', label:'Step 6 of 8',
+      html:'<div class="card summary"><h3 style="font-size:15px;margin-bottom:6px">Loan summary</h3>' +
+        '<div class="sline"><span>You receive</span><span>' + usd(o.receive) + '</span></div><div class="sline"><span>Total fee</span><span>' + usd(o.fee) + '</span></div>' +
+        '<div class="sline"><span>' + fmtDate(o.pays[0].d) + ' · Next paycheck</span><span>' + usd(o.pays[0].amt) + '</span></div>' +
+        '<div class="sline total"><span>Total to repay</span><span>' + usd(o.total) + '</span></div>' +
+        (o.extra ? '<p class="hint" style="margin-top:6px">Borrowed Extra is repaid across the three paychecks after your next paycheck.</p>' : '') +
+        '<div style="display:flex;gap:18px;margin-top:10px"><button class="link-btn" data-toast="Fee explanation copy is still to be written.">ⓘ Fee explained</button><button class="link-btn" data-toast="Full loan details will link to the final disclosure.">View full loan details</button></div></div>' +
+        '<div class="field"><label>Loan agreement</label><div class="agreement" tabindex="0"><p style="color:var(--cream);font-weight:600;margin-bottom:6px">Loan agreement</p><p>Read the agreement for this offer before signing.</p><p style="margin-top:8px">Final legal content will appear here.</p></div></div>' +
+        '<p class="hint">By typing your full legal name below, you agree to the terms of this Loan Agreement dated ' + today + '.</p>' +
+        '<div class="field"><label for="sig">Type your full legal name to sign</label><input class="input" id="sig" autocomplete="off" placeholder="Full legal name"><span class="hint">Required agreement assent. Final wording pending.</span></div>' +
+        '<p class="error-text" id="err">Type your full legal name' + ((S.first || S.last) ? ' as entered earlier (' + esc((S.first + ' ' + S.last).trim()) + ')' : '') + '.</p>' +
+        '<button class="btn btn-primary btn-block" id="cont">Sign &amp; continue</button><button class="text-btn" data-go="AF13A">Edit loan amount</button>',
+      bind:function(){
+        $('cont').onclick = function(){
+          var v = $('sig').value.trim().toLowerCase().replace(/\s+/g,' ');
+          var want = (S.first + ' ' + S.last).trim().toLowerCase().replace(/\s+/g,' ');
+          if(!v || (want && v !== want)){ $('err').style.display = 'block'; return; }
+          go('AF17');
+        };
+      }};
+  };
+
+  V.AF17 = function(){
+    var o = offer();
+    return {step:7, eyebrow:'Set up auto pay', title:'Set up auto pay from your paycheck', label:'Step 7 of 8',
+      sub:'Approve the repayment schedule you just reviewed. This is the final setup step before we prepare your Sarf card and funds.',
+      html:'<div class="card sched"><h3>Your repayments</h3>' + schedRows(o) + '<div class="sline total"><span>Total to repay</span><span>' + usd(o.total) + '</span></div></div>' +
+        '<button class="btn btn-primary btn-block" id="cont">Set up auto pay</button>',
+      bind:function(){ $('cont').onclick = function(){ var b = $('cont'); b.disabled = true; b.textContent = 'Connecting to Pinwheel…'; later(function(){ go('AF19'); }, 1600); }; }};
+  };
+
+  V.AF19 = function(){
+    var o = offer(), first = S.first || 'Devon', full = ((S.first || 'Devon') + ' ' + (S.last || 'Smith')).toUpperCase();
+    return {step:8, eyebrow:'Your Sarf card', title:'You did it, ' + esc(first) + '!', sub:'Your money is available, right now.', label:'Step 8 of 8',
+      html:'<div><div style="font-size:44px;font-weight:700;letter-spacing:-.02em;line-height:1.2">' + usd(o.receive || 1500) + '</div><p class="muted" style="margin-top:8px">has been loaded onto your Sarf card.</p></div>' +
+        '<div class="vcard" aria-label="Virtual debit card"><div class="top"><span class="brand">SARF</span><span class="type">VIRTUAL DEBIT</span></div><div class="num" id="cardnum">•••• •••• •••• 4242</div><div class="bot"><span>' + esc(full) + '</span><span>••/•• •••</span></div></div>' +
+        '<button class="btn btn-primary btn-block" data-toast="Preview only: card details are not available.">Reveal card details</button>' +
+        '<div class="wallets"><button class="btn btn-secondary" data-toast="Preview only: wallet provisioning is not connected.">+ Apple Wallet</button><button class="btn btn-secondary" data-toast="Preview only: wallet provisioning is not connected.">+ Google Wallet</button></div>' +
+        '<div class="card box"><div style="font-weight:600">Your physical card</div><p class="hint" style="font-size:14px;margin:8px 0 14px">Confirm your mailing address to order your physical card.</p><button class="btn btn-secondary btn-block" data-toast="Preview only: card ordering is not connected.">Confirm mailing address</button></div>' +
+        '<button class="link-btn" style="text-align:center" data-toast="The signed agreement will open here.">View your signed agreement</button>' +
+        '<button class="btn btn-secondary btn-block" data-toast="The dashboard is part of the app build.">Go to my dashboard</button>'};
+  };
+
+  V.AF02 = function(){ return {step:0, noProgress:true, title:'Get up to $1,500 when you need it.',
+    html: BENEFITS + '<div class="notice warn"><div class="t">We’ve reached today’s loan limit</div><div class="d">We’re sorry, but we can’t move forward with your loan application right now. Please try again at a later date.</div></div>' +
+      '<button class="btn btn-primary btn-block" disabled>Let’s get started</button><button class="text-btn" data-go="AF15">Sign in to your account</button><p class="foot-note">Takes about 5 minutes. US workers only.</p>'}; };
+
+  V.AF12 = function(){ return {step:0, noProgress:true, title:'We can’t offer a loan right now',
+    sub:'We couldn’t verify any earnings so far in your current pay period. Please try again once earnings are available.',
+    html:'<div class="notice err"><div class="t">No offer today</div><div class="d">Nothing has been charged and no loan was created.</div></div><button class="btn btn-primary btn-block" data-toast="The dashboard is part of the app build.">Go to my dashboard</button>'}; };
+
+  V.AF18 = function(){ return {step:7, eyebrow:'Set up auto pay', title:'Auto pay needs another try', label:'Step 7 of 8',
+    html:'<div class="notice warn"><div class="t">Auto pay isn’t set up yet</div><div class="d">We couldn’t finish setting up auto pay. Your application is saved. Please try again.</div></div>' +
+      '<button class="btn btn-primary btn-block" data-go="AF17">Try again</button><button class="text-btn" data-later>Finish later</button>'}; };
+
+  V.AF15 = function(){ return {step:0, noProgress:true, title:'Sign in to Sarf', sub:'Enter your email. We’ll text a verification code to the mobile number on your Sarf account.',
+    html:'<div class="field"><label for="si">Email address</label><input class="input" id="si" type="email" autocomplete="email" placeholder="you@example.com"></div>' +
+      '<p class="error-text" id="err">Enter your email address.</p>' +
+      '<button class="btn btn-primary btn-block" id="cont">Send code</button><button class="text-btn" data-go="AF01">Start an application</button>',
+    bind:function(){ $('cont').onclick = function(){ if($('si').value.indexOf('@') < 1){ $('err').style.display = 'block'; return; } toast('Preview only: sign-in is not connected yet.'); }; }}; };
+
+  /* ---------------- Render ---------------- */
+  function render(id){
+    timers.forEach(clearTimeout); timers = [];
+    if(!V[id]) id = 'AF01';
+    var v = V[id]();
+    var p = $('progress'); p.innerHTML = '';
+    if(!v.noProgress){ for(var i = 1; i <= 8; i++){ var s = document.createElement('span'); if(i <= v.step) s.className = 'on'; p.appendChild(s); } }
+    var nr = $('nav-right');
+    var inAccount = S.account && ['AF01','AF02','AF15','AF03','AF04','AF05','AF06','AF06A'].indexOf(id) < 0;
+    nr.textContent = inAccount ? 'Your account' : 'Sign in';
+    nr.setAttribute('href', inAccount ? '#' : '#AF15');
+    nr.onclick = inAccount ? function(e){ e.preventDefault(); toast('The account area is part of the app build.'); } : null;
+    screenEl.className = 'body' + (v.wide ? ' wide' : '');
+    screenEl.innerHTML =
+      '<div class="intro">' + (v.eyebrow ? '<div class="eyebrow">' + v.eyebrow + '</div>' : '') +
+        '<h1 class="h-display" tabindex="-1" id="h">' + v.title + '</h1>' +
+        (v.sub ? '<p class="sub">' + v.sub + '</p>' : '') +
+        (v.label ? '<div class="step-label">' + v.label + '</div>' : '') + '</div>' +
+      '<div class="content">' + v.html + '</div>';
+    screenEl.querySelectorAll('[data-go]').forEach(function(b){ b.addEventListener('click', function(){ go(b.getAttribute('data-go')); }); });
+    screenEl.querySelectorAll('[data-toast]').forEach(function(b){ b.addEventListener('click', function(){ toast(b.getAttribute('data-toast')); }); });
+    screenEl.querySelectorAll('[data-later]').forEach(function(b){ b.addEventListener('click', function(){ toast('Preview only: your application would be saved here.'); }); });
+    if(v.bind) v.bind();
+    window.scrollTo(0,0);
+    var h = $('h'); if(h && document.activeElement === document.body) h.focus({preventScroll:true});
+    document.querySelectorAll('#pc-list .s').forEach(function(b){ b.classList.toggle('cur', b.getAttribute('data-id') === id); });
+    document.title = 'Sarf | ' + v.title.replace(/<[^>]+>/g,'') + ' (design preview)';
+  }
+
+  /* Preview controls */
+  var list = $('pc-list');
+  SCREENS.forEach(function(s){ var b = document.createElement('button'); b.className = 's'; b.setAttribute('data-id', s[0]); b.textContent = s[0] + ' · ' + s[1]; b.onclick = function(){
+    if(!S.amount) S.amount = 1500;
+    if(['AF13','AF13A','AF16','AF17','AF19','AF18'].indexOf(s[0]) > -1 && S.amount > S.earned && S.choice !== 'extra') S.choice = 'extra';
+    if(s[0] !== 'AF01' && s[0] !== 'AF15' && s[0] !== 'AF02') S.account = ['AF03','AF04','AF05','AF06','AF06A'].indexOf(s[0]) < 0;
+    go(s[0]);
+  }; list.appendChild(b); });
+  var pcEarned = $('pc-earned'); pcEarned.value = S.earned;
+  pcEarned.onchange = function(){ S.earned = Math.max(0, Math.min(1500, +pcEarned.value || 0)); pcEarned.value = S.earned; toast('Earned wages set to ' + usd(S.earned) + '.'); };
+  $('pc-btn').onclick = function(){ var o = $('pc').classList.toggle('open'); this.setAttribute('aria-expanded', o); };
+
+  window.addEventListener('hashchange', function(){ render(location.hash.slice(1)); });
+  render(location.hash.slice(1) || 'AF01');
+})();
+</script>
+</body>
+</html>

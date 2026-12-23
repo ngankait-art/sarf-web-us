@@ -1,0 +1,94 @@
+/* Sarf redesign (draft). Tokens taken from the Figma "Frame 4" style and the
+   "Sarf Prototype · Desktop website" section: black, amber and cream, Inter. */
+:root{
+  --bg:#000000;
+  --surface:#17130d;
+  --surface-2:#1f1a11;
+  --border:#2e2718;
+  --track:#3a3220;
+  --chip:#402c00;
+  --amber:#f5a800;
+  --amber-ink:#1a1200;
+  --cream:#f7f3e8;
+  --muted:#a8a18c;
+  --ok:#7ad08f;
+  --warn:#f5a800;
+  --danger:#ef7a6a;
+  --radius:16px;
+  --radius-btn:14px;
+  --maxw:1312px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--cream);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img,svg{display:block}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-9999px;top:8px;background:var(--amber);color:var(--amber-ink);padding:8px 14px;border-radius:8px;z-index:100}
+.skip:focus{left:12px}
+
+/* Wordmark */
+.wordmark{display:flex;align-items:center;gap:8px;text-decoration:none}
+.wordmark .mark{width:24px;height:24px;border-radius:7px;background:var(--amber);color:var(--amber-ink);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
+.wordmark .name{font-weight:700;font-size:18px;color:var(--cream)}
+
+/* Type helpers */
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--amber)}
+.step-label{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.muted{color:var(--muted)}
+.amber{color:var(--amber)}
+.h-display{font-size:52px;line-height:58px;font-weight:700;letter-spacing:-.02em}
+.h-1{font-size:40px;line-height:46px;font-weight:700;letter-spacing:-.02em}
+.h-2{font-size:28px;line-height:34px;font-weight:700;letter-spacing:-.01em}
+.lede{font-size:17px;line-height:26px;color:var(--muted)}
+.small{font-size:12px;line-height:17px}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:17px 22px;border-radius:var(--radius-btn);font-weight:600;font-size:16px;text-decoration:none;transition:transform .15s ease,background .15s ease,opacity .15s}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--amber);color:var(--amber-ink)}
+.btn-primary:hover{background:#ffb81a}
+.btn-primary[disabled]{opacity:.45;cursor:not-allowed}
+.btn-secondary{background:var(--surface);color:var(--cream);border:1px solid var(--border)}
+.btn-secondary:hover{background:var(--surface-2)}
+.btn-block{width:100%}
+.btn-sm{padding:11px 16px;font-size:14px;border-radius:12px}
+.link-btn{color:var(--amber);font-weight:500;font-size:14px;text-decoration:none}
+.link-btn:hover{text-decoration:underline}
+.text-btn{display:block;width:100%;text-align:center;color:var(--muted);font-size:13px;padding:6px}
+.text-btn:hover{color:var(--cream)}
+
+/* Cards and rows */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius)}
+.rows{padding:4px}
+.row{display:flex;gap:12px;align-items:center;padding:14px}
+.row + .row{border-top:1px solid var(--border)}
+.icon-chip{width:40px;height:40px;border-radius:10px;background:var(--chip);color:var(--amber);display:flex;align-items:center;justify-content:center;flex:none}
+.icon-chip svg{width:20px;height:20px}
+.row .t1{font-weight:600;font-size:15px}
+.row .t2{font-size:13px;line-height:18px;color:var(--muted)}
+
+/* Forms */
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:13px;font-weight:500;color:var(--cream)}
+.input{width:100%;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 14px;font-size:15px;color:var(--cream);outline:none;transition:border-color .15s}
+.input::placeholder{color:#6f6955}
+.input:focus{border-color:var(--amber)}
+.input[aria-invalid="true"]{border-color:var(--danger)}
+.hint{font-size:12px;line-height:17px;color:var(--muted)}
+.error-text{font-size:13px;color:var(--danger);display:none}
+.check{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.check input{appearance:none;width:20px;height:20px;border:1.5px solid var(--track);border-radius:6px;flex:none;margin-top:1px;background:var(--surface);display:grid;place-content:center;cursor:pointer}
+.check input:checked{background:var(--amber);border-color:var(--amber)}
+.check input:checked::after{content:"";width:10px;height:6px;border-left:2px solid var(--amber-ink);border-bottom:2px solid var(--amber-ink);transform:rotate(-45deg) translate(1px,-1px)}
+
+/* Reveal on scroll */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  *{animation:none!important;transition:none!important}
+}
