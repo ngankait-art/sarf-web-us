@@ -51,7 +51,7 @@ a{color:inherit}img{display:block;max-width:100%}button{font:inherit;cursor:poin
 /* card + receipt */
 .stage{position:relative;height:600px}
 .stage{perspective:1400px}
-.card{position:absolute;top:0;right:8px;width:400px;aspect-ratio:1.586;border-radius:20px;padding:26px 28px;display:flex;flex-direction:column;justify-content:space-between;transform:rotate(-7deg) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s cubic-bezier(.2,.7,.2,1);box-shadow:0 30px 70px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.35);overflow:hidden;isolation:isolate;
+.card{position:relative;width:400px;aspect-ratio:1.586;border-radius:20px;padding:26px 28px;display:flex;flex-direction:column;justify-content:space-between;transform:rotate(-7deg) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s cubic-bezier(.2,.7,.2,1);box-shadow:0 30px 70px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.35);overflow:hidden;isolation:isolate;
  --ink-c:#2b1f0c;--lab-c:rgba(43,31,12,.62);--emb:0 1px 0 rgba(255,244,214,.55);
  background:repeating-linear-gradient(90deg,rgba(255,255,255,.045) 0 1px,transparent 1px 3px),linear-gradient(125deg,#9f7428 0%,#e6c473 20%,#c4953c 40%,#f3da98 58%,#b0822e 78%,#dcb562 100%);border:1px solid rgba(255,232,176,.55);color:var(--ink-c)}
 .card[data-finish=rose]{--ink-c:#3a1d17;--lab-c:rgba(58,29,23,.6);--emb:0 1px 0 rgba(255,230,220,.5);background:repeating-linear-gradient(90deg,rgba(255,255,255,.045) 0 1px,transparent 1px 3px),linear-gradient(125deg,#a5695a 0%,#efc2ae 22%,#c98d78 42%,#f6d6c6 60%,#b57a66 80%,#e2ae99 100%);border-color:rgba(255,220,205,.55)}
@@ -63,6 +63,15 @@ a{color:inherit}img{display:block;max-width:100%}button{font:inherit;cursor:poin
 @keyframes sweep{0%,70%{left:-60%}100%{left:130%}}
 @keyframes sweep-now{from{left:-60%}to{left:130%}}
 .card-top{display:flex;justify-content:space-between;align-items:flex-start}
+.card{--mark-c:rgba(84,57,12,.2)}.card[data-finish=rose]{--mark-c:rgba(92,42,32,.2)}.card[data-finish=onyx]{--mark-c:rgba(230,196,115,.13)}
+.card .mark{position:absolute;right:-6%;top:50%;height:118%;aspect-ratio:258/360;transform:translateY(-50%) rotate(8deg);background:var(--mark-c);-webkit-mask:url(/assets/sarf-mark-mask.png) center/contain no-repeat;mask:url(/assets/sarf-mark-mask.png) center/contain no-repeat;z-index:-1;pointer-events:none}
+.drag{position:absolute;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;will-change:transform}
+.drag.dragging{cursor:grabbing}
+.d-card{top:0;right:8px;z-index:1}.d-receipt{left:-8px;bottom:6px;z-index:2}
+.float{animation:bob 6s ease-in-out infinite}.f2{animation-duration:7.4s;animation-delay:-2.6s}
+.drag.dragging .float{animation-play-state:paused}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.drag-hint{position:absolute;right:8px;bottom:0;margin:0;font-size:12px;color:var(--muted);max-width:200px;text-align:right;line-height:1.45}
 .card .vlogo{font-family:"Encode Sans Semi Condensed",sans-serif;font-weight:700;font-size:19px;letter-spacing:.1em;color:var(--ink-c);text-shadow:var(--emb)}
 .chip{width:42px;height:31px;border-radius:7px;background:linear-gradient(135deg,#f6e3ad,#c39a48 55%,#e8cd85);border:1px solid rgba(80,55,15,.35);position:relative}
 .card[data-finish=onyx] .chip{background:linear-gradient(135deg,#e9cf8a,#b88f3e)}
@@ -70,18 +79,7 @@ a{color:inherit}img{display:block;max-width:100%}button{font:inherit;cursor:poin
 .card .vnum{font-family:"Red Hat Display",sans-serif;font-size:21px;letter-spacing:.08em;color:var(--ink-c);text-shadow:var(--emb)}
 .card-bot{display:flex;gap:30px;font-size:11px;color:var(--lab-c);text-transform:uppercase;letter-spacing:.06em}
 .card-bot b{display:block;color:var(--ink-c);font-size:14px;text-transform:none;letter-spacing:0;margin-top:3px;font-weight:600;text-shadow:var(--emb)}
-.finish{position:absolute;right:8px;bottom:30px;text-align:right}
-.finish-lab{font-size:12px;color:var(--muted);margin-bottom:10px}.finish-lab b{color:var(--cream);font-weight:600}
-.finish-dots{display:flex;gap:10px;justify-content:flex-end}
-.finish-dots button{width:26px;height:26px;border-radius:50%;border:0;padding:0;cursor:pointer;box-shadow:0 0 0 1px rgba(255,255,255,.18);transition:box-shadow .2s ease,transform .2s ease}
-.finish-dots button:hover{transform:translateY(-1px)}
-.finish-dots button[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink),0 0 0 3.5px var(--cream)}
-.fd-gold{background:linear-gradient(135deg,#9f7428,#f3da98 50%,#b0822e)}
-.fd-rose{background:linear-gradient(135deg,#a5695a,#f6d6c6 50%,#b57a66)}
-.fd-onyx{background:linear-gradient(135deg,#2c2a27,#0f0e0d)}
-.fd-auto{background:conic-gradient(#e6c473 0 33%,#efc2ae 0 66%,#1d1b19 0);position:relative}
-.fd-auto::after{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--ink)}
-.receipt{position:absolute;left:-8px;bottom:6px;width:330px;background:#fbfaf7;color:#111;padding:24px 24px 20px;border-radius:4px;transform:rotate(3deg);box-shadow:0 24px 50px rgba(0,0,0,.5);font-size:14px}
+.receipt{position:relative;width:330px;background:#fbfaf7;color:#111;padding:24px 24px 20px;border-radius:4px;transform:rotate(3deg);box-shadow:0 24px 50px rgba(0,0,0,.5);font-size:14px}
 .receipt::after{content:"";position:absolute;left:10px;right:10px;bottom:-7px;border-bottom:7px dotted #fbfaf7}
 .rc-head{display:flex;justify-content:space-between;font-size:12px;color:#6b6964;padding-bottom:12px;border-bottom:1px dashed #bdb8ae;margin-bottom:12px}
 .rc-row{display:flex;justify-content:space-between;padding:5px 0}.rc-row span{color:#55534f}
@@ -177,7 +175,7 @@ table.ct{width:100%;border-collapse:collapse;min-width:820px;font-size:15px}
 .ct tr.us th{box-shadow:inset 4px 0 0 var(--amber)}
 .ct-name{display:flex;align-items:center;gap:10px}
 .ct-logo{width:22px;height:22px;object-fit:contain;border-radius:5px;background:#fff;border:1px solid var(--paper-line)}
-.ct-blank{width:22px;height:22px;border-radius:5px;border:1px dashed #b5b0a6}
+.ct-blank{width:22px;height:22px}
 .cmp-note{margin-top:18px}
 /* features */
 .feats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line2)}
@@ -234,7 +232,7 @@ table.ct{width:100%;border-collapse:collapse;min-width:820px;font-size:15px}
  .wrap{padding:0 22px}.links{display:none}
  .hero{padding:56px 0 48px}.hero h1{font-size:62px}.hero .sub{font-size:18px}
  .facts{grid-template-columns:1fr 1fr 1fr}.facts div{padding-right:14px;margin-right:14px}.facts b{font-size:22px}
- .stage{height:470px}.card{width:300px;right:0;padding:20px 22px;border-radius:16px}.card .vnum{font-size:16px}.card-bot{gap:18px}.card-bot b{font-size:12px}.receipt{width:270px;padding:20px}.finish{bottom:auto;top:250px;right:0}
+ .stage{height:470px}.drag{touch-action:pan-y}.d-card{right:0}.drag-hint{display:none}.card{width:300px;padding:20px 22px;border-radius:16px}.card .vnum{font-size:16px}.card-bot{gap:18px}.card-bot b{font-size:12px}.receipt{width:270px;padding:20px}
  .rc-total b{font-size:28px}
  .sec{padding:84px 0}.h2{font-size:46px}
  .math{grid-template-columns:1fr}.controls{padding:30px 0;border-right:0;border-bottom:1px solid var(--paper-line)}.receive{padding:30px 0}
@@ -247,7 +245,7 @@ table.ct{width:100%;border-collapse:collapse;min-width:820px;font-size:15px}
  .cta{padding:96px 0 84px}.cta .h2{font-size:52px}
  .f2{grid-template-columns:1fr}
 }
-@media (prefers-reduced-motion:reduce){.card::before{animation:none;display:none}.card{transition:none}.tick-in{animation:none}.btn,.btn .arr{transition:none}}
+@media (prefers-reduced-motion:reduce){.float{animation:none}.card::before{animation:none;display:none}.card{transition:none}.tick-in{animation:none}.btn,.btn .arr{transition:none}}
 </style>
 <link rel="stylesheet" href="/directions/e/demo.css">
 <link rel="stylesheet" href="/directions/e/demo-skin.css">
@@ -272,12 +270,12 @@ table.ct{width:100%;border-collapse:collapse;min-width:820px;font-size:15px}
       <div class="facts"><div><b>$1,500</b><span>Total access</span></div><div><b>0%</b><span>Bridge loan interest</span></div><div><b>None</b><span>Credit check</span></div></div>
     </div>
     <div class="stage" aria-label="Example: a Sarf card and a deposit receipt">
-      <div class="card" data-finish="gold" aria-hidden="true">
+      <div class="drag d-card" data-drag><div class="float"><div class="card" data-finish="gold" aria-hidden="true"><span class="mark" aria-hidden="true"></span>
         <div class="card-top"><span class="vlogo">SARF</span><div class="chip"></div></div>
         <div class="vnum">&bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; 4471</div>
         <div class="card-bot"><div>Card holder<b>PRIYA SHAH</b></div><div>Expires<b>&bull;&bull;/&bull;&bull;</b></div><div>CVV<b>&bull;&bull;&bull;</b></div></div>
-      </div>
-      <div class="receipt">
+      </div></div></div>
+      <div class="drag d-receipt" data-drag><div class="float f2"><div class="receipt">
         <div class="rc-head"><span>Deposit to Sarf card</span><span>Example</span></div>
         <div class="rc-row"><span>Earned wages</span><b>+$250.00</b></div>
         <div class="rc-row"><span>0% bridge loan</span><b>+$400.00</b></div>
@@ -285,16 +283,8 @@ table.ct{width:100%;border-collapse:collapse;min-width:820px;font-size:15px}
         <div class="rc-row"><span>Interest</span><b>$0.00</b></div>
         <div class="rc-total"><span>You receive</span><b id="rc-amt">$640.00</b></div>
         <div class="rc-foot">Bridge loan repaid in 3 equal paycheck installments.</div>
-      </div>
-      <div class="finish" role="group" aria-label="Card finish">
-        <div class="finish-lab">Card finish: <b id="finish-name">Gold</b></div>
-        <div class="finish-dots">
-          <button type="button" class="fd-gold" data-finish="gold" aria-pressed="true" aria-label="Gold" title="Gold"></button>
-          <button type="button" class="fd-rose" data-finish="rose" aria-pressed="false" aria-label="Rose gold" title="Rose gold"></button>
-          <button type="button" class="fd-onyx" data-finish="onyx" aria-pressed="false" aria-label="Onyx" title="Onyx"></button>
-          <button type="button" class="fd-auto" data-finish="auto" aria-pressed="false" aria-label="Match my time of day" title="Match my time of day"></button>
-        </div>
-      </div>
+      </div></div></div>
+      <p class="drag-hint" aria-hidden="true">Drag the card or the receipt. Tap one to bring it forward.</p>
     </div>
   </div>
 </section>
@@ -507,7 +497,7 @@ table.ct{width:100%;border-collapse:collapse;min-width:820px;font-size:15px}
 })();
 </script>
 <script src="/directions/e/demo.js" defer></script>
-<script src="/directions/e/card.js" defer></script>
+<script src="/directions/e/stage.js" defer></script>
 <script src="/directions/e/reveal.js" defer></script>
 </body>
 </html>
