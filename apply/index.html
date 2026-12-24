@@ -10,11 +10,10 @@
 <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Inter:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
 <style>
 body{min-height:100vh;position:relative;overflow-x:hidden}
-.glow{position:absolute;left:min(900px,62vw);top:-260px;width:700px;height:700px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(245,168,0,.20) 0%,rgba(245,168,0,.06) 42%,rgba(245,168,0,0) 70%);z-index:0}
 .preview-banner{position:relative;z-index:5;background:var(--chip);color:var(--cream);font-size:12px;text-align:center;padding:8px 16px}
 .preview-banner b{color:var(--amber)}
 .topbar{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:28px 64px 20px}
@@ -110,7 +109,7 @@ body{min-height:100vh;position:relative;overflow-x:hidden}
 .agreement{height:180px;overflow:auto;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:16px;font-size:13px;color:var(--muted)}
 
 /* Card (AF19) */
-.vcard{width:420px;max-width:100%;aspect-ratio:420/230;border-radius:18px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(135deg,#2a1d00 0%,#120d04 55%,#000 100%);border:1px solid rgba(245,168,0,.35);box-shadow:0 30px 80px rgba(245,168,0,.12)}
+.vcard{width:420px;max-width:100%;aspect-ratio:420/230;border-radius:18px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;background:#17130d;border:1px solid rgba(245,168,0,.35)}
 .vcard .top{display:flex;justify-content:space-between;align-items:center}
 .vcard .brand{font-weight:800;font-size:18px;letter-spacing:.08em;color:var(--amber)}
 .vcard .type{font-size:10px;letter-spacing:.12em;color:var(--muted)}
@@ -160,7 +159,6 @@ body{min-height:100vh;position:relative;overflow-x:hidden}
   </defs>
 </svg>
 <div class="preview-banner"><b>Design preview.</b> Nothing you enter on this page is sent or saved, and no loan is offered.</div>
-<div class="glow" aria-hidden="true"></div>
 
 <header class="topbar">
   <a class="wordmark" href="/" aria-label="Sarf home"><span class="mark"><picture><source srcset="/logo-sarf.webp" type="image/webp"><img src="/logo-sarf.png" alt="" width="501" height="512"></picture></span><span class="name">Sarf</span></a>
