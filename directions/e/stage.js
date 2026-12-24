@@ -11,10 +11,10 @@
 
   function apply(s){ s.el.style.transform='translate3d('+s.x.toFixed(1)+'px,'+s.y.toFixed(1)+'px,0) rotate('+s.r.toFixed(2)+'deg)'; }
   function limits(s){
-    /* keep at least 40% of the item inside the stage */
+    /* keep the item inside the stage, with a little room to spare */
     var st=stage.getBoundingClientRect(), el=s.el, w=el.offsetWidth, h=el.offsetHeight;
     var left0=el.offsetLeft, top0=el.offsetTop;
-    return {minX:-left0-w*.6, maxX:st.width-left0-w*.4, minY:-top0-h*.4, maxY:st.height-top0-h*.6};
+    var m=40; return {minX:-left0-m, maxX:st.width-left0-w+m, minY:-top0-m, maxY:st.height-top0-h+m};
   }
   function front(s){ s.el.style.zIndex=++z; }
 
@@ -33,6 +33,7 @@
       var nx=e.clientX-ox, ny=e.clientY-oy;
       s.vx=s.vx*.6+((nx-s.x)/dt*16)*.4; s.vy=s.vy*.6+((ny-s.y)/dt*16)*.4;
       moved+=Math.abs(e.clientX-px)+Math.abs(e.clientY-py);
+      var L=limits(s); nx=Math.max(L.minX,Math.min(L.maxX,nx)); ny=Math.max(L.minY,Math.min(L.maxY,ny));
       s.x=nx; s.y=ny; px=e.clientX; py=e.clientY; lt=now;
       s.r=Math.max(-10,Math.min(10,s.vx*.6));
       apply(s);
