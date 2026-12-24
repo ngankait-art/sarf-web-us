@@ -1,16 +1,16 @@
-/* Sarf redesign (draft). Tokens taken from the Figma "Frame 4" style and the
-   "Sarf Prototype · Desktop website" section: black, amber and cream, Inter. */
+/* Sarf redesign (draft). Tokens follow the Figma "Frame 4" style and the
+   "Sarf Prototype · Desktop website" section: black, amber and cream, Inter; dark surfaces are neutral charcoal. */
 :root{
   --bg:#000000;
-  --surface:#17130d;
-  --surface-2:#1f1a11;
-  --border:#2e2718;
-  --track:#3a3220;
-  --chip:#402c00;
+  --surface:#161616;
+  --surface-2:#1e1e1e;
+  --border:#2a2a2a;
+  --track:#363636;
+  --chip:#262626;
   --amber:#f5a800;
   --amber-ink:#1a1200;
   --cream:#f7f3e8;
-  --muted:#a8a18c;
+  --muted:#a3a3a3;
   --ok:#7ad08f;
   --warn:#f5a800;
   --danger:#ef7a6a;
@@ -77,7 +77,7 @@ input,textarea,select{font:inherit;color:inherit}
 .field{display:flex;flex-direction:column;gap:6px}
 .field label{font-size:13px;font-weight:500;color:var(--cream)}
 .input{width:100%;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 14px;font-size:15px;color:var(--cream);outline:none;transition:border-color .15s}
-.input::placeholder{color:#6f6955}
+.input::placeholder{color:#6e6e6e}
 .input:focus{border-color:var(--amber)}
 .input[aria-invalid="true"]{border-color:var(--danger)}
 .hint{font-size:12px;line-height:17px;color:var(--muted)}
