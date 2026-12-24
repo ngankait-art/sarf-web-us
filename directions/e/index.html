@@ -50,14 +50,37 @@ a{color:inherit}img{display:block;max-width:100%}button{font:inherit;cursor:poin
 .facts b{display:block;font-size:28px;font-weight:700;letter-spacing:-.02em}.facts span{font-size:13px;color:var(--muted)}
 /* card + receipt */
 .stage{position:relative;height:600px}
-.card{position:absolute;top:0;right:8px;width:400px;aspect-ratio:1.586;border-radius:20px;background:#1b1917;border:1px solid #34302a;color:#f5f1ea;padding:26px 28px;display:flex;flex-direction:column;justify-content:space-between;transform:rotate(-7deg);box-shadow:0 30px 70px rgba(0,0,0,.65)}
+.stage{perspective:1400px}
+.card{position:absolute;top:0;right:8px;width:400px;aspect-ratio:1.586;border-radius:20px;padding:26px 28px;display:flex;flex-direction:column;justify-content:space-between;transform:rotate(-7deg) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s cubic-bezier(.2,.7,.2,1);box-shadow:0 30px 70px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.35);overflow:hidden;isolation:isolate;
+ --ink-c:#2b1f0c;--lab-c:rgba(43,31,12,.62);--emb:0 1px 0 rgba(255,244,214,.55);
+ background:repeating-linear-gradient(90deg,rgba(255,255,255,.045) 0 1px,transparent 1px 3px),linear-gradient(125deg,#9f7428 0%,#e6c473 20%,#c4953c 40%,#f3da98 58%,#b0822e 78%,#dcb562 100%);border:1px solid rgba(255,232,176,.55);color:var(--ink-c)}
+.card[data-finish=rose]{--ink-c:#3a1d17;--lab-c:rgba(58,29,23,.6);--emb:0 1px 0 rgba(255,230,220,.5);background:repeating-linear-gradient(90deg,rgba(255,255,255,.045) 0 1px,transparent 1px 3px),linear-gradient(125deg,#a5695a 0%,#efc2ae 22%,#c98d78 42%,#f6d6c6 60%,#b57a66 80%,#e2ae99 100%);border-color:rgba(255,220,205,.55)}
+.card[data-finish=onyx]{--ink-c:#f5f1ea;--lab-c:#8a837b;--emb:none;background:repeating-linear-gradient(90deg,rgba(255,255,255,.02) 0 1px,transparent 1px 3px),linear-gradient(135deg,#232120,#121110 60%,#1d1b19);border-color:#3a352e}
+.card[data-finish=onyx] .vlogo{color:#e6c473}
+.card::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at var(--mx,28%) var(--my,18%),rgba(255,255,255,.55),rgba(255,255,255,0) 46%);mix-blend-mode:soft-light}
+.card::before{content:"";position:absolute;top:-60%;bottom:-60%;width:38%;left:-60%;z-index:-1;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.38),transparent);transform:rotate(18deg);animation:sweep 7s ease-in-out infinite}
+.card.swap::before{animation:sweep-now .9s ease-out}
+@keyframes sweep{0%,70%{left:-60%}100%{left:130%}}
+@keyframes sweep-now{from{left:-60%}to{left:130%}}
 .card-top{display:flex;justify-content:space-between;align-items:flex-start}
-.card .vlogo{font-family:"Encode Sans Semi Condensed",sans-serif;font-weight:700;font-size:19px;letter-spacing:.1em;color:#FFB343}
-.chip{width:42px;height:31px;border-radius:7px;background:#d6b06a;position:relative}
-.chip::before,.chip::after{content:"";position:absolute;left:0;right:0;height:1px;background:rgba(0,0,0,.25)}.chip::before{top:10px}.chip::after{bottom:10px}
-.card .vnum{font-family:"Red Hat Display",sans-serif;font-size:21px;letter-spacing:.08em;color:#f5f1ea}
-.card-bot{display:flex;gap:30px;font-size:11px;color:#8a837b;text-transform:uppercase;letter-spacing:.06em}
-.card-bot b{display:block;color:#f5f1ea;font-size:14px;text-transform:none;letter-spacing:0;margin-top:3px;font-weight:600}
+.card .vlogo{font-family:"Encode Sans Semi Condensed",sans-serif;font-weight:700;font-size:19px;letter-spacing:.1em;color:var(--ink-c);text-shadow:var(--emb)}
+.chip{width:42px;height:31px;border-radius:7px;background:linear-gradient(135deg,#f6e3ad,#c39a48 55%,#e8cd85);border:1px solid rgba(80,55,15,.35);position:relative}
+.card[data-finish=onyx] .chip{background:linear-gradient(135deg,#e9cf8a,#b88f3e)}
+.chip::before,.chip::after{content:"";position:absolute;left:0;right:0;height:1px;background:rgba(60,40,10,.35)}.chip::before{top:10px}.chip::after{bottom:10px}
+.card .vnum{font-family:"Red Hat Display",sans-serif;font-size:21px;letter-spacing:.08em;color:var(--ink-c);text-shadow:var(--emb)}
+.card-bot{display:flex;gap:30px;font-size:11px;color:var(--lab-c);text-transform:uppercase;letter-spacing:.06em}
+.card-bot b{display:block;color:var(--ink-c);font-size:14px;text-transform:none;letter-spacing:0;margin-top:3px;font-weight:600;text-shadow:var(--emb)}
+.finish{position:absolute;right:8px;bottom:30px;text-align:right}
+.finish-lab{font-size:12px;color:var(--muted);margin-bottom:10px}.finish-lab b{color:var(--cream);font-weight:600}
+.finish-dots{display:flex;gap:10px;justify-content:flex-end}
+.finish-dots button{width:26px;height:26px;border-radius:50%;border:0;padding:0;cursor:pointer;box-shadow:0 0 0 1px rgba(255,255,255,.18);transition:box-shadow .2s ease,transform .2s ease}
+.finish-dots button:hover{transform:translateY(-1px)}
+.finish-dots button[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink),0 0 0 3.5px var(--cream)}
+.fd-gold{background:linear-gradient(135deg,#9f7428,#f3da98 50%,#b0822e)}
+.fd-rose{background:linear-gradient(135deg,#a5695a,#f6d6c6 50%,#b57a66)}
+.fd-onyx{background:linear-gradient(135deg,#2c2a27,#0f0e0d)}
+.fd-auto{background:conic-gradient(#e6c473 0 33%,#efc2ae 0 66%,#1d1b19 0);position:relative}
+.fd-auto::after{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--ink)}
 .receipt{position:absolute;left:-8px;bottom:6px;width:330px;background:#fbfaf7;color:#111;padding:24px 24px 20px;border-radius:4px;transform:rotate(3deg);box-shadow:0 24px 50px rgba(0,0,0,.5);font-size:14px}
 .receipt::after{content:"";position:absolute;left:10px;right:10px;bottom:-7px;border-bottom:7px dotted #fbfaf7}
 .rc-head{display:flex;justify-content:space-between;font-size:12px;color:#6b6964;padding-bottom:12px;border-bottom:1px dashed #bdb8ae;margin-bottom:12px}
@@ -130,7 +153,8 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:4px;bac
 .demo-points li{display:flex;gap:16px;padding:15px 0;border-bottom:1px solid var(--line);color:#d8d6d0;font-size:16px}
 .demo-points li span{color:var(--amber);font-weight:700;font-size:13px;min-width:22px;padding-top:2px}
 .demo-row .fine{margin-top:22px;max-width:460px}
-.demo-stage{padding:22px;border:1px solid var(--line2);border-radius:44px;background:#111}
+.demo-stage{position:relative;padding:10px 0}
+.demo-stage::before{content:"";position:absolute;inset:8% -12% 0;background:radial-gradient(closest-side,rgba(245,168,0,.16),transparent);filter:blur(30px);z-index:0}
 /* compare */
 .cmp-head{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:end;margin-bottom:56px}
 .cmp-head .h2{margin-top:20px}
@@ -201,22 +225,23 @@ table.ct{width:100%;border-collapse:collapse;min-width:820px;font-size:15px}
  .wrap{padding:0 22px}.links{display:none}
  .hero{padding:56px 0 48px}.hero h1{font-size:62px}.hero .sub{font-size:18px}
  .facts{grid-template-columns:1fr 1fr 1fr}.facts div{padding-right:14px;margin-right:14px}.facts b{font-size:22px}
- .stage{height:470px}.card{width:300px;right:0;padding:20px 22px;border-radius:16px}.card .vnum{font-size:16px}.card-bot{gap:18px}.card-bot b{font-size:12px}.receipt{width:270px;padding:20px}
+ .stage{height:470px}.card{width:300px;right:0;padding:20px 22px;border-radius:16px}.card .vnum{font-size:16px}.card-bot{gap:18px}.card-bot b{font-size:12px}.receipt{width:270px;padding:20px}.finish{bottom:auto;top:250px;right:0}
  .rc-total b{font-size:28px}
  .sec{padding:84px 0}.h2{font-size:46px}
  .math{grid-template-columns:1fr}.controls{padding:30px 0;border-right:0;border-bottom:1px solid var(--paper-line)}.receive{padding:30px 0}
  .receive .amt{font-size:84px}
  .tl ol{grid-template-columns:1fr;gap:18px}.tl ol::before{left:7px;right:auto;top:8px;bottom:8px;width:2px;height:auto}
  .tl li{padding:0 0 0 34px;display:flex;justify-content:space-between;align-items:baseline}.tl li span{font-size:14px}.tl li b{margin:0}
- .demo-row{grid-template-columns:1fr;gap:40px;margin-top:72px;padding-top:56px}.demo-row .h2{font-size:44px}.demo-stage{justify-self:center;padding:14px;border-radius:38px}
+ .demo-row{grid-template-columns:1fr;gap:40px;margin-top:72px;padding-top:56px}.demo-row .h2{font-size:44px}.demo-stage{justify-self:center}
  .steps{grid-template-columns:1fr}.step,.step+.step{padding:30px 0;border-left:0;border-bottom:1px solid var(--line)}.step .n{font-size:72px}
  .feats{grid-template-columns:1fr}.feat,.feat:not(:nth-child(3n+1)){padding:28px 0;border-left:0}
  .cta{padding:96px 0 84px}.cta .h2{font-size:52px}
  .f2{grid-template-columns:1fr}
 }
-@media (prefers-reduced-motion:reduce){.tick-in{animation:none}.btn,.btn .arr{transition:none}}
+@media (prefers-reduced-motion:reduce){.card::before{animation:none;display:none}.card{transition:none}.tick-in{animation:none}.btn,.btn .arr{transition:none}}
 </style>
 <link rel="stylesheet" href="/directions/e/demo.css">
+<link rel="stylesheet" href="/directions/e/demo-skin.css">
 </head>
 <body>
 <div class="preview-bar">Design direction E: Payday Editorial. Draft for review, not the live site. <a href="/directions/">See all directions</a> &middot; <a href="/review/">Jana vs live comparison</a></div>
@@ -238,7 +263,7 @@ table.ct{width:100%;border-collapse:collapse;min-width:820px;font-size:15px}
       <div class="facts"><div><b>$1,500</b><span>Total access</span></div><div><b>0%</b><span>Bridge loan interest</span></div><div><b>None</b><span>Credit check</span></div></div>
     </div>
     <div class="stage" aria-label="Example: a Sarf card and a deposit receipt">
-      <div class="card" aria-hidden="true">
+      <div class="card" data-finish="gold" aria-hidden="true">
         <div class="card-top"><span class="vlogo">SARF</span><div class="chip"></div></div>
         <div class="vnum">&bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; 4471</div>
         <div class="card-bot"><div>Card holder<b>PRIYA SHAH</b></div><div>Expires<b>&bull;&bull;/&bull;&bull;</b></div><div>CVV<b>&bull;&bull;&bull;</b></div></div>
@@ -251,6 +276,15 @@ table.ct{width:100%;border-collapse:collapse;min-width:820px;font-size:15px}
         <div class="rc-row"><span>Interest</span><b>$0.00</b></div>
         <div class="rc-total"><span>You receive</span><b id="rc-amt">$640.00</b></div>
         <div class="rc-foot">Bridge loan repaid in 3 equal paycheck installments.</div>
+      </div>
+      <div class="finish" role="group" aria-label="Card finish">
+        <div class="finish-lab">Card finish: <b id="finish-name">Gold</b></div>
+        <div class="finish-dots">
+          <button type="button" class="fd-gold" data-finish="gold" aria-pressed="true" aria-label="Gold" title="Gold"></button>
+          <button type="button" class="fd-rose" data-finish="rose" aria-pressed="false" aria-label="Rose gold" title="Rose gold"></button>
+          <button type="button" class="fd-onyx" data-finish="onyx" aria-pressed="false" aria-label="Onyx" title="Onyx"></button>
+          <button type="button" class="fd-auto" data-finish="auto" aria-pressed="false" aria-label="Match my time of day" title="Match my time of day"></button>
+        </div>
       </div>
     </div>
   </div>
@@ -307,6 +341,9 @@ table.ct{width:100%;border-collapse:collapse;min-width:820px;font-size:15px}
         <p class="fine">Illustrative consumer experience. Account information and financial figures are for demonstration only, and the demo shows the current earned wage access flow, so its amounts may differ from the examples above.</p>
       </div>
       <div class="demo-stage">
+        <div class="iphone">
+          <span class="ip-btn ip-action" aria-hidden="true"></span><span class="ip-btn ip-volup" aria-hidden="true"></span><span class="ip-btn ip-voldn" aria-hidden="true"></span><span class="ip-btn ip-power" aria-hidden="true"></span>
+          <div class="ip-screen">
   <div class="pv-app-shell">
     <div id="pv-app">
       <div class="phone">
@@ -330,6 +367,10 @@ table.ct{width:100%;border-collapse:collapse;min-width:820px;font-size:15px}
       </div>
     </div>
   </div>
+            <div class="ip-island" aria-hidden="true"></div>
+            <div class="ip-glass" aria-hidden="true"></div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -451,5 +492,6 @@ table.ct{width:100%;border-collapse:collapse;min-width:820px;font-size:15px}
 })();
 </script>
 <script src="/directions/e/demo.js" defer></script>
+<script src="/directions/e/card.js" defer></script>
 </body>
 </html>
