@@ -1,26 +1,29 @@
 /* Sarf redesign (draft). Tokens taken from the Figma "Frame 4" style and the
    "Sarf Prototype · Desktop website" section: black, amber and cream, Inter. */
 :root{
-  --bg:#000000;
-  --surface:#17130d;
-  --surface-2:#1f1a11;
-  --border:#2e2718;
-  --track:#3a3220;
-  --chip:#402c00;
-  --amber:#f5a800;
-  --amber-ink:#1a1200;
-  --cream:#f7f3e8;
-  --muted:#a8a18c;
-  --ok:#7ad08f;
-  --warn:#f5a800;
+  /* Colors follow the live sarf.space tokens (index.html :root) so the
+     application preview matches the current site; layout follows the
+     Figma "Sarf Prototype · Desktop website" section. */
+  --bg:#07090E;
+  --surface:#0D1018;
+  --surface-2:#141824;
+  --border:rgba(245,168,0,0.16);
+  --track:rgba(234,229,216,0.12);
+  --chip:rgba(245,168,0,0.14);
+  --amber:#F5A800;
+  --amber-ink:#07090E;
+  --cream:#EAE5D8;
+  --muted:rgba(234,229,216,0.6);
+  --ok:#4ade80;
+  --warn:#F5A800;
   --danger:#ef7a6a;
-  --radius:16px;
-  --radius-btn:14px;
-  --maxw:1312px;
+  --radius:20px;
+  --radius-btn:16px;
+  --maxw:1280px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--cream);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{background:var(--bg);color:var(--cream);font-family:'DM Sans',Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}
 img,svg{display:block}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
@@ -32,10 +35,10 @@ input,textarea,select{font:inherit;color:inherit}
 /* Wordmark */
 .wordmark{display:flex;align-items:center;gap:8px;text-decoration:none}
 /* Logo mark: the existing sarf.space logo (logo-sarf.webp / .png), shown in a circle as on the live site */
-.wordmark .mark{width:30px;height:30px;border-radius:50%;overflow:hidden;background:#111;display:inline-flex;align-items:center;justify-content:center;flex:none;box-shadow:0 0 16px rgba(245,168,0,.35)}
+.wordmark .mark{width:32px;height:32px;border-radius:50%;overflow:hidden;background:#111;display:inline-flex;align-items:center;justify-content:center;flex:none;box-shadow:0 0 16px rgba(245,168,0,.35)}
 .wordmark .mark picture{display:contents}
 .wordmark .mark img{width:110%;height:110%;object-fit:cover}
-.wordmark .name{font-weight:700;font-size:18px;color:var(--cream)}
+.wordmark .name{font-family:Inter,sans-serif;font-weight:700;font-size:14px;letter-spacing:.22em;text-transform:uppercase;color:var(--cream)}
 
 /* Type helpers */
 .eyebrow{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--amber)}
@@ -51,8 +54,8 @@ input,textarea,select{font:inherit;color:inherit}
 /* Buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:17px 22px;border-radius:var(--radius-btn);font-weight:600;font-size:16px;text-decoration:none;transition:transform .15s ease,background .15s ease,opacity .15s}
 .btn:active{transform:translateY(1px)}
-.btn-primary{background:var(--amber);color:var(--amber-ink)}
-.btn-primary:hover{background:#ffb81a}
+.btn-primary{background:linear-gradient(135deg,#F5A800 0%,#FFC53D 50%,#F5A800 100%);color:var(--amber-ink);font-weight:700;box-shadow:0 4px 24px rgba(245,168,0,0.25)}
+.btn-primary:hover{box-shadow:0 6px 32px rgba(245,168,0,0.4)}
 .btn-primary[disabled]{opacity:.45;cursor:not-allowed}
 .btn-secondary{background:var(--surface);color:var(--cream);border:1px solid var(--border)}
 .btn-secondary:hover{background:var(--surface-2)}
