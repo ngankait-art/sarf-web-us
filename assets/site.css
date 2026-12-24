@@ -35,7 +35,7 @@ input,textarea,select{font:inherit;color:inherit}
 .wordmark .mark{width:30px;height:30px;border-radius:50%;overflow:hidden;background:#111;display:inline-flex;align-items:center;justify-content:center;flex:none}
 .wordmark .mark picture{display:contents}
 .wordmark .mark img{width:110%;height:110%;object-fit:cover}
-.wordmark .name{font-weight:700;font-size:18px;color:var(--cream)}
+.wordmark .name{font-weight:700;font-size:15px;letter-spacing:.22em;color:var(--cream)}
 
 /* Type helpers */
 .eyebrow{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--amber)}
