@@ -146,7 +146,16 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:4px;bac
 .step p{color:#b0b0b0;font-size:16px}
 .step .det{display:inline-block;margin-top:18px;font-size:13px;font-weight:600;color:var(--cream);border:1px solid var(--line2);padding:6px 10px;border-radius:6px}
 /* demo */
-.demo-row{display:grid;grid-template-columns:1fr auto;gap:72px;align-items:center;margin-top:110px;padding-top:72px;border-top:1px solid var(--line2)}
+.demo-sec{background:var(--ink);padding:120px 0;border-top:1px solid var(--line)}
+.demo-row{display:grid;grid-template-columns:1fr auto;gap:72px;align-items:center}
+.demo-cap{display:none}
+.demo-sec.is-pinned{padding:0}
+.is-pinned .demo-stick{position:sticky;top:var(--navh,66px);height:calc(100vh - var(--navh,66px));overflow:hidden}
+.is-pinned .demo-row{display:block;height:100%;position:relative;max-width:none;padding:0}
+.is-pinned .demo-copy{position:absolute;top:50%;left:max(40px,calc((100% - 1280px)/2 + 40px));width:min(540px,40%);transform:translateY(-50%);will-change:transform,opacity}
+.is-pinned .demo-stage{position:absolute;left:0;top:0;padding:0;transform-origin:0 0;will-change:transform}
+.is-pinned .demo-stick::after{content:"";position:absolute;left:0;right:0;bottom:0;height:160px;background:linear-gradient(to bottom,rgba(11,11,11,0),var(--ink));pointer-events:none;opacity:var(--veil,1);z-index:2}
+.is-pinned .demo-cap{display:block;position:absolute;left:0;right:0;bottom:16px;text-align:center;font-size:12px;color:var(--muted);opacity:var(--cap,0);z-index:3;margin:0}
 .demo-row .h2{font-size:60px;margin:20px 0 20px}
 .demo-row .lede{color:#b0b0b0}
 .demo-points{list-style:none;margin:30px 0 0;border-top:1px solid var(--line)}
@@ -232,7 +241,7 @@ table.ct{width:100%;border-collapse:collapse;min-width:820px;font-size:15px}
  .receive .amt{font-size:84px}
  .tl ol{grid-template-columns:1fr;gap:18px}.tl ol::before{left:7px;right:auto;top:8px;bottom:8px;width:2px;height:auto}
  .tl li{padding:0 0 0 34px;display:flex;justify-content:space-between;align-items:baseline}.tl li span{font-size:14px}.tl li b{margin:0}
- .demo-row{grid-template-columns:1fr;gap:40px;margin-top:72px;padding-top:56px}.demo-row .h2{font-size:44px}.demo-stage{justify-self:center}
+ .demo-sec{padding:84px 0}.demo-row{grid-template-columns:1fr;gap:40px}.demo-row .h2{font-size:44px}.demo-stage{justify-self:center}
  .steps{grid-template-columns:1fr}.step,.step+.step{padding:30px 0;border-left:0;border-bottom:1px solid var(--line)}.step .n{font-size:72px}
  .feats{grid-template-columns:1fr}.feat,.feat:not(:nth-child(3n+1)){padding:28px 0;border-left:0}
  .cta{padding:96px 0 84px}.cta .h2{font-size:52px}
@@ -332,8 +341,13 @@ table.ct{width:100%;border-collapse:collapse;min-width:820px;font-size:15px}
       <div class="step"><div class="n">2</div><h3>Get up to $1,500 at 0%</h3><p>Access up to $700 as a 0% bridge loan, plus your earned wages. Your assessment fee is shown before you continue.</p><span class="det">Fee shown before you confirm</span></div>
       <div class="step"><div class="n">3</div><h3>Repay automatically</h3><p>Earned wages come out of your next paycheck. Any bridge loan is split into three payments starting with the one after.</p><span class="det">3 equal installments</span></div>
     </div>
-    <div class="demo-row" id="demo">
-      <div>
+  </div>
+</section>
+
+<section class="demo-sec" id="demo" aria-label="App demo">
+  <div class="demo-stick">
+    <div class="wrap demo-row">
+      <div class="demo-copy">
         <div class="lab">Demo</div>
         <h2 class="h2 serif">Try the app <em>before</em> you sign up.</h2>
         <p class="lede">Tap through the same flow a Sarf customer sees, from checking eligibility to funds on the Sarf card.</p>
@@ -373,6 +387,7 @@ table.ct{width:100%;border-collapse:collapse;min-width:820px;font-size:15px}
         </div>
       </div>
     </div>
+    <p class="demo-cap">Illustrative consumer experience. Figures are for demonstration only.</p>
   </div>
 </section>
 
@@ -493,5 +508,6 @@ table.ct{width:100%;border-collapse:collapse;min-width:820px;font-size:15px}
 </script>
 <script src="/directions/e/demo.js" defer></script>
 <script src="/directions/e/card.js" defer></script>
+<script src="/directions/e/reveal.js" defer></script>
 </body>
 </html>

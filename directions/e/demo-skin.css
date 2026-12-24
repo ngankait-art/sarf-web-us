@@ -48,5 +48,5 @@
 #pv-app .vcard-bottom{color:rgba(43,31,12,.62) !important}
 #pv-app .vcard-bottom b{color:#2b1f0c !important}
 
-@media (min-width:1081px){.iphone{transform:scale(1.1);transform-origin:center top;margin-bottom:68px}}
+@media (min-width:1081px){.demo-sec:not(.is-pinned) .iphone{transform:scale(1.1);transform-origin:center top;margin-bottom:68px}}
 @media (max-width:380px){.iphone{transform:scale(.9);transform-origin:top center;margin-bottom:-60px}}
