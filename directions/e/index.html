@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Sarf | Design direction E: Payday Editorial (draft)</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b0b0b;--char:#141414;--char2:#1b1b1b;--line:#262626;--line2:#333;--paper:#f4f2ed;--paper-line:#d9d5cc;--on-paper:#111;--muted:#8e8e8e;--muted-p:#5d5b57;--amber:#F5A800;--cream:#f6f4ef}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--ink);color:var(--cream);font-family:"Schibsted Grotesk",system-ui,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;font-feature-settings:"tnum" 1}
+a{color:inherit}img{display:block;max-width:100%}button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}input,textarea{font:inherit}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 40px}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
+.preview-bar{font-size:12px;text-align:center;padding:8px 16px;background:#000;color:#9a9a9a;border-bottom:1px solid var(--line)}
+.preview-bar a{color:var(--amber);font-weight:600}
+/* nav */
+.nav{position:sticky;top:0;z-index:40;background:rgba(11,11,11,.92);backdrop-filter:saturate(1.2) blur(8px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:68px;gap:24px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo{width:30px;height:30px;border-radius:50%;overflow:hidden;background:#111;display:inline-flex;flex:none}
+.logo picture{display:contents}.logo img{width:110%;height:110%;object-fit:cover;margin:-5%}
+.logo.sm{width:22px;height:22px}
+.word{font-weight:700;font-size:14px;letter-spacing:.24em}
+.links{display:flex;gap:32px;font-size:15px;color:#bdbdbd}.links a{text-decoration:none}.links a:hover{color:var(--cream)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 26px;border-radius:8px;font-weight:600;font-size:16px;text-decoration:none;transition:transform .15s ease,background .15s ease}
+.btn-amber{background:var(--amber);color:#111}.btn-amber:hover{transform:translateY(-1px);background:#ffb51f}
+.btn-sm{height:40px;padding:0 18px;font-size:14px}
+.btn .arr{display:inline-block;transition:transform .15s ease}.btn:hover .arr{transform:translateX(3px)}
+.tlink{font-weight:600;font-size:16px;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
+.lab{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:600;color:var(--amber)}
+.lab::before{content:"";width:28px;height:2px;background:var(--amber)}
+.on-paper .lab{color:#9a6a00}.on-paper .lab::before{background:#9a6a00}
+/* hero */
+.hero{padding:88px 0 72px;border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:center}
+.hero h1{font-size:112px;line-height:.95;letter-spacing:-.02em;margin:26px 0 28px}
+.hero h1 .zero{font-family:"Schibsted Grotesk",sans-serif;font-weight:800;letter-spacing:-.05em;color:var(--amber);font-size:.92em}
+.hero h1 em{font-style:italic;color:#bdbdbd}
+.hero .sub{font-size:20px;line-height:1.5;color:#b9b9b9;max-width:520px}
+.hero-ctas{display:flex;align-items:center;gap:28px;margin:36px 0 44px;flex-wrap:wrap}
+.facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:0;border-top:1px solid var(--line);padding-top:22px;max-width:600px}
+.facts div{padding-right:28px;margin-right:28px;border-right:1px solid var(--line)}.facts div:last-child{border:0;margin:0;padding:0}
+.facts b{display:block;font-size:28px;font-weight:700;letter-spacing:-.02em}.facts span{font-size:13px;color:var(--muted)}
+/* card + receipt */
+.stage{position:relative;height:560px}
+.card{position:absolute;top:10px;right:12px;width:400px;aspect-ratio:1.586;border-radius:20px;background:var(--amber);color:#111;padding:26px 28px;display:flex;flex-direction:column;justify-content:space-between;transform:rotate(-7deg);box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.card-top{display:flex;justify-content:space-between;align-items:center}
+.card-top .brand .word{font-size:15px}.card .logo{background:#111}
+.card .net{font-size:12px;font-weight:700;letter-spacing:.14em}
+.chip{width:46px;height:36px;border-radius:7px;background:#e09400;border:1px solid rgba(0,0,0,.18);position:relative}
+.chip::before,.chip::after{content:"";position:absolute;left:0;right:0;height:1px;background:rgba(0,0,0,.22)}.chip::before{top:12px}.chip::after{bottom:12px}
+.card-bot{display:flex;justify-content:space-between;align-items:flex-end;font-size:13px;font-weight:600}
+.card-bot .big{font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.receipt{position:absolute;left:0;bottom:0;width:330px;background:#fbfaf7;color:#111;padding:24px 24px 20px;border-radius:4px;transform:rotate(3deg);box-shadow:0 24px 50px rgba(0,0,0,.5);font-size:14px}
+.receipt::after{content:"";position:absolute;left:10px;right:10px;bottom:-7px;border-bottom:7px dotted #fbfaf7}
+.rc-head{display:flex;justify-content:space-between;font-size:12px;color:#6b6964;padding-bottom:12px;border-bottom:1px dashed #bdb8ae;margin-bottom:12px}
+.rc-row{display:flex;justify-content:space-between;padding:5px 0}.rc-row span{color:#55534f}
+.rc-total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px dashed #bdb8ae;margin-top:10px;padding-top:12px}
+.rc-total b{font-size:34px;letter-spacing:-.03em}
+.rc-foot{margin-top:10px;font-size:12px;color:#6b6964}
+/* ticker */
+.ticker{background:var(--amber);color:#111;overflow:hidden;border-bottom:1px solid #000}
+.tick-in{display:flex;width:max-content;animation:tick 38s linear infinite}
+.tick-set{display:flex;align-items:center;gap:26px;padding:15px 13px;font-weight:700;font-size:16px;white-space:nowrap}
+.tick-set b{font-size:8px}
+@keyframes tick{to{transform:translateX(-50%)}}
+/* sections */
+.sec{padding:120px 0}
+.on-paper{background:var(--paper);color:var(--on-paper)}
+.h2{font-size:72px;line-height:1;letter-spacing:-.015em}
+.h2 em{font-style:italic}
+.lede{font-size:19px;line-height:1.55;color:var(--muted);max-width:520px}
+.on-paper .lede{color:var(--muted-p)}
+/* math */
+.math-head{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:end;margin-bottom:64px}
+.math-head .h2{margin-top:20px}
+.math{display:grid;grid-template-columns:1fr 1.15fr;border-top:2px solid var(--on-paper)}
+.controls{padding:36px 48px 36px 0;border-right:1px solid var(--paper-line)}
+.sl{display:block;margin-bottom:34px}
+.sl-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px;font-weight:600}
+.sl-top b{font-size:30px;letter-spacing:-.02em}
+.sl small{display:block;font-size:13px;color:var(--muted-p);font-weight:400;margin-top:2px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:3px;background:var(--on-paper)}
+input[type=range]::-moz-range-track{height:3px;background:var(--on-paper)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:4px;background:var(--amber);border:2px solid var(--on-paper);margin-top:-10px}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:4px;background:var(--amber);border:2px solid var(--on-paper)}
+.sum{display:grid;gap:10px;font-size:15px;padding-top:6px}
+.sum div{display:flex;justify-content:space-between;border-bottom:1px solid var(--paper-line);padding-bottom:10px}
+.sum div:last-child{border:0}
+.receive{padding:36px 0 36px 48px}
+.receive .k{font-size:15px;font-weight:600;color:var(--muted-p)}
+.receive .amt{font-size:120px;font-weight:800;letter-spacing:-.05em;line-height:1;margin:6px 0 4px}
+.receive .note{font-size:14px;color:var(--muted-p)}
+.tl{margin-top:44px;position:relative}
+.tl ol{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);position:relative}
+.tl ol::before{content:"";position:absolute;left:8px;right:8px;top:8px;height:2px;background:var(--on-paper)}
+.tl li{position:relative;padding-top:30px;padding-right:10px}
+.tl li::before{content:"";position:absolute;top:1px;left:0;width:16px;height:16px;border-radius:50%;background:var(--paper);border:2px solid var(--on-paper)}
+.tl li.now::before{background:var(--amber)}
+.tl li span{display:block;font-size:12px;color:var(--muted-p)}
+.tl li b{display:block;font-size:18px;letter-spacing:-.01em;margin-top:2px}
+.tl li.now b{color:#9a6a00}
+.tl .zero-line{margin-top:26px;font-size:14px;color:var(--muted-p);display:flex;justify-content:space-between;border-top:1px solid var(--paper-line);padding-top:14px}
+.tl .zero-line b{color:var(--on-paper)}
+.fine{font-size:12.5px;color:var(--muted);line-height:1.5}
+.on-paper .fine{color:var(--muted-p)}
+/* how */
+.how-head{margin-bottom:64px;max-width:760px}
+.how-head .h2{margin-top:20px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line2)}
+.step{padding:36px 40px 0 0}
+.step + .step{padding-left:40px;border-left:1px solid var(--line)}
+.step .n{font-family:"Instrument Serif",serif;font-size:96px;line-height:.9;color:var(--amber)}
+.step h3{font-size:24px;font-weight:700;letter-spacing:-.01em;margin:20px 0 10px}
+.step p{color:#b0b0b0;font-size:16px}
+.step .det{display:inline-block;margin-top:18px;font-size:13px;font-weight:600;color:var(--cream);border:1px solid var(--line2);padding:6px 10px;border-radius:6px}
+/* compare */
+.cmp-head{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:end;margin-bottom:56px}
+.cmp-head .h2{margin-top:20px}
+.table-wrap{overflow-x:auto;border-top:2px solid var(--on-paper)}
+table.ct{width:100%;border-collapse:collapse;min-width:820px;font-size:15px}
+.ct th,.ct td{text-align:left;padding:18px 16px;border-bottom:1px solid var(--paper-line);vertical-align:middle}
+.ct thead th{font-size:13px;font-weight:600;color:var(--muted-p);padding-top:14px;padding-bottom:14px}
+.ct tbody th{font-weight:600}
+.ct tr.us{background:#fff}
+.ct tr.us th,.ct tr.us td{font-weight:700}
+.ct tr.us th{box-shadow:inset 4px 0 0 var(--amber)}
+.ct-name{display:flex;align-items:center;gap:10px}
+.ct-logo{width:22px;height:22px;object-fit:contain;border-radius:5px;background:#fff;border:1px solid var(--paper-line)}
+.ct-blank{width:22px;height:22px;border-radius:5px;border:1px dashed #b5b0a6}
+.cmp-note{margin-top:18px}
+/* features */
+.feats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line2)}
+.feat{padding:36px 36px 44px 0;border-bottom:1px solid var(--line)}
+.feat:not(:nth-child(3n+1)){padding-left:36px;border-left:1px solid var(--line)}
+.feat .idx{font-size:13px;font-weight:700;color:var(--amber)}
+.feat h3{font-size:22px;font-weight:700;letter-spacing:-.01em;margin:16px 0 10px}
+.feat p{color:#a9a9a9;font-size:16px}
+.feats-head{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:end;margin-bottom:56px}
+.feats-head .h2{margin-top:20px}
+/* faq */
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:72px}
+.faq-grid .h2{margin:20px 0 22px}
+.faq{border-top:2px solid var(--on-paper)}
+.faq details{border-bottom:1px solid var(--paper-line)}
+.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0;font-size:19px;font-weight:600;cursor:pointer}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{flex:none;width:14px;height:14px;position:relative}
+.faq summary i::before,.faq summary i::after{content:"";position:absolute;background:var(--on-paper);transition:transform .2s ease}
+.faq summary i::before{left:0;right:0;top:6px;height:2px}.faq summary i::after{top:0;bottom:0;left:6px;width:2px}
+.faq details[open] summary i::after{transform:scaleY(0)}
+.faq details p{padding:0 40px 26px 0;color:var(--muted-p);font-size:16px}
+/* cta */
+.cta{padding:140px 0 120px;text-align:center;border-bottom:1px solid var(--line)}
+.cta .h2{font-size:96px;max-width:1000px;margin:0 auto 34px}
+.cta .h2 em{color:var(--amber)}
+.cta p{color:#b0b0b0;margin-bottom:36px;font-size:18px}
+.notes{padding:44px 0;border-bottom:1px solid var(--line)}
+.notes ol{padding-left:18px;display:grid;gap:8px;max-width:900px}
+.foot{padding:36px 0 48px}
+.foot-in{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;color:var(--muted);font-size:14px}
+.foot a{color:var(--cream)}
+/* modal */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;padding:20px;z-index:100}
+.modal-overlay.open{display:flex}
+.modal{background:var(--paper);color:var(--on-paper);width:100%;max-width:520px;border-radius:12px;padding:30px;max-height:92vh;overflow:auto}
+.modal-head{display:flex;justify-content:space-between;gap:16px;margin-bottom:20px}
+.modal-title{font-family:"Instrument Serif",serif;font-size:36px;line-height:1.05}
+.modal-sub{color:var(--muted-p);font-size:15px;margin-top:6px}
+.modal-x{font-size:28px;line-height:1;color:var(--muted-p);height:32px}
+.f{display:block;margin-bottom:14px}.f span{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+.f input,.f textarea{width:100%;padding:12px 14px;border:1px solid #c9c4ba;border-radius:8px;background:#fff;color:#111;font-size:15px}
+.f input:focus,.f textarea:focus{outline:2px solid var(--amber);border-color:var(--amber)}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#w-err{color:#b3261e;font-size:14px;min-height:20px;margin-bottom:6px}
+.btn-block{width:100%}
+.muted-p{color:var(--muted-p)}
+@media (max-width:1080px){
+ .hero h1{font-size:84px}.hero-grid{grid-template-columns:1fr}.stage{height:500px;max-width:560px}
+ .math-head,.cmp-head,.feats-head,.faq-grid{grid-template-columns:1fr;gap:24px}
+ .h2{font-size:56px}.cta .h2{font-size:68px}
+}
+@media (max-width:820px){
+ .wrap{padding:0 22px}.links{display:none}
+ .hero{padding:56px 0 48px}.hero h1{font-size:62px}.hero .sub{font-size:18px}
+ .facts{grid-template-columns:1fr 1fr 1fr}.facts div{padding-right:14px;margin-right:14px}.facts b{font-size:22px}
+ .stage{height:430px}.card{width:300px;right:0;padding:20px 22px;border-radius:16px}.card-bot .big{font-size:24px}.receipt{width:270px;padding:20px}
+ .rc-total b{font-size:28px}
+ .sec{padding:84px 0}.h2{font-size:46px}
+ .math{grid-template-columns:1fr}.controls{padding:30px 0;border-right:0;border-bottom:1px solid var(--paper-line)}.receive{padding:30px 0}
+ .receive .amt{font-size:84px}
+ .tl ol{grid-template-columns:1fr;gap:18px}.tl ol::before{left:7px;right:auto;top:8px;bottom:8px;width:2px;height:auto}
+ .tl li{padding:0 0 0 34px;display:flex;justify-content:space-between;align-items:baseline}.tl li span{font-size:14px}.tl li b{margin:0}
+ .steps{grid-template-columns:1fr}.step,.step+.step{padding:30px 0;border-left:0;border-bottom:1px solid var(--line)}.step .n{font-size:72px}
+ .feats{grid-template-columns:1fr}.feat,.feat:not(:nth-child(3n+1)){padding:28px 0;border-left:0}
+ .cta{padding:96px 0 84px}.cta .h2{font-size:52px}
+ .f2{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.tick-in{animation:none}.btn,.btn .arr{transition:none}}
+</style>
+</head>
+<body>
+<div class="preview-bar">Design direction E: Payday Editorial. Draft for review, not the live site. <a href="/directions/">See all directions</a> &middot; <a href="/review/">Jana vs live comparison</a></div>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="/directions/e/" aria-label="Sarf home"><span class="logo"><picture><source srcset="/logo-sarf.webp" type="image/webp"><img src="/logo-sarf.png" alt="" width="501" height="512"></picture></span><span class="word">SARF</span></a>
+    <nav class="links" aria-label="Primary"><a href="#math">The math</a><a href="#how">How it works</a><a href="#compare">Compare</a><a href="#faq">FAQ</a></nav>
+    <button class="btn btn-amber btn-sm" data-open-waitlist>Get early access</button>
+  </div>
+</header>
+<main id="main">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="lab">Earned wage access and 0% bridge loans</div>
+      <h1 class="serif">Get cash at <span class="zero">0%</span> interest. <em>Always.</em></h1>
+      <p class="sub">Up to $1,500 from the pay you have already earned plus a 0% bridge loan. Verified by your payroll, not your credit score.</p>
+      <div class="hero-ctas"><button class="btn btn-amber" data-open-waitlist>Get early access <span class="arr" aria-hidden="true">&rarr;</span></button><a class="tlink" href="#math">See the math</a></div>
+      <div class="facts"><div><b>$1,500</b><span>Total access</span></div><div><b>0%</b><span>Bridge loan interest</span></div><div><b>None</b><span>Credit check</span></div></div>
+    </div>
+    <div class="stage" aria-label="Example: a Sarf card and a deposit receipt">
+      <div class="card" aria-hidden="true">
+        <div class="card-top"><span class="brand"><span class="logo"><picture><source srcset="/logo-sarf.webp" type="image/webp"><img src="/logo-sarf.png" alt="" width="501" height="512"></picture></span><span class="word">SARF</span></span><span class="net">DEBIT</span></div>
+        <div class="chip"></div>
+        <div class="card-bot"><div><div style="font-size:11px;letter-spacing:.12em;margin-bottom:6px">AVAILABLE</div><div class="big">$640.00</div></div><span>0% bridge</span></div>
+      </div>
+      <div class="receipt">
+        <div class="rc-head"><span>Deposit to Sarf card</span><span>Example</span></div>
+        <div class="rc-row"><span>Earned wages</span><b>+$250.00</b></div>
+        <div class="rc-row"><span>0% bridge loan</span><b>+$400.00</b></div>
+        <div class="rc-row"><span>Assessment fee</span><b>&minus;$10.00</b></div>
+        <div class="rc-row"><span>Interest</span><b>$0.00</b></div>
+        <div class="rc-total"><span>You receive</span><b id="rc-amt">$640.00</b></div>
+        <div class="rc-foot">Bridge loan repaid in 3 equal paycheck installments.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker" aria-label="Key terms"><div class="tick-in"><div class="tick-set"><span>0% interest on bridge loans</span><b aria-hidden="true">&#9679;</b><span>No credit check</span><b aria-hidden="true">&#9679;</b><span>Up to $1,500 in total access</span><b aria-hidden="true">&#9679;</b><span>Repaid from your paycheck</span><b aria-hidden="true">&#9679;</b><span>One flat fee, shown upfront</span><b aria-hidden="true">&#9679;</b><span>Funds load to your Sarf card</span><b aria-hidden="true">&#9679;</b></div><div class="tick-set" aria-hidden="true"><span>0% interest on bridge loans</span><b aria-hidden="true">&#9679;</b><span>No credit check</span><b aria-hidden="true">&#9679;</b><span>Up to $1,500 in total access</span><b aria-hidden="true">&#9679;</b><span>Repaid from your paycheck</span><b aria-hidden="true">&#9679;</b><span>One flat fee, shown upfront</span><b aria-hidden="true">&#9679;</b><span>Funds load to your Sarf card</span><b aria-hidden="true">&#9679;</b></div></div></div>
+
+<section class="sec on-paper" id="math">
+  <div class="wrap">
+    <div class="math-head">
+      <div><div class="lab">The math</div><h2 class="h2 serif">See what you get, and <em>exactly</em> when you pay it back.</h2></div>
+      <p class="lede">Move the sliders. Total access is capped at $1,500 and the bridge loan at $700. The first assessment is $10.</p>
+    </div>
+    <div class="math">
+      <div class="controls">
+        <label class="sl"><span class="sl-top"><span>Earned wages<small>Pay you have already earned</small></span><b id="cv-e">$250</b></span><input type="range" id="c-e" min="0" max="800" step="10" value="250" aria-label="Earned wages"></label>
+        <label class="sl"><span class="sl-top"><span>0% bridge loan<small>Up to $700, no interest</small></span><b id="cv-b">$400</b></span><input type="range" id="c-b" min="0" max="700" step="10" value="400" aria-label="Bridge loan"></label>
+        <div class="sum"><div><span>Total access</span><b id="c-t">$650.00</b></div><div><span>Assessment fee (first loan)</span><b id="c-f">&minus;$10.00</b></div><div><span>Interest</span><b>$0.00</b></div></div>
+      </div>
+      <div class="receive">
+        <div class="k">You receive today</div>
+        <div class="amt" id="c-r">$640.00</div>
+        <div class="note">Loaded to your Sarf card.</div>
+        <div class="tl">
+          <ol id="tl">
+            <li class="now"><span>Today</span><b id="t0">+$640.00</b></li>
+            <li><span>Next paycheck</span><b id="t1">&minus;$250.00</b></li>
+            <li><span>Paycheck 2</span><b id="t2">&minus;$133.33</b></li>
+            <li><span>Paycheck 3</span><b id="t3">&minus;$133.33</b></li>
+            <li><span>Paycheck 4</span><b id="t4">&minus;$133.34</b></li>
+          </ol>
+          <div class="zero-line"><span>Total interest over the loan</span><b>$0.00</b></div>
+        </div>
+        <p class="fine" style="margin-top:18px">Illustrative example. Later assessments are $20, or $35 when you request $700 or more. Subject to eligibility and approval.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="how">
+  <div class="wrap">
+    <div class="how-head"><div class="lab">How it works</div><h2 class="h2 serif">From signup to cash in three steps.</h2></div>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Connect your payroll</h3><p>Link your employer through our payroll integration. We verify your income, not your credit score.</p><span class="det">About 60 seconds</span></div>
+      <div class="step"><div class="n">2</div><h3>Get up to $1,500 at 0%</h3><p>Access up to $700 as a 0% bridge loan, plus your earned wages. Your assessment fee is shown before you continue.</p><span class="det">Fee shown before you confirm</span></div>
+      <div class="step"><div class="n">3</div><h3>Repay automatically</h3><p>Earned wages come out of your next paycheck. Any bridge loan is split into three payments starting with the one after.</p><span class="det">3 equal installments</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec on-paper" id="compare">
+  <div class="wrap">
+    <div class="cmp-head">
+      <div><div class="lab">Compare</div><h2 class="h2 serif">Lending should not cost you more than you <em>borrowed.</em></h2></div>
+      <p class="lede">EarnIn and Dave give early wage access but no 0% bridge loan. SoFi and Upstart lend, but charge interest. Sarf combines both, using verified payroll instead of a credit score.</p>
+    </div>
+    <div class="table-wrap"><table class="ct">
+      <thead><tr><th scope="col">Provider</th><th scope="col">Type</th><th scope="col">Rate</th><th scope="col">Fees</th><th scope="col">Credit check</th><th scope="col">Max amount</th></tr></thead>
+      <tbody><tr class="us"><th scope="row"><span class="ct-name"><span class="logo sm"><picture><source srcset="/logo-sarf.webp" type="image/webp"><img src="/logo-sarf.png" alt="" width="501" height="512"></picture></span><b>Sarf</b></span></th><td>0% Loan + EWA</td><td>0% always</td><td>$10-$35 assessment fee</td><td>None</td><td>$1,500</td></tr>
+<tr><th scope="row"><span class="ct-name"><img src="/logo-earnin.png" alt="" class="ct-logo" loading="lazy">EarnIn</span></th><td>EWA only</td><td>Tips expected</td><td>None</td><td>None</td><td>$150/day</td></tr>
+<tr><th scope="row"><span class="ct-name"><img src="/logo-dave.svg" alt="" class="ct-logo" loading="lazy">Dave</span></th><td>EWA only</td><td>Tips expected</td><td>$1/month membership</td><td>None</td><td>$500</td></tr>
+<tr><th scope="row"><span class="ct-name"><img src="/logo-sofi.png" alt="" class="ct-logo" loading="lazy">SoFi</span></th><td>Personal loan</td><td>8-29% APR</td><td>None</td><td>Required</td><td>$100,000</td></tr>
+<tr><th scope="row"><span class="ct-name"><img src="/logo-upstart.png" alt="" class="ct-logo" loading="lazy">Upstart</span></th><td>Personal loan</td><td>7-35% APR</td><td>Up to 12%</td><td>Required</td><td>$50,000</td></tr>
+<tr><th scope="row"><span class="ct-name"><span class="ct-blank" aria-hidden="true"></span>Credit Cards</span></th><td>Revolving credit</td><td>20-30% APR</td><td>Cash-advance fees</td><td>Required</td><td>Varies</td></tr></tbody>
+    </table></div>
+    <p class="fine cmp-note">Financial Assessment: $10 for your first loan. After that, $20 for loans under $700 and $35 for loans of $700 or more.</p>
+  </div>
+</section>
+
+<section class="sec" id="get">
+  <div class="wrap">
+    <div class="feats-head"><div><div class="lab">What you get</div><h2 class="h2 serif">Built for people the system <em>left behind.</em></h2></div><p class="lede">Sarf uses verified income and payroll information instead of a traditional credit score.</p></div>
+    <div class="feats"><div class="feat"><span class="idx">01</span><h3>Money you have already earned</h3><p>Access money you have already earned before payday. The amount is based on your verified payroll information.</p></div>
+<div class="feat"><span class="idx">02</span><h3>Regulated financial infrastructure</h3><p>Sarf uses bank-grade security and regulated financial infrastructure to protect your information and funds.</p></div>
+<div class="feat"><span class="idx">03</span><h3>Funds you can use right away</h3><p>Approved funds load directly onto your Sarf card so they can be used without waiting for a separate bank transfer.</p></div>
+<div class="feat"><span class="idx">04</span><h3>Repayment that follows your paychecks</h3><p>Earned-wage access is repaid from your next paycheck, while bridge-loan payments begin with the following paycheck.</p></div>
+<div class="feat"><span class="idx">05</span><h3>Qualification without a credit pull</h3><p>Qualification is based on verified employment, income, and payroll information.</p></div>
+<div class="feat"><span class="idx">06</span><h3>Truly 0% on every bridge loan</h3><p>The bridge loan carries 0% interest with no compounding. A separate flat Financial Assessment fee applies: $10 first, then $20, or $35 when requesting $700 or more.</p></div></div>
+  </div>
+</section>
+
+<section class="sec on-paper" id="faq">
+  <div class="wrap faq-grid">
+    <div><div class="lab">FAQ</div><h2 class="h2 serif">Questions, answered.</h2><p class="lede">Something else? Write to <a href="mailto:contact@sarf.space">contact@sarf.space</a>.</p></div>
+    <div class="faq"><details><summary><span>How can Sarf offer a 0% bridge loan?</span><i aria-hidden="true"></i></summary><p>Sarf connects to your payroll provider and verifies your employer, income and pay history directly. Because repayment is scheduled against your paychecks through that connection, Sarf does not price the loan with interest. The only stated charge is a flat Sarf Financial Assessment fee, shown to you before you continue.</p></details>
+<details><summary><span>What is the Sarf Financial Assessment?</span><i aria-hidden="true"></i></summary><p>A flat fee covers the Sarf Financial Assessment. Sarf verifies your employer, income, cash flow, and employment history through your payroll connection. It is separate from the amount you access, and your bridge loan is always 0% interest. Your first assessment is $10. After that it is $20, or $35 on later assessments when you request $700 or more.</p></details>
+<details><summary><span>How much can I access?</span><i aria-hidden="true"></i></summary><p>Eligible users may access up to $1,500 in total, based on verified income and earned wages. The amount may be entirely earned wage access, or a combination of earned wages and an additional 0% bridge loan. The bridge-loan portion is limited to $700. All amounts remain subject to eligibility and approval.</p></details>
+<details><summary><span>How does repayment work?</span><i aria-hidden="true"></i></summary><p>Your earned-wage access is deducted automatically from your next paycheck. Any bridge loan is divided into three equal payments. The first begins with the paycheck after the one your earned-wage access came out of, and the remaining two follow on the next applicable paychecks.</p></details>
+<details><summary><span>Do you check my credit score?</span><i aria-hidden="true"></i></summary><p>No. Sarf does not use a credit pull to determine eligibility. Qualification is based on verified employment, income, and payroll information. Eligibility is not guaranteed.</p></details>
+<details><summary><span>What if I lose my job during repayment?</span><i aria-hidden="true"></i></summary><p>Contact Sarf support as soon as possible. Available repayment options are governed by your agreement and Sarf’s applicable support policies.</p></details>
+<details><summary><span>What if my payroll provider is unsupported?</span><i aria-hidden="true"></i></summary><p>Sarf connects to over 1,500 payroll providers, covering the vast majority of employed workers in the US. If yours isn’t supported, you won’t be able to proceed at this time, but we’re expanding coverage regularly.</p></details>
+<details><summary><span>Where do approved funds go?</span><i aria-hidden="true"></i></summary><p>Approved funds, whether earned wages or an additional 0% bridge loan, load directly onto your Sarf card so they can be used without waiting for a separate bank transfer.</p></details></div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2 class="h2 serif">Stop paying interest to reach <em>your own money.</em></h2>
+    <p>0% bridge loans plus earned wage access. Up to $1,500. No credit check.</p>
+    <button class="btn btn-amber" data-open-waitlist>Get early access <span class="arr" aria-hidden="true">&rarr;</span></button>
+  </div>
+</section>
+<section class="notes"><div class="wrap"><ol class="fine">
+  <li>Access amounts and eligibility are subject to payroll verification and approval. A supported payroll account is required. Availability may vary.</li>
+  <li>0% applies to bridge loans. A flat Financial Assessment fee applies and is shown before you continue: $10 for your first loan, then $20, or $35 when you request $700 or more.</li>
+  <li>Earned-wage access is repaid from your next paycheck. Any bridge loan is repaid in three equal installments starting with the following paycheck.</li>
+</ol></div></section>
+</main>
+<footer class="foot"><div class="wrap foot-in"><a class="brand" href="/directions/e/"><span class="logo"><picture><source srcset="/logo-sarf.webp" type="image/webp"><img src="/logo-sarf.png" alt="" width="501" height="512"></picture></span><span class="word">SARF</span></a><span>Contact: <a href="mailto:contact@sarf.space">contact@sarf.space</a></span><span>&copy; 2026 Sarf Inc. All rights reserved.</span></div></footer>
+
+<div class="modal-overlay" id="pv-modal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="pv-title">
+    <div class="modal-head"><div><div class="modal-title" id="pv-title">Get early access</div><div class="modal-sub">Tell us how to reach you and we will let you know as soon as Sarf opens in your area.</div></div><button class="modal-x" id="pv-close" aria-label="Close">&times;</button></div>
+    <div id="pv-form">
+      <label class="f"><span>Email address *</span><input type="email" id="w-email" autocomplete="email" placeholder="you@example.com"></label>
+      <div class="f2"><label class="f"><span>Full name *</span><input id="w-name" autocomplete="name" placeholder="Your name"></label><label class="f"><span>Phone number *</span><input type="tel" id="w-phone" autocomplete="tel" placeholder="+1 (555) 123-4567"></label></div>
+      <label class="f"><span>Employer (optional)</span><input id="w-company" autocomplete="organization" placeholder="Where you work"></label>
+      <label class="f"><span>Anything else? (optional)</span><textarea id="w-msg" rows="3" placeholder="Tell us what you need Sarf for..."></textarea></label>
+      <p id="w-err" role="alert"></p>
+      <button class="btn btn-amber btn-block" id="w-submit">Get early access</button>
+    </div>
+    <div id="pv-ok" role="status" hidden><div class="modal-title">You are on the list</div><p class="muted-p">We will be in touch as soon as Sarf is available to you.</p></div>
+  </div>
+</div>
+<script>
+(function(){
+  var e=document.getElementById('c-e'),b=document.getElementById('c-b');
+  function m(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+  function set(id,v){document.getElementById(id).textContent=v;}
+  function calc(src){
+    var ev=+e.value,bv=+b.value;
+    if(ev+bv>1500){if(src===e){bv=1500-ev;b.value=bv;}else{ev=1500-bv;e.value=ev;}}
+    var t=ev+bv,f=t>0?10:0,r=Math.max(t-f,0);
+    set('cv-e','$'+ev.toLocaleString('en-US'));set('cv-b','$'+bv.toLocaleString('en-US'));
+    set('c-t',m(t));set('c-f','−'+m(f));set('c-r',m(r));set('t0','+'+m(r));
+    set('t1',ev>0?'−'+m(ev):'$0.00');
+    var c=Math.round(bv*100),p=Math.floor(c/3),last=c-2*p;
+    set('t2',bv>0?'−'+m(p/100):'$0.00');set('t3',bv>0?'−'+m(p/100):'$0.00');set('t4',bv>0?'−'+m(last/100):'$0.00');
+  }
+  e.addEventListener('input',function(){calc(e);});b.addEventListener('input',function(){calc(b);});calc(e);
+  var rc=document.getElementById('rc-amt');
+  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var st=null,dur=1400;rc.textContent='$0.00';
+    function step(ts){if(!st)st=ts;var k=Math.min((ts-st)/dur,1),ez=1-Math.pow(1-k,3);rc.textContent=m(640*ez);if(k<1)requestAnimationFrame(step);}
+    setTimeout(function(){requestAnimationFrame(step);},300);
+  }
+  var modal=document.getElementById('pv-modal'),lastEl=null,busy=false;
+  function open(t){lastEl=t;modal.classList.add('open');document.body.style.overflow='hidden';setTimeout(function(){document.getElementById('w-email').focus();},40);}
+  function close(){modal.classList.remove('open');document.body.style.overflow='';if(lastEl&&lastEl.focus)lastEl.focus();}
+  document.querySelectorAll('[data-open-waitlist]').forEach(function(x){x.addEventListener('click',function(){open(x);});});
+  document.getElementById('pv-close').addEventListener('click',close);
+  modal.addEventListener('click',function(ev){if(ev.target===modal)close();});
+  document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&modal.classList.contains('open'))close();});
+  document.getElementById('w-submit').addEventListener('click',function(){
+    if(busy)return;var g=function(id){return document.getElementById(id).value.trim();};
+    var email=g('w-email'),name=g('w-name'),phone=g('w-phone'),err=document.getElementById('w-err');err.textContent='';
+    if(!email||!name||!phone){err.textContent='Please fill in all required fields.';return;}
+    if(email.indexOf('@')<0){err.textContent='Please enter a valid email address.';return;}
+    busy=true;var btn=this;btn.disabled=true;btn.textContent='Submitting...';
+    fetch('https://sheetdb.io/api/v1/xrkeaduauvp0q',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({data:[{Email:email,Timestamp:new Date().toLocaleString('en-US',{timeZone:'America/New_York'}),fullName:name,Phone:phone,Company:g('w-company'),Message:g('w-msg'),Source:location.pathname+location.search}]})})
+    .then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(){document.getElementById('pv-form').hidden=true;document.getElementById('pv-ok').hidden=false;})
+    .catch(function(){busy=false;btn.disabled=false;btn.textContent='Get early access';err.textContent='Something went wrong. Please try again.';});
+  });
+})();
+</script>
+</body>
+</html>
