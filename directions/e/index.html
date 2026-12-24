@@ -13,7 +13,7 @@
 :root{--ink:#0b0b0b;--char:#141414;--char2:#1b1b1b;--line:#262626;--line2:#333;--paper:#f4f2ed;--paper-line:#d9d5cc;--on-paper:#111;--muted:#8e8e8e;--muted-p:#5d5b57;--amber:#F5A800;--cream:#f6f4ef}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{background:var(--ink);color:var(--cream);font-family:"Schibsted Grotesk",system-ui,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;font-feature-settings:"tnum" 1}
+body{background:var(--ink);color:var(--cream);font-family:"Schibsted Grotesk",system-ui,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}img{display:block;max-width:100%}button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}input,textarea{font:inherit}
 :focus-visible{outline:2px solid var(--amber);outline-offset:3px}
 .wrap{max-width:1280px;margin:0 auto;padding:0 40px}
@@ -47,10 +47,10 @@ a{color:inherit}img{display:block;max-width:100%}button{font:inherit;cursor:poin
 .hero-ctas{display:flex;align-items:center;gap:28px;margin:36px 0 44px;flex-wrap:wrap}
 .facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:0;border-top:1px solid var(--line);padding-top:22px;max-width:600px}
 .facts div{padding-right:28px;margin-right:28px;border-right:1px solid var(--line)}.facts div:last-child{border:0;margin:0;padding:0}
-.facts b{display:block;font-size:28px;font-weight:700;letter-spacing:-.02em}.facts span{font-size:13px;color:var(--muted)}
+.facts b{font-variant-numeric:tabular-nums;display:block;font-size:28px;font-weight:700;letter-spacing:-.02em}.facts span{font-size:13px;color:var(--muted)}
 /* card + receipt */
-.stage{position:relative;height:560px}
-.card{position:absolute;top:10px;right:12px;width:400px;aspect-ratio:1.586;border-radius:20px;background:var(--amber);color:#111;padding:26px 28px;display:flex;flex-direction:column;justify-content:space-between;transform:rotate(-7deg);box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.stage{position:relative;height:600px}
+.card{position:absolute;top:0;right:8px;width:400px;aspect-ratio:1.586;border-radius:20px;background:var(--amber);color:#111;padding:26px 28px;display:flex;flex-direction:column;justify-content:space-between;transform:rotate(-7deg);box-shadow:0 30px 60px rgba(0,0,0,.45)}
 .card-top{display:flex;justify-content:space-between;align-items:center}
 .card-top .brand .word{font-size:15px}.card .logo{background:#111}
 .card .net{font-size:12px;font-weight:700;letter-spacing:.14em}
@@ -58,12 +58,12 @@ a{color:inherit}img{display:block;max-width:100%}button{font:inherit;cursor:poin
 .chip::before,.chip::after{content:"";position:absolute;left:0;right:0;height:1px;background:rgba(0,0,0,.22)}.chip::before{top:12px}.chip::after{bottom:12px}
 .card-bot{display:flex;justify-content:space-between;align-items:flex-end;font-size:13px;font-weight:600}
 .card-bot .big{font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1}
-.receipt{position:absolute;left:0;bottom:0;width:330px;background:#fbfaf7;color:#111;padding:24px 24px 20px;border-radius:4px;transform:rotate(3deg);box-shadow:0 24px 50px rgba(0,0,0,.5);font-size:14px}
+.receipt{position:absolute;left:-8px;bottom:6px;width:330px;background:#fbfaf7;color:#111;padding:24px 24px 20px;border-radius:4px;transform:rotate(3deg);box-shadow:0 24px 50px rgba(0,0,0,.5);font-size:14px}
 .receipt::after{content:"";position:absolute;left:10px;right:10px;bottom:-7px;border-bottom:7px dotted #fbfaf7}
 .rc-head{display:flex;justify-content:space-between;font-size:12px;color:#6b6964;padding-bottom:12px;border-bottom:1px dashed #bdb8ae;margin-bottom:12px}
-.rc-row{display:flex;justify-content:space-between;padding:5px 0}.rc-row span{color:#55534f}
+.rc-row{font-variant-numeric:tabular-nums;display:flex;justify-content:space-between;padding:5px 0}.rc-row span{color:#55534f}
 .rc-total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px dashed #bdb8ae;margin-top:10px;padding-top:12px}
-.rc-total b{font-size:34px;letter-spacing:-.03em}
+.rc-total b{font-variant-numeric:tabular-nums;font-size:34px;letter-spacing:-.03em}
 .rc-foot{margin-top:10px;font-size:12px;color:#6b6964}
 /* ticker */
 .ticker{background:var(--amber);color:#111;overflow:hidden;border-bottom:1px solid #000}
@@ -85,7 +85,7 @@ a{color:inherit}img{display:block;max-width:100%}button{font:inherit;cursor:poin
 .controls{padding:36px 48px 36px 0;border-right:1px solid var(--paper-line)}
 .sl{display:block;margin-bottom:34px}
 .sl-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px;font-weight:600}
-.sl-top b{font-size:30px;letter-spacing:-.02em}
+.sl-top b{font-variant-numeric:tabular-nums;font-size:30px;letter-spacing:-.02em}
 .sl small{display:block;font-size:13px;color:var(--muted-p);font-weight:400;margin-top:2px}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent}
 input[type=range]::-webkit-slider-runnable-track{height:3px;background:var(--on-paper)}
@@ -93,11 +93,11 @@ input[type=range]::-moz-range-track{height:3px;background:var(--on-paper)}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:4px;background:var(--amber);border:2px solid var(--on-paper);margin-top:-10px}
 input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:4px;background:var(--amber);border:2px solid var(--on-paper)}
 .sum{display:grid;gap:10px;font-size:15px;padding-top:6px}
-.sum div{display:flex;justify-content:space-between;border-bottom:1px solid var(--paper-line);padding-bottom:10px}
+.sum div{font-variant-numeric:tabular-nums;display:flex;justify-content:space-between;border-bottom:1px solid var(--paper-line);padding-bottom:10px}
 .sum div:last-child{border:0}
 .receive{padding:36px 0 36px 48px}
 .receive .k{font-size:15px;font-weight:600;color:var(--muted-p)}
-.receive .amt{font-size:120px;font-weight:800;letter-spacing:-.05em;line-height:1;margin:6px 0 4px}
+.receive .amt{font-variant-numeric:tabular-nums;font-size:120px;font-weight:800;letter-spacing:-.05em;line-height:1;margin:6px 0 4px}
 .receive .note{font-size:14px;color:var(--muted-p)}
 .tl{margin-top:44px;position:relative}
 .tl ol{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);position:relative}
@@ -106,7 +106,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:4px;bac
 .tl li::before{content:"";position:absolute;top:1px;left:0;width:16px;height:16px;border-radius:50%;background:var(--paper);border:2px solid var(--on-paper)}
 .tl li.now::before{background:var(--amber)}
 .tl li span{display:block;font-size:12px;color:var(--muted-p)}
-.tl li b{display:block;font-size:18px;letter-spacing:-.01em;margin-top:2px}
+.tl li b{font-variant-numeric:tabular-nums;display:block;font-size:18px;letter-spacing:-.01em;margin-top:2px}
 .tl li.now b{color:#9a6a00}
 .tl .zero-line{margin-top:26px;font-size:14px;color:var(--muted-p);display:flex;justify-content:space-between;border-top:1px solid var(--paper-line);padding-top:14px}
 .tl .zero-line b{color:var(--on-paper)}
@@ -192,7 +192,7 @@ table.ct{width:100%;border-collapse:collapse;min-width:820px;font-size:15px}
  .wrap{padding:0 22px}.links{display:none}
  .hero{padding:56px 0 48px}.hero h1{font-size:62px}.hero .sub{font-size:18px}
  .facts{grid-template-columns:1fr 1fr 1fr}.facts div{padding-right:14px;margin-right:14px}.facts b{font-size:22px}
- .stage{height:430px}.card{width:300px;right:0;padding:20px 22px;border-radius:16px}.card-bot .big{font-size:24px}.receipt{width:270px;padding:20px}
+ .stage{height:470px}.card{width:300px;right:0;padding:20px 22px;border-radius:16px}.card-bot .big{font-size:24px}.receipt{width:270px;padding:20px}
  .rc-total b{font-size:28px}
  .sec{padding:84px 0}.h2{font-size:46px}
  .math{grid-template-columns:1fr}.controls{padding:30px 0;border-right:0;border-bottom:1px solid var(--paper-line)}.receive{padding:30px 0}
@@ -230,7 +230,7 @@ table.ct{width:100%;border-collapse:collapse;min-width:820px;font-size:15px}
       <div class="card" aria-hidden="true">
         <div class="card-top"><span class="brand"><span class="logo"><picture><source srcset="/logo-sarf.webp" type="image/webp"><img src="/logo-sarf.png" alt="" width="501" height="512"></picture></span><span class="word">SARF</span></span><span class="net">DEBIT</span></div>
         <div class="chip"></div>
-        <div class="card-bot"><div><div style="font-size:11px;letter-spacing:.12em;margin-bottom:6px">AVAILABLE</div><div class="big">$640.00</div></div><span>0% bridge</span></div>
+        <div class="card-bot"><span>0% bridge</span><div style="text-align:right"><div style="font-size:11px;letter-spacing:.12em;margin-bottom:6px">AVAILABLE</div><div class="big">$640.00</div></div></div>
       </div>
       <div class="receipt">
         <div class="rc-head"><span>Deposit to Sarf card</span><span>Example</span></div>
