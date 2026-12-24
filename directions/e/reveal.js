@@ -16,13 +16,13 @@
     sec.style.setProperty('--navh',navH+'px');
     var H=innerHeight-navH, W=stick.clientWidth;
     var pw=stage.offsetWidth, ph=stage.offsetHeight;
-    var endS=Math.min(1.1,(H-56)/ph), startS=endS*.94;
+    var endS=Math.min(1.06,(H-140)/ph), startS=endS*.94;
     var run=innerHeight*.8, hold=innerHeight*.3;
     sec.style.height=(H+run+hold)+'px';
     var startX=Math.min(W*.72-pw*startS/2, W-pw*startS-40);
     g={navH:navH,run:run,
       start:{x:startX,y:H*.5,s:startS},
-      end:{x:(W-pw*endS)/2,y:(H-ph*endS)/2,s:endS}};
+      end:{x:(W-pw*endS)/2,y:Math.max(24,(H-64-ph*endS)/2),s:endS}};
   }
   function paint(){
     queued=false; if(!pinned) return;

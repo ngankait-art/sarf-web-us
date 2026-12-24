@@ -7,6 +7,8 @@
   var card=stage.querySelector('.card');
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var z=10;
+  /* entrance: items pop up from below (CSS), then settle; drop the class once done */
+  items.forEach(function(el){ el.addEventListener('animationend',function(e){ if(e.animationName==='popcorn') el.classList.remove('pop'); }); });
   var state=items.map(function(el){return {el:el,x:0,y:0,vx:0,vy:0,r:0,drag:false,raf:0};});
 
   function apply(s){ s.el.style.transform='translate3d('+s.x.toFixed(1)+'px,'+s.y.toFixed(1)+'px,0) rotate('+s.r.toFixed(2)+'deg)'; }
@@ -22,6 +24,7 @@
     var el=s.el, px=0, py=0, ox=0, oy=0, lt=0, moved=0, id=null;
     el.addEventListener('pointerdown',function(e){
       if(e.button>0) return;
+      el.classList.remove('pop');
       id=e.pointerId; el.setPointerCapture(id);
       cancelAnimationFrame(s.raf); s.drag=true; moved=0;
       el.classList.add('dragging'); front(s);

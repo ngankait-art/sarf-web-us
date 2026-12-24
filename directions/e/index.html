@@ -68,6 +68,9 @@ a{color:inherit}img{display:block;max-width:100%}button{font:inherit;cursor:poin
 .drag{position:absolute;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;will-change:transform}
 .drag.dragging{cursor:grabbing}
 .d-card{top:0;right:8px;z-index:1}.d-receipt{left:-8px;bottom:6px;z-index:2}
+.drag.pop{animation:popcorn .9s cubic-bezier(.2,.9,.25,1.15) both}
+.d-card.pop{animation-delay:.25s}.d-receipt.pop{animation-delay:.55s}
+@keyframes popcorn{0%{transform:translateY(160%) scale(.55) rotate(-14deg);opacity:0}45%{opacity:1}62%{transform:translateY(-14%) scale(1.05) rotate(5deg)}80%{transform:translateY(4%) scale(.98) rotate(-2deg)}100%{transform:none;opacity:1}}
 .float{animation:bob 6s ease-in-out infinite}.f2{animation-duration:7.4s;animation-delay:-2.6s}
 .drag.dragging .float,.drag:hover .float{animation-play-state:paused}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
@@ -153,7 +156,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:4px;bac
 .is-pinned .demo-copy{position:absolute;top:50%;left:max(40px,calc((100% - 1280px)/2 + 40px));width:min(540px,40%);transform:translateY(-50%);will-change:transform,opacity}
 .is-pinned .demo-stage{position:absolute;left:0;top:0;padding:0;transform-origin:0 0;will-change:transform}
 .is-pinned .demo-stick::after{content:"";position:absolute;left:0;right:0;bottom:0;height:160px;background:linear-gradient(to bottom,rgba(11,11,11,0),var(--ink));pointer-events:none;opacity:var(--veil,1);z-index:2}
-.is-pinned .demo-cap{display:block;position:absolute;left:0;right:0;bottom:16px;text-align:center;font-size:12px;color:var(--muted);opacity:var(--cap,0);z-index:3;margin:0}
+.is-pinned .demo-cap{display:block;position:absolute;left:0;right:0;bottom:22px;text-align:center;font-size:12px;color:var(--muted);opacity:var(--cap,0);z-index:3;margin:0}
 .demo-row .h2{font-size:60px;margin:20px 0 20px}
 .demo-row .lede{color:#b0b0b0}
 .demo-points{list-style:none;margin:30px 0 0;border-top:1px solid var(--line)}
@@ -245,7 +248,7 @@ table.ct{width:100%;border-collapse:collapse;min-width:820px;font-size:15px}
  .cta{padding:96px 0 84px}.cta .h2{font-size:52px}
  .f2{grid-template-columns:1fr}
 }
-@media (prefers-reduced-motion:reduce){.float{animation:none}.card::before{animation:none;display:none}.card{transition:none}.tick-in{animation:none}.btn,.btn .arr{transition:none}}
+@media (prefers-reduced-motion:reduce){.drag.pop{animation:none}.float{animation:none}.card::before{animation:none;display:none}.card{transition:none}.tick-in{animation:none}.btn,.btn .arr{transition:none}}
 </style>
 <link rel="stylesheet" href="/directions/e/demo.css">
 <link rel="stylesheet" href="/directions/e/demo-skin.css">
@@ -270,12 +273,12 @@ table.ct{width:100%;border-collapse:collapse;min-width:820px;font-size:15px}
       <div class="facts"><div><b>$1,500</b><span>Total access</span></div><div><b>0%</b><span>Bridge loan interest</span></div><div><b>None</b><span>Credit check</span></div></div>
     </div>
     <div class="stage" aria-label="Example: a Sarf card and a deposit receipt">
-      <div class="drag d-card" data-drag><div class="float"><div class="card" data-finish="gold" aria-hidden="true"><span class="mark" aria-hidden="true"></span>
+      <div class="drag d-card pop" data-drag><div class="float"><div class="card" data-finish="gold" aria-hidden="true"><span class="mark" aria-hidden="true"></span>
         <div class="card-top"><span class="vlogo">SARF</span><div class="chip"></div></div>
         <div class="vnum">&bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; 4471</div>
         <div class="card-bot"><div>Card holder<b>PRIYA SHAH</b></div><div>Expires<b>&bull;&bull;/&bull;&bull;</b></div><div>CVV<b>&bull;&bull;&bull;</b></div></div>
       </div></div></div>
-      <div class="drag d-receipt" data-drag><div class="float f2"><div class="receipt">
+      <div class="drag d-receipt pop" data-drag><div class="float f2"><div class="receipt">
         <div class="rc-head"><span>Deposit to Sarf card</span><span>Example</span></div>
         <div class="rc-row"><span>Earned wages</span><b>+$250.00</b></div>
         <div class="rc-row"><span>0% bridge loan</span><b>+$400.00</b></div>
