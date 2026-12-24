@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sarf | Jana's Figma vs the live site (draft review)</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0b0b;color:#f2f0ea;font-family:"Schibsted Grotesk",system-ui,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:#F5A800}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+.top{padding:56px 0 36px;border-bottom:1px solid #262626}
+.k{font-size:13px;font-weight:600;color:#F5A800;display:flex;align-items:center;gap:10px}.k::before{content:"";width:24px;height:2px;background:#F5A800}
+h1{font-family:"Instrument Serif",serif;font-weight:400;font-size:64px;line-height:1;letter-spacing:-.01em;margin:16px 0 18px}
+h1 em{color:#bdbdbd}
+.lede{color:#a9a9a9;max-width:760px;font-size:18px}
+.links{display:flex;gap:20px;flex-wrap:wrap;margin-top:22px;font-weight:600}
+section{padding:56px 0;border-bottom:1px solid #262626}
+h2{font-family:"Instrument Serif",serif;font-weight:400;font-size:44px;line-height:1.05;margin-bottom:10px}
+.sub{color:#a9a9a9;margin-bottom:26px;max-width:760px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+figure{margin:0}
+figure img{width:100%;display:block;border:1px solid #2a2a2a;border-radius:8px}
+figcaption{font-size:14px;color:#a9a9a9;margin-top:10px}
+figcaption b{color:#f2f0ea}
+.one{max-width:820px}
+table{width:100%;border-collapse:collapse;font-size:15px;min-width:900px}
+.tw{overflow-x:auto;border-top:2px solid #f2f0ea}
+th,td{text-align:left;vertical-align:top;padding:14px 14px;border-bottom:1px solid #262626}
+thead th{font-size:13px;color:#a9a9a9;font-weight:600}
+tbody th{font-weight:700;width:150px}
+td.do{color:#F5A800;font-weight:600}
+ol.list{padding-left:20px;display:grid;gap:12px;max-width:860px}
+ol.list b{color:#f2f0ea}
+ol.list li{color:#c4c4c4}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.note{font-size:14px;color:#8e8e8e;margin-top:18px}
+.ephone{display:grid;grid-template-columns:2fr 1fr;gap:20px;align-items:start}
+@media(max-width:820px){.wrap{padding:0 20px}h1{font-size:44px}h2{font-size:34px}.pair,.cols,.ephone{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="k">Draft review, not the live site</div>
+  <h1>Jana's Figma vs the live site, <em>and a new proposal.</em></h1>
+  <p class="lede">Matching screenshots of sarf.space and Jana's design (built as direction D, in charcoal with no gradient), what each does better, the features worth carrying over, and direction E, a new look shaped by how strong fintech sites present money.</p>
+  <div class="links"><a href="https://sarf.space/">Live site</a><a href="/directions/jana/">Direction D: Jana's design</a><a href="/directions/e/">Direction E: new proposal</a><a href="/directions/">All directions</a><a href="/apply/">App preview</a></div>
+</div></header>
+
+<section><div class="wrap">
+  <h2>First screen</h2>
+  <p class="sub">The live site leads with a 3D phone and gold glow. Jana's design leads with a flat offer card that shows the full breakdown and repayment boxes.</p>
+  <div class="pair">
+    <figure><img src="img/live-hero.jpg" alt="Live sarf.space first screen" loading="lazy" width="1389" height="868"><figcaption><b>Live sarf.space.</b> DM Sans, glow and gradient effects, phone mockup of the Review Access screen.</figcaption></figure>
+    <figure><img src="img/jana-hero.jpg" alt="Jana's design first screen" loading="lazy" width="1389" height="868"><figcaption><b>Jana's design (direction D).</b> Inter, flat black and amber, offer card with an allocation bar and repayment boxes.</figcaption></figure>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>How it works</h2>
+  <p class="sub">Same three steps. Jana adds a small app panel under each step, which shows the product instead of describing it.</p>
+  <div class="pair">
+    <figure><img src="img/live-how.jpg" alt="Live sarf.space how it works" loading="lazy" width="1389" height="868"><figcaption><b>Live.</b> Three text cards with step pills.</figcaption></figure>
+    <figure><img src="img/jana-how.jpg" alt="Jana's design how it works" loading="lazy" width="1389" height="868"><figcaption><b>Jana.</b> Three cards with mini panels: verified checks, available amount, repayment schedule.</figcaption></figure>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Section by section</h2>
+  <p class="sub">What each version has, and what I suggest keeping.</p>
+  <div class="tw"><table>
+    <thead><tr><th scope="col">Area</th><th scope="col">Live sarf.space</th><th scope="col">Jana's Figma</th><th scope="col">Suggestion</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Overall look</th><td>DM Sans, gold glow, gradient section backgrounds, pill labels, light and dark mode</td><td>Inter, black and amber, flat rounded cards and chips; a brown gradient glow (removed in D)</td><td class="do">Flat, no gradient, but a more distinctive type system (see E)</td></tr>
+      <tr><th scope="row">Hero visual</th><td>3D phone showing Review Access and the repayment schedule</td><td>Offer card with allocation bar and repayment boxes</td><td class="do">One visual that shows the money and the payback together</td></tr>
+      <tr><th scope="row">Key facts</th><td>Four-item strip with icons</td><td>Big-number strip: $1,500, 0%, $700, 3</td><td class="do">Big numbers read faster</td></tr>
+      <tr><th scope="row">Comparison</th><td>Full table with competitor logos and fees</td><td>Four cards (Sarf, EarnIn and Dave, SoFi and Upstart, credit cards) plus a link to Sarf vs Upstart</td><td class="do">Keep the live table; it carries more proof</td></tr>
+      <tr><th scope="row">How it works</th><td>Three text cards</td><td>Three cards with mini app panels</td><td class="do">Keep Jana's panels or a timeline</td></tr>
+      <tr><th scope="row">Calculator</th><td>None</td><td>Two sliders with total, fee and amount received</td><td class="do">Add, and show repayment dates under it</td></tr>
+      <tr><th scope="row">At a glance</th><td>None</td><td>Six-fact summary list</td><td class="do">Optional; overlaps the strip</td></tr>
+      <tr><th scope="row">What you get</th><td>Six text cards</td><td>Three cards with mini UI: earned wages, installments, financial summary</td><td class="do">Fewer, more visual items</td></tr>
+      <tr><th scope="row">Product demo</th><td>Interactive 12-step phone demo</td><td>Desktop application flow (built as the app preview)</td><td class="do">Keep one, linked from the hero</td></tr>
+      <tr><th scope="row">FAQ</th><td>Eight questions</td><td>Same eight questions</td><td class="do">Same content either way</td></tr>
+      <tr><th scope="row">Footer and legal</th><td>Minimal footer</td><td>Columns plus a disclaimer paragraph</td><td class="do">Numbered footnotes for fee and eligibility terms</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section><div class="wrap cols">
+  <div>
+    <h2>Why the drafts read as AI-made</h2>
+    <ol class="list">
+      <li><b>Default type.</b> Inter or DM Sans at every size, with no contrast between headline and body.</li>
+      <li><b>Rounded card grids everywhere.</b> Every section is a row of identical boxes.</li>
+      <li><b>Pill chips and uppercase labels.</b> The same small badge above every heading.</li>
+      <li><b>Icon plus title plus line.</b> The generic feature-list pattern.</li>
+      <li><b>Glow and gradient lighting.</b> The effect Saad disliked.</li>
+    </ol>
+  </div>
+  <div>
+    <h2>What strong fintech sites do</h2>
+    <ol class="list">
+      <li><b>Mercury:</b> one very large headline, lots of space, plain factual statements backed by numbered footnotes.</li>
+      <li><b>EarnIn:</b> a live balance figure on a real-world visual, numbered steps with illustrations, ratings shown near the top.</li>
+      <li><b>Common to both:</b> a few large numbers, ruled lists instead of boxes, one strong accent color.</li>
+    </ol>
+    <p class="note">I studied their layouts and patterns on their public pages rather than copying their code, which belongs to them. Ramp's and Wise's sites could not be opened from here.</p>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>The proposal: direction E</h2>
+  <p class="sub">Serif headlines with a tight grotesk for numbers, a flat amber Sarf card with a deposit receipt, a ticker of key terms, a calculator that draws the paycheck-by-paycheck payback, ruled tables, and light paper sections between dark ones. No gradients, SARF logo, same copy and waitlist as the live site.</p>
+  <div class="pair">
+    <figure><img src="img/e-hero.jpg" alt="Direction E first screen" loading="lazy" width="1389" height="868"><figcaption><b>First screen.</b> Card and receipt; the received amount counts up on load.</figcaption></figure>
+    <figure><img src="img/e-math.jpg" alt="Direction E calculator" loading="lazy" width="1389" height="868"><figcaption><b>The math.</b> Sliders drive the amount received and the payback timeline.</figcaption></figure>
+  </div>
+  <p class="links" style="margin-top:26px"><a href="/directions/e/">Open direction E</a></p>
+</div></section>
+
+<section style="border:0"><div class="wrap">
+  <h2>Features worth adding to whichever version wins</h2>
+  <ol class="list">
+    <li><b>Calculator with a payback timeline.</b> Shows today's amount and each paycheck deduction, with interest at $0.00.</li>
+    <li><b>Mini app panels in How it works.</b> From Jana's design.</li>
+    <li><b>Big-number strip.</b> From Jana's design.</li>
+    <li><b>The live comparison table with logos.</b> From the live site.</li>
+    <li><b>One product demo.</b> The live phone demo or the desktop application preview.</li>
+    <li><b>Numbered footnotes</b> for fee, repayment and eligibility terms.</li>
+    <li><b>Sarf card visual,</b> since approved funds load to the card.</li>
+    <li><b>Ratings, customer quotes and partner logos</b> once Sarf has real ones to show.</li>
+  </ol>
+</div></section>
+</body>
+</html>
