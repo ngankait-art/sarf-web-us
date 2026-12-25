@@ -25,7 +25,7 @@ a{color:inherit}img{display:block;max-width:100%}button{font:inherit;cursor:poin
 .nav-in{display:flex;align-items:center;justify-content:space-between;height:68px;gap:24px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
 .logo{width:30px;height:30px;border-radius:50%;overflow:hidden;background:#111;display:inline-flex;flex:none}
-.logo picture{display:contents}.logo img{width:110%;height:110%;object-fit:cover;margin:-5%}
+.logo picture{display:contents}.logo img{width:100%;height:100%;object-fit:contain;display:block}
 .logo.sm{width:22px;height:22px}
 .word{font-weight:700;font-size:14px;letter-spacing:.24em}
 .links{display:flex;gap:32px;font-size:15px;color:#bdbdbd}.links a{text-decoration:none}.links a:hover{color:var(--cream)}
@@ -64,7 +64,7 @@ a{color:inherit}img{display:block;max-width:100%}button{font:inherit;cursor:poin
 @keyframes sweep-now{from{left:-60%}to{left:130%}}
 .card-top{display:flex;justify-content:space-between;align-items:flex-start}
 .card{--mark-c:rgba(84,57,12,.2)}.card[data-finish=rose]{--mark-c:rgba(92,42,32,.2)}.card[data-finish=onyx]{--mark-c:rgba(230,196,115,.13)}
-.card .mark{position:absolute;right:-6%;top:50%;height:118%;aspect-ratio:258/360;transform:translateY(-50%) rotate(8deg);background:var(--mark-c);opacity:.6;-webkit-mask:url(/assets/sarf-mark-mask.png) center/contain no-repeat;mask:url(/assets/sarf-mark-mask.png) center/contain no-repeat;z-index:-1;pointer-events:none}
+.card .mark{position:absolute;right:-6%;top:50%;height:118%;aspect-ratio:258/360;transform:translateY(-50%);background:var(--mark-c);opacity:.6;-webkit-mask:url(/assets/sarf-mark-mask.png) center/contain no-repeat;mask:url(/assets/sarf-mark-mask.png) center/contain no-repeat;z-index:-1;pointer-events:none}
 .drag{position:absolute;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;will-change:transform}
 .drag.dragging{cursor:grabbing}
 .d-card{top:0;right:8px;z-index:1}.d-receipt{left:-8px;bottom:6px;z-index:2}
@@ -248,6 +248,13 @@ table.ct{width:100%;border-collapse:collapse;min-width:820px;font-size:15px}
  .cta{padding:96px 0 84px}.cta .h2{font-size:52px}
  .f2{grid-template-columns:1fr}
 }
+@media (min-width:601px) and (max-width:1080px){
+ .stage{width:100%;max-width:660px;height:480px;margin:28px auto 0}
+ .card{width:380px;padding:24px 26px;border-radius:18px}.card .vnum{font-size:18px}.card-bot{gap:22px}.card-bot b{font-size:13px}
+ .receipt{width:300px;padding:22px}
+ .d-card{top:8px;right:12px}.d-receipt{left:12px;bottom:8px}
+ .drag-hint{display:block;left:0;right:0;top:auto;bottom:-30px;text-align:center}
+}
 @media (prefers-reduced-motion:reduce){.drag.pop{animation:none}.float{animation:none}.card::before{animation:none;display:none}.card{transition:none}.tick-in{animation:none}.btn,.btn .arr{transition:none}}
 </style>
 <link rel="stylesheet" href="/directions/e/demo.css">
@@ -257,7 +264,7 @@ table.ct{width:100%;border-collapse:collapse;min-width:820px;font-size:15px}
 <div class="preview-bar">Design direction E: Payday Editorial. Draft for review, not the live site. <a href="/directions/">See all directions</a> &middot; <a href="/review/">Jana vs live comparison</a></div>
 <header class="nav">
   <div class="wrap nav-in">
-    <a class="brand" href="/directions/e/" aria-label="Sarf home"><span class="logo"><picture><source srcset="/logo-sarf.webp" type="image/webp"><img src="/logo-sarf.png" alt="" width="501" height="512"></picture></span><span class="word">SARF</span></a>
+    <a class="brand" href="/directions/e/" aria-label="Sarf home"><span class="logo"><picture><source srcset="/assets/sarf-logo-round.webp" type="image/webp"><img src="/assets/sarf-logo-round.png" alt="" width="512" height="512"></picture></span><span class="word">SARF</span></a>
     <nav class="links" aria-label="Primary"><a href="#math">The math</a><a href="#how">How it works</a><a href="#compare">Compare</a><a href="#faq">FAQ</a></nav>
     <button class="btn btn-amber btn-sm" data-open-waitlist>Get early access</button>
   </div>
@@ -392,7 +399,7 @@ table.ct{width:100%;border-collapse:collapse;min-width:820px;font-size:15px}
     </div>
     <div class="table-wrap"><table class="ct">
       <thead><tr><th scope="col">Provider</th><th scope="col">Type</th><th scope="col">Rate</th><th scope="col">Fees</th><th scope="col">Credit check</th><th scope="col">Max amount</th></tr></thead>
-      <tbody><tr class="us"><th scope="row"><span class="ct-name"><span class="logo sm"><picture><source srcset="/logo-sarf.webp" type="image/webp"><img src="/logo-sarf.png" alt="" width="501" height="512"></picture></span><b>Sarf</b></span></th><td>0% Loan + EWA</td><td>0% always</td><td>$10-$35 assessment fee</td><td>None</td><td>$1,500</td></tr>
+      <tbody><tr class="us"><th scope="row"><span class="ct-name"><span class="logo sm"><picture><source srcset="/assets/sarf-logo-round.webp" type="image/webp"><img src="/assets/sarf-logo-round.png" alt="" width="512" height="512"></picture></span><b>Sarf</b></span></th><td>0% Loan + EWA</td><td>0% always</td><td>$10-$35 assessment fee</td><td>None</td><td>$1,500</td></tr>
 <tr><th scope="row"><span class="ct-name"><img src="/logo-earnin.png" alt="" class="ct-logo" loading="lazy">EarnIn</span></th><td>EWA only</td><td>Tips expected</td><td>None</td><td>None</td><td>$150/day</td></tr>
 <tr><th scope="row"><span class="ct-name"><img src="/logo-dave.svg" alt="" class="ct-logo" loading="lazy">Dave</span></th><td>EWA only</td><td>Tips expected</td><td>$1/month membership</td><td>None</td><td>$500</td></tr>
 <tr><th scope="row"><span class="ct-name"><img src="/logo-sofi.png" alt="" class="ct-logo" loading="lazy">SoFi</span></th><td>Personal loan</td><td>8-29% APR</td><td>None</td><td>Required</td><td>$100,000</td></tr>
@@ -442,7 +449,7 @@ table.ct{width:100%;border-collapse:collapse;min-width:820px;font-size:15px}
   <li>Earned-wage access is repaid from your next paycheck. Any bridge loan is repaid in three equal installments starting with the following paycheck.</li>
 </ol></div></section>
 </main>
-<footer class="foot"><div class="wrap foot-in"><a class="brand" href="/directions/e/"><span class="logo"><picture><source srcset="/logo-sarf.webp" type="image/webp"><img src="/logo-sarf.png" alt="" width="501" height="512"></picture></span><span class="word">SARF</span></a><span>Contact: <a href="mailto:contact@sarf.space">contact@sarf.space</a></span><span>&copy; 2026 Sarf Inc. All rights reserved.</span></div></footer>
+<footer class="foot"><div class="wrap foot-in"><a class="brand" href="/directions/e/"><span class="logo"><picture><source srcset="/assets/sarf-logo-round.webp" type="image/webp"><img src="/assets/sarf-logo-round.png" alt="" width="512" height="512"></picture></span><span class="word">SARF</span></a><span>Contact: <a href="mailto:contact@sarf.space">contact@sarf.space</a></span><span>&copy; 2026 Sarf Inc. All rights reserved.</span></div></footer>
 
 <div class="modal-overlay" id="pv-modal">
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="pv-title">
