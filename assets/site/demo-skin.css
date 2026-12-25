@@ -1,0 +1,52 @@
+/* Direction E skin for the Sarf app demo: a drawn phone frame plus E's fonts and colors.
+   Visual only. The demo's screens, flow and numbers come unchanged from demo.css and demo.js. */
+
+/* Phone frame, drawn in CSS */
+.iphone{position:relative;z-index:1;width:324px;padding:4px;border-radius:60px;
+  background:linear-gradient(150deg,#77756f 0%,#3a3936 14%,#1d1d1c 38%,#2a2928 62%,#5d5b57 86%,#8a8882 100%);
+  box-shadow:0 0 0 1px #050505,inset 0 0 0 1px rgba(255,255,255,.22),0 60px 90px -40px rgba(0,0,0,.95),0 24px 40px -24px rgba(0,0,0,.7)}
+.ip-screen{position:relative;background:#000;padding:8px;border-radius:56px;box-shadow:inset 0 0 0 1px #111}
+.ip-island{position:absolute;top:18px;left:50%;transform:translateX(-50%);width:94px;height:27px;border-radius:20px;background:#000;z-index:6}
+.ip-island::after{content:"";position:absolute;right:14px;top:9px;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#23304a,#06080d 70%)}
+.ip-glass{position:absolute;inset:8px;border-radius:46px;pointer-events:none;z-index:7;
+  background:linear-gradient(118deg,rgba(255,255,255,.075) 0%,rgba(255,255,255,.025) 26%,rgba(255,255,255,0) 38%)}
+.ip-btn{position:absolute;width:4px;border-radius:2px;background:linear-gradient(90deg,#2b2a28,#7a7872 55%,#3a3936)}
+.ip-action{left:-3px;top:118px;height:30px}
+.ip-volup{left:-3px;top:170px;height:56px}
+.ip-voldn{left:-3px;top:236px;height:56px}
+.ip-power{right:-3px;top:196px;height:88px}
+.iphone .pv-app-shell{display:block}
+#pv-app .phone{border:0 !important;box-shadow:none !important;border-radius:57px !important}
+#pv-app .statusbar{padding-top:16px}
+
+/* E palette */
+#pv-app{
+  --bg:#000;--surface:#141414;--surface-2:#1c1c1c;--hairline:#2a2a2a;
+  --gold:#F5A800;--gold-2:#E2A52C;--gold-soft:rgba(245,168,0,.12);
+  --text:#f6f4ef;--text-muted:#9a9a9a;--text-faint:#666;
+  --panel-bg:#0e0e0e;--panel-line:#232323;
+}
+
+/* E type: Schibsted Grotesk for text and figures, Instrument Serif for screen titles */
+#pv-app,#pv-app *{font-family:"Schibsted Grotesk",system-ui,sans-serif !important;font-variant-numeric:normal !important}
+#pv-app .app-h1{font-family:"Instrument Serif",Georgia,serif !important;font-weight:400 !important;font-size:29px !important;line-height:1.05 !important;letter-spacing:-.005em !important}
+#pv-app .modal-card h3{font-family:"Instrument Serif",Georgia,serif !important;font-weight:400 !important;font-size:22px !important}
+#pv-app .amount-display{font-weight:700 !important;letter-spacing:-.03em !important}
+#pv-app .step-label{color:var(--gold) !important;letter-spacing:.12em}
+#pv-app .progress-track{height:2px}
+
+/* Buttons: flat amber like the page's own button */
+#pv-app .btn-primary{border-radius:10px !important;font-weight:600 !important}
+#pv-app .btn-primary.active,#pv-app .btn-choice-primary{background:#F5A800 !important;color:#111 !important;box-shadow:none !important}
+#pv-app .btn-secondary{border-radius:10px !important}
+
+/* The demo's card matches the gold card on the page */
+#pv-app .vcard{background:repeating-linear-gradient(90deg,rgba(255,255,255,.045) 0 1px,transparent 1px 3px),linear-gradient(125deg,#9f7428 0%,#e6c473 20%,#c4953c 40%,#f3da98 58%,#b0822e 78%,#dcb562 100%) !important;border:1px solid rgba(255,232,176,.55) !important;color:#2b1f0c !important}
+#pv-app .vcard::after{background:linear-gradient(120deg,rgba(255,255,255,.28),transparent 55%) !important}
+#pv-app .vcard-logo{font-family:"Encode Sans Semi Condensed",sans-serif !important;color:#2b1f0c !important}
+#pv-app .vcard-num{color:#2b1f0c}
+#pv-app .vcard-bottom{color:rgba(43,31,12,.62) !important}
+#pv-app .vcard-bottom b{color:#2b1f0c !important}
+
+@media (min-width:1081px){.demo-sec:not(.is-pinned) .iphone{transform:scale(1.1);transform-origin:center top;margin-bottom:68px}}
+@media (max-width:380px){.iphone{transform:scale(.9);transform-origin:top center;margin-bottom:-60px}}

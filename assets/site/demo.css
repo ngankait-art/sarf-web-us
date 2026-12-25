@@ -1,0 +1,657 @@
+/* Sarf app demo, copied unchanged from sarf.space (master index.html). */
+/* ══════════════════ APPLICATION ══════════════════
+   Transplanted from Jeff's integrated consumer prototype,
+   "Sarf_Integrated_Prototype_1.html" (application + sign-in + dashboard +
+   financial reports + account). Every rule below is the prototype's own CSS,
+   unchanged apart from being scoped under #pv-app so website styles and
+   prototype styles cannot collide, and four keyframes renamed (spin,
+   procFadeIn, toastIn, pageScrollBounce) for the same reason. The prototype's
+   page chrome — masthead, stage, sticky phone column, reviewer panel, screen
+   map and scenario selector — is not carried over.
+   ══════════════════════════════════════════════════════════════════════ */
+#pv-app{ line-height:normal; -webkit-font-smoothing:antialiased; }
+#pv-app *{ box-sizing:border-box; }
+#pv-app a{ color:inherit; }
+  #pv-app{
+    --bg:#000000;
+    --surface:#141210;
+    --surface-2:#1c1a17;
+    --hairline:#2b2723;
+    --gold:#FFB343;
+    --gold-2:#D8A444;
+    --gold-soft:rgba(255,179,67,.14);
+    --text:#F5F1EA;
+    --text-muted:#9C9690;
+    --text-faint:#6b6560;
+    --red:#e0654f;
+    --green:#6fbf8b;
+
+    --panel-bg:#0c0b0a;
+    --panel-line:#242019;
+  }
+
+  #pv-app .phone{
+    width:300px; aspect-ratio:375/812; border-radius:42px;
+    border:1px solid #2a2620; background:var(--bg);
+    box-shadow:0 40px 70px -30px rgba(0,0,0,.85), 0 0 0 6px #0a0908 inset;
+    overflow:hidden; display:flex; flex-direction:column; position:relative;
+  }
+  #pv-app .statusbar{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:14px 22px 4px; font-size:13px; font-weight:600; color:var(--text); flex-shrink:0;
+    transition:color .2s ease;
+  }
+  #pv-app .statusbar .icons{ display:flex; gap:5px; align-items:center; }
+  #pv-app .brand-row{
+    display:flex; align-items:center; padding:10px 20px 0; flex-shrink:0;
+  }
+  #pv-app .brand-logo{ height:46px; width:auto; display:block; }
+  #pv-app .navrow{ display:flex; align-items:center; justify-content:space-between; padding:8px 20px 0; flex-shrink:0; min-height:30px; }
+  #pv-app .back-btn{
+    width:30px; height:30px; display:flex; align-items:center; justify-content:center;
+    border-radius:50%; background:var(--surface); border:1px solid var(--hairline); cursor:pointer;
+  }
+  #pv-app .back-btn.hidden{ visibility:hidden; }
+  #pv-app .step-label{ font-size:10.5px; font-weight:700; letter-spacing:.1em; color:var(--gold-2); text-transform:uppercase; }
+  #pv-app .progress-track{ height:3px; border-radius:3px; background:var(--surface-2); margin:14px 20px 0; overflow:hidden; flex-shrink:0; transition:opacity .15s ease; }
+  #pv-app .progress-fill{ height:100%; background:var(--gold); border-radius:3px; transition:width .25s ease; }
+  #pv-app #screen-body{ flex:1; padding:24px 20px 20px; display:flex; flex-direction:column; overflow-y:auto; position:relative; }
+  #pv-app #screen-body::-webkit-scrollbar{ width:0; }
+
+  #pv-app .app-h1{ font-family:'Montserrat',sans-serif; font-weight:800; font-size:22px; line-height:1.2; margin:0 0 8px; letter-spacing:-.01em; }
+  #pv-app .app-sub{ font-size:13.5px; line-height:1.5; color:var(--text-muted); margin:0 0 20px; }
+  #pv-app .spacer{ flex:1; min-height:14px; }
+
+  #pv-app .btn-primary{
+    width:100%; padding:15px; border-radius:14px; border:none;
+    font-family:'Red Hat Display', sans-serif; font-weight:700; font-size:15px; letter-spacing:.01em;
+    background:var(--surface-2); color:var(--text-faint); cursor:not-allowed; transition:all .18s ease;
+  }
+  #pv-app .btn-primary.active{
+    background:linear-gradient(135deg,#F6C276,#FFB343); color:#241703; cursor:pointer;
+    box-shadow:0 10px 24px -8px rgba(255,179,67,.5);
+  }
+  #pv-app .btn-secondary{
+    width:100%; padding:13px; border-radius:14px; margin-top:10px;
+    background:transparent; border:1px solid var(--hairline); color:var(--text-muted);
+    font-family:'Red Hat Display',sans-serif; font-weight:600; font-size:13.5px; cursor:pointer;
+  }
+  #pv-app .btn-secondary:hover{ border-color:var(--text-faint); color:var(--text); }
+  #pv-app .btn-text{
+    background:none; border:none; color:var(--gold-2); font-family:'Red Hat Display',sans-serif;
+    font-weight:600; font-size:13px; cursor:pointer; text-align:center; padding:10px;
+  }
+  #pv-app .btn-danger-link{ color:var(--red); }
+
+  #pv-app .trust-line{ display:flex; align-items:center; gap:6px; margin-top:12px; font-size:11px; color:var(--text-faint); }
+
+  /* option cards (yes/no, selects) */
+  #pv-app .options{ display:flex; flex-direction:column; gap:10px; }
+  #pv-app .option-card{
+    display:flex; align-items:center; gap:12px; padding:13px 14px; border-radius:14px;
+    border:1px solid var(--hairline); background:var(--surface); cursor:pointer;
+    transition:border-color .15s ease, background .15s ease;
+  }
+  #pv-app .option-card .label{ flex:1; font-size:14.5px; font-weight:500; }
+  #pv-app .option-card .radio{
+    width:19px; height:19px; border-radius:50%; border:1.5px solid var(--hairline);
+    flex-shrink:0; transition:all .15s ease;
+  }
+  #pv-app .option-card.selected{ border-color:var(--gold); background:var(--gold-soft); }
+  #pv-app .option-card.selected .radio{ background:var(--gold); border-color:var(--gold); }
+
+  /* form fields */
+  #pv-app .field{ position:relative; margin-bottom:14px; }
+  #pv-app .field input{
+    width:100%; background:var(--surface); border:1px solid var(--hairline); border-radius:12px;
+    padding:21px 14px 8px; color:var(--text); font-family:'Red Hat Display', sans-serif; font-size:14.5px;
+    transition:border-color .15s ease, box-shadow .15s ease;
+  }
+  #pv-app .field input::placeholder{ color:transparent; }
+  #pv-app .field label{
+    position:absolute; left:14px; top:15px; font-size:14.5px; color:var(--text-faint);
+    pointer-events:none; transition:all .15s ease; font-family:'Red Hat Display', sans-serif;
+  }
+  #pv-app .field.filled label,
+#pv-app .field input:focus ~ label{
+    top:7px; font-size:10.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--gold-2);
+  }
+  #pv-app .field input:focus{ outline:none; border-color:var(--gold); box-shadow:0 0 0 3px var(--gold-soft); }
+  #pv-app .field-row{ display:flex; gap:10px; }
+  #pv-app .field-row .field{ flex:1; }
+  #pv-app .field-hint{ font-size:11px; color:var(--text-faint); margin:-8px 0 14px; }
+
+  #pv-app .consent{ display:flex; gap:9px; align-items:flex-start; margin:2px 0 16px; }
+  #pv-app .consent input[type="checkbox"]{
+    appearance:none; -webkit-appearance:none; width:18px; height:18px; border-radius:5px;
+    border:1.5px solid var(--hairline); background:var(--surface); flex-shrink:0; margin-top:1px;
+    cursor:pointer; position:relative; transition:all .15s ease;
+  }
+  #pv-app .consent input[type="checkbox"]:checked{ background:var(--gold); border-color:var(--gold); }
+  #pv-app .consent input[type="checkbox"]:checked::after{
+    content:''; position:absolute; left:5px; top:1.5px; width:5px; height:9px;
+    border:solid #241703; border-width:0 2px 2px 0; transform:rotate(40deg);
+  }
+  #pv-app .consent p{ margin:0; font-size:10.8px; line-height:1.5; color:var(--text-faint); }
+
+  /* amount slider (offer screen) */
+  #pv-app .amount-display{ font-family:'Montserrat',sans-serif; font-weight:800; font-size:38px; text-align:center; letter-spacing:-.01em; margin:2px 0 16px; }
+  #pv-app .amt-range{ -webkit-appearance:none; appearance:none; width:100%; height:6px; border-radius:6px; background:var(--surface-2); outline:none; margin:4px 0 0; }
+  #pv-app .amt-range::-webkit-slider-thumb{ -webkit-appearance:none; width:22px; height:22px; border-radius:50%; background:var(--gold); border:3px solid #0a0908; box-shadow:0 4px 10px rgba(255,179,67,.45); cursor:pointer; }
+  #pv-app .amt-range::-moz-range-thumb{ width:22px; height:22px; border-radius:50%; background:var(--gold); border:3px solid #0a0908; cursor:pointer; }
+  #pv-app .range-labels{ display:flex; justify-content:space-between; font-size:10.5px; color:var(--text-faint); margin:5px 0 18px; }
+  #pv-app .split-bar{ height:9px; border-radius:5px; overflow:hidden; background:var(--surface-2); display:flex; margin-bottom:10px; }
+  #pv-app .split-ewa{ background:var(--gold); transition:width .15s ease; }
+  #pv-app .split-bridge{ background:rgba(255,179,67,.28); border-left:1px dashed rgba(255,179,67,.6); transition:width .15s ease; }
+  #pv-app .split-legend{ display:flex; gap:16px; margin-bottom:16px; }
+  #pv-app .legend-item{ display:flex; align-items:center; gap:6px; font-size:11px; color:var(--text-faint); }
+  #pv-app .dot{ width:7px; height:7px; border-radius:50%; }
+  #pv-app .dot-ewa{ background:var(--gold); }
+  #pv-app .dot-bridge{ background:transparent; border:1px dashed var(--gold); }
+  #pv-app .stat-rows{ display:flex; flex-direction:column; gap:9px; margin-bottom:6px; }
+  #pv-app .stat-row{ display:flex; justify-content:space-between; font-size:13.5px; font-weight:600; }
+  #pv-app .stat-row.muted{ font-size:11.5px; font-weight:400; color:var(--text-faint); margin-top:-4px; }
+  #pv-app .stat-row .stat-value{ font-variant-numeric:tabular-nums; }
+  #pv-app .banner{ background:var(--surface); border:1px solid var(--hairline); border-radius:12px; padding:12px 14px; font-size:13px; color:var(--text-muted); margin-bottom:18px; }
+  #pv-app .banner b{ color:var(--gold); font-family:'Montserrat',sans-serif; font-weight:800; }
+  #pv-app .breakdown-block{ margin-bottom:16px; }
+  #pv-app .breakdown-head{ display:flex; justify-content:space-between; align-items:baseline; margin-bottom:7px; }
+  #pv-app .breakdown-head .bd-name{ font-size:13px; font-weight:600; }
+  #pv-app .breakdown-head .bd-amt{ font-family:'Montserrat',sans-serif; font-weight:800; font-size:16px; color:var(--gold); font-variant-numeric:tabular-nums; }
+  #pv-app .mini-bar{ height:8px; border-radius:5px; background:var(--surface-2); overflow:hidden; margin-bottom:8px; }
+  #pv-app .mini-bar-fill{ height:100%; border-radius:5px; transition:width .15s ease; }
+  #pv-app .mini-bar-fill.ewa{ background:var(--gold); }
+  #pv-app .mini-bar-fill.bridge{ background:rgba(255,179,67,.32); }
+  #pv-app .breakdown-sentence{ font-size:12px; line-height:1.5; color:var(--text-muted); margin:0; }
+
+  /* offer / loan-details card */
+  #pv-app .offer-card{ border:1px solid var(--hairline); border-radius:18px; background:var(--surface); padding:2px 18px; margin:4px 0 16px; }
+  #pv-app .offer-row{ padding:15px 0; }
+  #pv-app .offer-row-head{ display:flex; justify-content:space-between; align-items:baseline; gap:10px; }
+  #pv-app .offer-name{ font-size:14px; font-weight:600; }
+  #pv-app .offer-amt{ font-family:'Montserrat',sans-serif; font-weight:800; font-size:17px; color:var(--gold); font-variant-numeric:tabular-nums; }
+  #pv-app .offer-sub{ margin:4px 0 0; font-size:11.5px; color:var(--text-muted); }
+  #pv-app .offer-divider{ height:1px; background:var(--hairline); }
+  #pv-app .installment-list{ margin:8px 0 0; display:flex; flex-direction:column; gap:5px; }
+  #pv-app .installment-row{ display:flex; justify-content:space-between; font-size:11.5px; color:var(--text-muted); }
+  #pv-app .installment-row b{ color:var(--text); font-weight:600; font-variant-numeric:tabular-nums; }
+  #pv-app .total-row{ display:flex; justify-content:space-between; align-items:baseline; padding:14px 0 13px; border-top:1px solid var(--hairline); margin-top:4px; }
+  #pv-app .total-row .offer-name{ font-size:13px; font-weight:700; }
+  #pv-app .total-row .offer-amt{ font-size:20px; }
+  #pv-app .offer-total{ display:flex; justify-content:space-between; padding:15px 0 4px; margin-top:2px; border-top:1px dashed var(--hairline); font-size:13px; font-weight:700; color:var(--text); font-variant-numeric:tabular-nums; }
+
+  /* contract / scroll box */
+  #pv-app .contract-box{
+    border:1px solid var(--hairline); border-radius:14px; background:var(--surface);
+    padding:16px; height:190px; overflow-y:auto; margin-bottom:14px; font-size:11.5px; line-height:1.6; color:var(--text-muted);
+    flex-shrink:0;
+  }
+  #pv-app .contract-box h4{ font-size:11.5px; color:var(--text); margin:12px 0 4px; }
+  #pv-app .contract-box h4:first-child{ margin-top:0; }
+  #pv-app .contract-box p{ margin:0 0 8px; }
+  #pv-app .scroll-hint{ font-size:10.5px; color:var(--gold-2); text-align:center; margin:-8px 0 12px; opacity:1; transition:opacity .2s ease; }
+  #pv-app .scroll-hint.done{ opacity:0; height:0; margin:0; overflow:hidden; }
+  #pv-app .sig-line{ font-size:11px; color:var(--text-muted); line-height:1.5; margin-bottom:12px; }
+
+  /* vendor-hosted (light) screens */
+  #pv-app .vendor-mode{ background:#f4f2ee; margin:-24px -20px -20px; padding:24px 20px 20px; border-radius:0 0 0 0; flex:1; display:flex; flex-direction:column; color:#2a2620; }
+  #pv-app .vendor-badge{
+    display:inline-flex; align-items:center; gap:6px; padding:5px 11px; border-radius:100px;
+    background:#e7e3db; color:#6b6355; font-size:10.5px; font-weight:700; letter-spacing:.06em;
+    text-transform:uppercase; margin-bottom:16px; width:fit-content;
+  }
+  #pv-app .vendor-badge .dot2{ width:6px; height:6px; border-radius:50%; background:#8a8477; }
+  #pv-app .vendor-mode .app-h1{ color:#1c1a17; }
+  #pv-app .vendor-mode .app-sub{ color:#6b6355; }
+  #pv-app .vendor-card{ background:#fff; border:1px solid #e2ded4; border-radius:14px; padding:14px 16px; margin-bottom:10px; display:flex; align-items:center; justify-content:space-between; cursor:pointer; }
+  #pv-app .vendor-card span{ font-size:14px; font-weight:600; color:#2a2620; }
+  #pv-app .vendor-card small{ display:block; font-size:11px; color:#8a8477; font-weight:400; margin-top:2px; }
+  #pv-app .vc-row{ display:flex; align-items:center; gap:12px; }
+  #pv-app .provider-badge{ width:34px; height:34px; border-radius:9px; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:800; font-size:11.5px; letter-spacing:.01em; flex-shrink:0; }
+  #pv-app .vendor-search{ width:100%; background:#fff; border:1px solid #e2ded4; border-radius:12px; padding:13px 14px; font-family:'Red Hat Display',sans-serif; font-size:13.5px; color:#2a2620; margin-bottom:12px; }
+  #pv-app .vendor-search::placeholder{ color:#a39c8c; }
+  #pv-app .vendor-empty{ text-align:center; font-size:12px; color:#a39c8c; padding:16px 0; }
+  #pv-app .vendor-spinner{ width:34px; height:34px; border-radius:50%; border:3px solid #e2ded4; border-top-color:#8a8477; margin:30px auto 18px; animation:pvSpin 0.9s linear infinite; }
+  @keyframes pvSpin{ to{ transform:rotate(360deg); } }
+  #pv-app .vendor-btn{ width:100%; padding:14px; border-radius:12px; border:none; background:#1c1a17; color:#fff; font-family:'Red Hat Display',sans-serif; font-weight:700; font-size:14px; cursor:pointer; margin-top:6px; }
+  #pv-app .vendor-btn:hover{ background:#000; }
+  #pv-app .vendor-fail-link{ display:block; text-align:center; margin-top:14px; font-size:11.5px; color:#a3543f; background:none; border:none; cursor:pointer; font-family:'Red Hat Display',sans-serif; }
+  #pv-app .vendor-note{ font-size:10.5px; color:#a39c8c; text-align:center; margin-top:10px; line-height:1.5; }
+
+  /* modal (quota reached) */
+  #pv-app .modal-overlay{ position:absolute; inset:0; background:rgba(0,0,0,.72); display:flex; align-items:center; justify-content:center; padding:26px; z-index:5; }
+  #pv-app .modal-card{ background:var(--surface); border:1px solid var(--hairline); border-radius:18px; padding:24px 20px; text-align:center; }
+  #pv-app .modal-card h3{ font-family:'Montserrat',sans-serif; font-size:17px; margin:0 0 10px; }
+  #pv-app .modal-card p{ font-size:12.5px; line-height:1.55; color:var(--text-muted); margin:0 0 14px; }
+  #pv-app .modal-card p.strong{ color:var(--text); font-weight:600; }
+
+  /* decline / terminal states */
+  #pv-app .icon-ring{ width:52px; height:52px; border-radius:50%; display:flex; align-items:center; justify-content:center; margin:20px auto 18px; }
+  #pv-app .icon-ring.warn{ background:rgba(224,101,79,.12); }
+  #pv-app .icon-ring.info{ background:var(--gold-soft); }
+  #pv-app .icon-ring.good{ background:rgba(111,191,139,.14); }
+  #pv-app .centered{ text-align:center; }
+
+  /* virtual card */
+  #pv-app .vcard{
+    border-radius:16px; padding:20px; margin:6px 0 18px; position:relative; overflow:hidden;
+    background:linear-gradient(135deg,#1c1a17,#0a0908);
+    border:1px solid #2e2a24;
+    flex-shrink:0;
+  }
+  #pv-app .vcard::after{ content:''; position:absolute; inset:0; background:linear-gradient(120deg,rgba(255,179,67,.16),transparent 55%); }
+  #pv-app .vcard-top{ display:flex; justify-content:space-between; align-items:flex-start; position:relative; }
+  #pv-app .vcard-logo{ font-family:'Encode Sans Semi Condensed',sans-serif; font-weight:700; font-size:15px; letter-spacing:.1em; color:var(--gold); }
+  #pv-app .vcard-chip{ width:30px; height:22px; border-radius:5px; background:linear-gradient(135deg,#e6c98a,#c79b4f); }
+  #pv-app .vcard-num{ font-family:'Red Hat Display',sans-serif; font-size:15.5px; letter-spacing:.06em; margin:26px 0 14px; font-variant-numeric:tabular-nums; position:relative; }
+  #pv-app .vcard-bottom{ display:flex; justify-content:space-between; font-size:10px; color:var(--text-faint); text-transform:uppercase; letter-spacing:.05em; position:relative; }
+  #pv-app .vcard-bottom b{ display:block; color:var(--text); font-size:12.5px; text-transform:none; letter-spacing:0; margin-top:2px; font-variant-numeric:tabular-nums; }
+
+  #pv-app .wallet-row{ display:flex; gap:8px; margin-bottom:14px; }
+  #pv-app .wallet-btn{ flex:1; padding:11px; border-radius:10px; border:1px solid var(--hairline); background:var(--surface); color:var(--text); font-size:12px; font-weight:600; text-align:center; }
+
+  #pv-app .demo-note{ margin-top:14px; padding:10px 12px; border-radius:10px; background:rgba(255,179,67,.08); border:1px solid rgba(255,179,67,.25); font-size:12px; color:var(--gold-2); line-height:1.5; }
+
+  /* plain icon bullet list (intro / payroll interstitial) — added 9/10/26 */
+  #pv-app .icon-list{ display:flex; flex-direction:column; gap:13px; margin-top:16px; }
+  #pv-app .icon-list-row{ display:flex; align-items:flex-start; gap:11px; }
+  #pv-app .icon-list-row .icon-wrap{ width:16px; height:16px; margin-top:2px; flex-shrink:0; color:var(--gold); display:flex; }
+  #pv-app .icon-list-row .icon-wrap svg{ width:100%; height:100%; display:block; }
+  #pv-app .icon-list-row span:last-child{ font-size:14px; font-weight:500; line-height:1.45; color:var(--text); }
+
+  /* flat rows, no card/border — offer math block — added 9/10/26 */
+  #pv-app .flat-rows{ display:flex; flex-direction:column; margin:2px 0 16px; }
+  #pv-app .flat-row{ display:flex; justify-content:space-between; align-items:baseline; padding:8px 0; }
+  #pv-app .flat-row .flat-label{ font-size:13.5px; color:var(--text-muted); font-weight:500; }
+  #pv-app .flat-row .flat-value{ font-family:'Montserrat',sans-serif; font-weight:800; font-size:15px; color:var(--text); font-variant-numeric:tabular-nums; text-align:right; }
+  #pv-app .flat-row.total{ padding-top:11px; }
+  #pv-app .flat-row.total .flat-label{ color:var(--text); font-weight:700; }
+  #pv-app .flat-row.total .flat-value{ color:var(--gold); font-size:18px; }
+  #pv-app .flat-divider{ height:1px; background:var(--hairline); margin:2px 0; }
+
+  /* processing screen — stacked status lines — added 9/10/26, left-align fix 9/10/26 */
+  #pv-app .proc-steps{ display:flex; flex-direction:column; gap:8px; margin:22px auto 22px; align-items:flex-start; width:fit-content; max-width:100%; text-align:left; }
+  #pv-app .proc-step{ font-size:13px; color:var(--text-muted); display:flex; align-items:center; gap:8px; animation:pvProcFadeIn .3s ease; text-align:left; }
+  #pv-app .proc-step .proc-check{ width:16px; height:16px; border-radius:50%; background:rgba(111,191,139,.16); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  #pv-app .proc-step .proc-check svg{ width:9px; height:9px; }
+  @keyframes pvProcFadeIn{ from{ opacity:0; transform:translateY(4px);} to{ opacity:1; transform:translateY(0);} }
+
+  /* vendor-hosted plain text field (payroll auth mock) — added 9/10/26 */
+  #pv-app .vendor-field{ width:100%; background:#fff; border:1px solid #e2ded4; border-radius:12px; padding:13px 14px; font-family:'Red Hat Display',sans-serif; font-size:13.5px; color:#2a2620; margin-bottom:10px; }
+  #pv-app .vendor-field::placeholder{ color:#a39c8c; }
+
+  /* small centered partner-attribution note (dark screens) — added 9/10/26 */
+  #pv-app .partner-note{ font-size:10.5px; color:var(--text-faint); text-align:center; margin-top:10px; }
+
+  /* small centered form disclaimer (intro fee footnote) — added 9/10/26 */
+  #pv-app .form-footnote{ font-size:10.5px; color:var(--text-faint); text-align:center; margin-top:10px; }
+
+  /* small security/encryption reassurance line with lock icon (your info form) — added 9/17/26 */
+  #pv-app .security-note{ display:flex; align-items:center; gap:6px; font-size:11px; color:var(--text-faint); margin:2px 0 16px; }
+  #pv-app .security-note svg{ flex-shrink:0; color:var(--text-faint); }
+
+  /* unboxed "Paid in full on" note (offer screen) — added 9/17/26 */
+  #pv-app .paid-in-full-note{ font-size:12.5px; color:var(--text-muted); text-align:center; margin:14px 0 6px; }
+  #pv-app .paid-in-full-note b{ color:var(--gold); font-family:'Montserrat',sans-serif; font-weight:800; font-size:14px; }
+
+  /* inline form error banner (verify code) — added 9/18/26 */
+  #pv-app .field-error-banner{ background:rgba(224,101,79,.12); border:1px solid rgba(224,101,79,.35); border-radius:12px; padding:12px 14px; margin-bottom:16px; }
+  #pv-app .field-error-banner strong{ display:block; color:var(--red); font-family:'Montserrat',sans-serif; font-weight:800; font-size:13.5px; margin-bottom:4px; }
+  #pv-app .field-error-banner p{ font-size:12.5px; color:var(--text-muted); line-height:1.45; margin:0; }
+
+  /* small caps section label inside a vendor-hosted (light) screen — added 9/23/26 for the EWA / 0% Bridge Loan auto-pay split */
+  #pv-app .vendor-section-label{ font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:#8a8477; margin:14px 0 8px; }
+  #pv-app .vendor-section-label:first-child{ margin-top:0; }
+
+  /* Earned wages / Bridge loan zone reference band under the offer slider, the
+     matching slider-track accent color, inline info icons, a payment-schedule
+     list with dates, and small-print row subtext — all added 9/23/26 per
+     Jeff's offer-screen redesign round. */
+  #pv-app{ --bridge-accent:#4FA89E; }
+
+  #pv-app .zone-bar{ display:flex; width:100%; gap:4px; margin:8px 0 2px; align-items:stretch; }
+  #pv-app .zone-seg{ display:flex; flex-direction:column; align-items:flex-start; justify-content:center; padding:6px 7px; border-radius:8px; min-width:58px; }
+  #pv-app .zone-seg .zone-name{ font-size:10px; font-weight:700; line-height:1.25; }
+  #pv-app .zone-seg .zone-range{ font-size:8.5px; opacity:.8; line-height:1.25; }
+  #pv-app .zone-earned{ background:var(--gold-soft); color:var(--gold); }
+  #pv-app .zone-bridge{ background:rgba(79,168,158,.16); color:var(--bridge-accent); }
+
+  #pv-app .info-icon-btn{ display:inline-flex; align-items:center; justify-content:center; width:20px; height:20px; margin-left:2px; padding:0; background:none; border:none; color:var(--text-faint); cursor:pointer; vertical-align:-5px; }
+  #pv-app .info-icon-btn:hover{ color:var(--gold); }
+  #pv-app .info-icon-btn svg{ width:13px; height:13px; display:block; }
+
+  #pv-app .flat-row-subtext{ font-size:11px; color:var(--text-faint); margin:-4px 0 4px; }
+
+  #pv-app .pay-schedule{ display:flex; flex-direction:column; margin:16px 0 4px; border:1px solid var(--hairline); border-radius:14px; padding:2px 14px; }
+  /* Restructured 9/25/26 — dot + a two-line "main" block (label/amount on top,
+     date below) instead of one long single-line row, so a long label like
+     "Borrowed Extra 1 of 3" never wraps onto multiple lines or collides with
+     the date/amount at the phone's real ~300px width (brief §5). */
+  #pv-app .pay-schedule-row{ display:flex; align-items:flex-start; gap:9px; padding:10px 0; border-bottom:1px solid var(--hairline); font-size:12.5px; }
+  #pv-app .pay-schedule-row:last-child{ border-bottom:none; }
+  #pv-app .ps-dot{ width:8px; height:8px; border-radius:50%; flex-shrink:0; margin-top:5px; }
+  #pv-app .ps-earned{ background:var(--gold); }
+  #pv-app .ps-bridge{ background:var(--bridge-accent); }
+  #pv-app .ps-main{ flex:1; min-width:0; }
+  #pv-app .ps-top{ display:flex; justify-content:space-between; align-items:baseline; gap:10px; }
+  #pv-app .ps-label{ color:var(--text-muted); font-weight:500; }
+  #pv-app .ps-amt{ color:var(--text); font-weight:700; font-family:'Montserrat',sans-serif; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  #pv-app .ps-date{ color:var(--text-faint); font-weight:500; font-variant-numeric:tabular-nums; font-size:11px; margin-top:2px; }
+
+  /* Offer screen, round 4 redesign (9/24/26) — text-box amount entry with a
+     draggable flag marker on a read-through track, replacing the native
+     range slider + colored zone-bar blocks above. Ported from the standalone
+     offer-screen sandbox Jeff reviewed. */
+  #pv-app .amt-field-wrap{ display:flex; align-items:center; gap:2px; background:var(--surface); border:1.5px solid var(--hairline); border-radius:14px; padding:12px 16px; margin:4px 0 2px; }
+  #pv-app .amt-field-wrap:focus-within{ border-color:var(--gold-2); }
+  #pv-app .amt-currency{ font-family:'Montserrat',sans-serif; font-weight:800; font-size:26px; color:var(--text-faint); }
+  #pv-app .amt-input{ flex:1; background:none; border:none; outline:none; color:var(--text); font-family:'Montserrat',sans-serif; font-weight:800; font-size:26px; -moz-appearance:textfield; }
+  #pv-app .amt-input::-webkit-outer-spin-button,
+#pv-app .amt-input::-webkit-inner-spin-button{ -webkit-appearance:none; margin:0; }
+  /* How Much Would You Like to Borrow? (9/25/26) — inline range-validation error,
+     shown under the same .amt-field-wrap used here and on the offer screen. */
+  #pv-app .amt-field-error{ color:var(--red); font-size:12px; margin:6px 2px 0; }
+  #pv-app .track-block{ margin:6px 0 8px; }
+  #pv-app .amt-track{ position:relative; height:8px; border-radius:999px; margin:30px 2px 0; }
+  #pv-app .amt-pointer{ position:absolute; top:-7px; transform:translateX(-50%); width:0; height:0; border-left:6px solid transparent; border-right:6px solid transparent; border-top:9px solid var(--gold); pointer-events:none; transition:border-top-color .12s ease; }
+  #pv-app .amt-pointer.in-bridge{ border-top-color:var(--bridge-accent); }
+  #pv-app .amt-pointer-hit{ position:absolute; top:-22px; width:34px; height:34px; transform:translateX(-50%); cursor:grab; touch-action:none; z-index:6; }
+  #pv-app .amt-pointer-hit:active{ cursor:grabbing; }
+  #pv-app .amt-pointer-hit:active .amt-pointer{ border-left-width:7px; border-right-width:7px; border-top-width:11px; }
+  #pv-app .amt-pointer-label{ position:absolute; bottom:100%; transform:translateX(-50%); margin-bottom:13px; font-family:'Montserrat',sans-serif; font-weight:800; font-size:12px; color:var(--text); background:var(--surface-2); border:1px solid var(--hairline); border-radius:8px; padding:3px 7px; white-space:nowrap; pointer-events:none; }
+  #pv-app .amt-boundary-tick{ position:absolute; top:-3px; bottom:-3px; width:2px; transform:translateX(-50%); background:var(--text); border-radius:2px; box-shadow:0 0 0 1px rgba(0,0,0,.35); }
+  #pv-app .track-endpoints{ position:relative; display:flex; justify-content:space-between; font-size:11px; color:var(--text-faint); margin-top:12px; font-weight:600; min-height:14px; }
+  #pv-app .track-boundary-label{ position:absolute; top:0; font-size:11px; font-weight:800; color:var(--text); }
+
+  #pv-app .legend-row{ display:flex; gap:20px; justify-content:center; margin:10px 0 4px; }
+  #pv-app .legend-item{ display:flex; align-items:flex-start; gap:6px; font-size:inherit; color:inherit; }
+  #pv-app .legend-dot{ width:9px; height:9px; border-radius:50%; flex-shrink:0; margin-top:4px; }
+  #pv-app .legend-earned{ background:var(--gold); }
+  #pv-app .legend-bridge{ background:var(--bridge-accent); }
+  #pv-app .legend-text{ display:flex; flex-direction:column; }
+  #pv-app .legend-label{ font-size:12px; font-weight:700; color:var(--text); }
+  #pv-app .legend-sub{ font-size:10px; font-weight:500; color:var(--text-faint); margin-top:1px; }
+
+  /* ===================== 9/25/26 revision brief additions ===================== */
+
+  /* How Much Money Do You Need? — six-chip quick-select grid, bidirectional with
+     the dollar field. Real <button> elements so they're keyboard-accessible. */
+  #pv-app .amt-chip-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:16px 0 4px; }
+  #pv-app .amt-chip{ padding:11px 2px; border-radius:11px; border:1px solid var(--hairline); background:var(--surface);
+    color:var(--text); font-family:'Red Hat Display',sans-serif; font-weight:700; font-size:12.5px; text-align:center;
+    cursor:pointer; transition:border-color .15s ease, background .15s ease, color .15s ease; }
+  #pv-app .amt-chip:hover{ border-color:var(--gold-2); }
+  #pv-app .amt-chip.selected{ background:var(--gold-soft); border-color:var(--gold); color:var(--gold); }
+  #pv-app .amt-input::placeholder{ color:var(--text-faint); opacity:1; }
+
+  /* Your Information — three-tier consent model: one required row that gates
+     Continue, two separate optional marketing rows that never do. Built as
+     <label class="consent-row"> wrapping a real checkbox, so the whole row is
+     clickable/keyboard-toggleable and the input keeps native semantics.
+     Font size/line-height/margins tightened 9/26/26 per Jeff's request, so
+     Continue lands above the fold on the phone frame without scrolling —
+     text is smaller but still comfortably legible, not "fine print" small. */
+  #pv-app .consent-row{ display:flex; gap:7px; align-items:flex-start; margin:2px 0 5px; cursor:pointer; }
+  #pv-app .consent-row input[type="checkbox"]{
+    appearance:none; -webkit-appearance:none; width:15px; height:15px; border-radius:4px;
+    border:1.5px solid var(--hairline); background:var(--surface); flex-shrink:0; margin-top:1px;
+    cursor:pointer; position:relative; transition:all .15s ease;
+  }
+  #pv-app .consent-row input[type="checkbox"]:checked{ background:var(--gold); border-color:var(--gold); }
+  #pv-app .consent-row input[type="checkbox"]:checked::after{
+    content:''; position:absolute; left:4px; top:1px; width:4px; height:7.5px;
+    border:solid #241703; border-width:0 1.5px 1.5px 0; transform:rotate(40deg);
+  }
+  #pv-app .consent-row span{ margin:0; font-size:9.5px; line-height:1.34; color:var(--text-faint); }
+  #pv-app .consent-row.required-consent span{ color:var(--text-muted); }
+  #pv-app .consent-row.required-consent span b{ color:var(--gold-2); font-weight:700; }
+  #pv-app .consent-row span i{ font-style:normal; color:var(--text-faint); opacity:.85; }
+
+  /* Verify Your Number — masked phone reference */
+  #pv-app .masked-phone{ color:var(--text); font-weight:700; letter-spacing:.02em; }
+
+  /* Reviewer-only demo controls, kept visually subdued and set apart from real
+     consumer CTAs (revision brief §4 — "keep reviewer simulations clearly
+     distinct from customer CTAs"). Used on Intro (quota simulation) and Your
+     Offer Is Saved (simulate link / sign in and resume). */
+  #pv-app .reviewer-demo-block{ margin-top:20px; padding-top:14px; border-top:1px dashed var(--hairline); }
+  #pv-app .reviewer-demo-label{ font-size:10px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--text-faint); margin:0 0 8px; text-align:center; }
+
+  /* Pending Payment Setup — small pill so this never reads as an active/funded state */
+  #pv-app .pending-badge{ display:block; width:fit-content; margin:0 auto 14px; background:rgba(255,179,67,.12); border:1px solid rgba(255,179,67,.35); color:var(--gold-2); font-size:10.5px; font-weight:800; letter-spacing:.08em; padding:5px 12px; border-radius:999px; }
+
+  /* Legibility pass (brief §5) — bump a few disclosure/helper text sizes that
+     were too small to read comfortably at native size. */
+  #pv-app .form-footnote{ font-size:11.5px; line-height:1.5; }
+  #pv-app .security-note{ font-size:11.5px; margin:2px 0 3px; }
+  #pv-app .partner-note{ font-size:11px; }
+  #pv-app .sig-line{ font-size:11.5px; }
+
+  /* Keyboard focus visibility (brief §5) — buttons, chips and checkboxes all
+     get a visible focus ring; native inputs already have their own via
+     .field input:focus above. */
+  #pv-app button:focus-visible,
+#pv-app .amt-chip:focus-visible,
+#pv-app .option-card:focus-visible,
+#pv-app .consent-row input[type="checkbox"]:focus-visible,
+#pv-app .vendor-card:focus-visible{
+    outline:2px solid var(--gold); outline-offset:2px;
+  }
+
+  /* Need More Than You've Earned? — two-column equal-width choice row, added
+     9/25/26 per the Prototype 6 copy-simplification brief §5. Both options
+     read as live choices (neither looks disabled); primary gets the gold
+     fill, secondary an outline — same visual weight as every other
+     btn-primary/btn-secondary pair, just laid out side by side instead of
+     stacked. Falls back to a stacked layout only if the phone frame's
+     content width ever drops below what two short labels can share. */
+  #pv-app .btn-choice-row{ display:flex; gap:10px; margin-top:2px; }
+  #pv-app .btn-choice{ flex:1 1 0; min-width:0; padding:13px 10px; border-radius:14px; font-family:'Red Hat Display',sans-serif; font-weight:700; font-size:13px; line-height:1.3; cursor:pointer; text-align:center; white-space:normal; transition:all .18s ease; }
+  #pv-app .btn-choice-primary{ border:none; background:linear-gradient(135deg,#F6C276,#FFB343); color:#241703; box-shadow:0 10px 24px -8px rgba(255,179,67,.5); }
+  #pv-app .btn-choice-secondary{ border:1px solid var(--hairline); background:var(--surface); color:var(--text); }
+  #pv-app .btn-choice-secondary:hover{ border-color:var(--text-faint); }
+  @media (max-width:280px){ #pv-app .btn-choice-row{ flex-direction:column; } }
+
+  /* Review & Sign — page-level scroll affordance, corrected 9/26/26 per
+     Jeff: this used to overlay just the contract box (see git history /
+     prior EXTRA_CSS), which only told the consumer there was more
+     *contract text*. It now lives at the bottom edge of the whole phone
+     frame (a sibling of #screen-body, appended by setupPageScrollAffordance()
+     in new_script_body.js — see PAGE_SCROLL_SCREENS there for which
+     screens show it), overlaying whatever part of the page is currently
+     in view, so it signals there's more of the *screen* below: the
+     repayment summary, the pay schedule, the contract, and the signature
+     block. Fades to var(--bg) (black) rather than var(--surface), since
+     it can sit over any part of the screen, not just the lighter
+     contract-box surface. The contract box's own .scroll-hint text below
+     it is unrelated and unchanged — that one still gates signing on the
+     contract text itself being scrolled to the bottom. */
+  #pv-app .page-scroll-affordance{
+    position:absolute; left:0; right:0; bottom:0; height:54px;
+    display:flex; align-items:flex-end; justify-content:center; padding-bottom:10px;
+    background:linear-gradient(to bottom, rgba(0,0,0,0) 0%, var(--bg) 80%);
+    pointer-events:none; opacity:0; transition:opacity .25s ease; z-index:5;
+  }
+  #pv-app .page-scroll-affordance.show{ opacity:1; }
+  #pv-app .page-scroll-affordance-arrow{
+    width:26px; height:26px; border-radius:50%; background:rgba(255,179,67,.16);
+    border:1px solid rgba(255,179,67,.4); display:flex; align-items:center; justify-content:center;
+    animation:pvPageScrollBounce 1.4s ease-in-out infinite;
+  }
+  #pv-app .page-scroll-affordance-arrow svg{ width:12px; height:12px; display:block; }
+  @keyframes pvPageScrollBounce{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(4px); } }
+
+#pv-app .header-right{ display:none; align-items:center; gap:0; position:relative; margin-left:auto; }
+#pv-app .avatar-btn{
+  width:30px; height:30px; border-radius:50%; background:var(--surface-2, #2a2620); border:1px solid rgba(255,255,255,.14);
+  display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; color:var(--gold, #FFB343);
+  cursor:pointer; flex-shrink:0;
+}
+#pv-app .dropdown-sheet{
+  position:absolute; top:38px; right:0; background:#1c1a17; border:1px solid rgba(255,255,255,.14);
+  border-radius:14px; padding:6px; width:196px; z-index:30; box-shadow:0 18px 40px -12px rgba(0,0,0,.7);
+}
+#pv-app .dropdown-item{ padding:10px 12px; font-size:13px; font-weight:500; border-radius:9px; cursor:pointer; color:#F5F1EA; }
+#pv-app .dropdown-item:hover{ background:#2a2620; }
+#pv-app .dropdown-item.danger{ color:#e0654f; }
+#pv-app .dropdown-sep{ height:1px; background:rgba(255,255,255,.14); margin:5px 4px; }
+
+#pv-app .section-label{ font-size:13px; font-weight:700; color:#F5F1EA; }
+
+#pv-app .quick-pills{ display:flex; gap:8px; margin-bottom:14px; }
+#pv-app .quick-pill{
+  flex:1; text-align:center; padding:9px 8px; border-radius:11px; border:1px solid rgba(255,255,255,.14);
+  background:#1c1a17; font-size:12px; font-weight:600; color:#9C9690; cursor:pointer;
+}
+#pv-app .quick-pill.gold{ background:rgba(255,179,67,.14); border-color:rgba(255,179,67,.35); color:#D8A444; }
+
+#pv-app .score-chip-row{ display:flex; align-items:center; justify-content:space-between; gap:10px; padding:11px 14px; border-radius:13px; background:#1c1a17; border:1px solid rgba(255,255,255,.14); margin-bottom:14px; cursor:pointer; }
+#pv-app .score-chip-left{ display:flex; align-items:center; gap:10px; }
+#pv-app .score-mini-ring{ width:30px; height:30px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:10.5px; font-weight:800; color:#FFB343; background:conic-gradient(#FFB343 0turn calc(var(--pct,.74)*1turn), #2a2620 0turn); position:relative; }
+#pv-app .score-mini-ring::after{ content:''; position:absolute; inset:3px; border-radius:50%; background:#1c1a17; }
+#pv-app .score-mini-ring span{ position:relative; z-index:1; }
+#pv-app .score-chip-label{ font-size:12.5px; color:#9C9690; }
+#pv-app .score-chip-label b{ color:#F5F1EA; font-weight:700; }
+#pv-app .score-chip-arrow{ color:#6b6560; flex-shrink:0; }
+
+#pv-app .msg-banner{ display:flex; align-items:flex-start; gap:10px; border-radius:14px; padding:13px 14px; margin-bottom:14px; position:relative; }
+#pv-app .msg-banner.info{ background:rgba(255,179,67,.10); border:1px solid rgba(255,179,67,.3); }
+#pv-app .msg-banner.warn{ background:rgba(224,101,79,.12); border:1px solid rgba(224,101,79,.35); }
+#pv-app .msg-banner.good{ background:rgba(111,191,139,.12); border:1px solid rgba(111,191,139,.3); }
+#pv-app .msg-banner .mb-icon{ flex-shrink:0; margin-top:1px; }
+#pv-app .msg-banner .mb-body{ flex:1; padding-right:14px; }
+#pv-app .msg-banner .mb-title{ font-size:13.5px; font-weight:700; margin:0 0 3px; color:#F5F1EA; }
+#pv-app .msg-banner.info .mb-title{ color:#D8A444; }
+#pv-app .msg-banner.warn .mb-title{ color:#e8907c; }
+#pv-app .msg-banner.good .mb-title{ color:#6fbf8b; }
+#pv-app .msg-banner .mb-text{ font-size:12px; line-height:1.5; color:#9C9690; margin:0; }
+#pv-app .msg-banner .mb-cta{ margin-top:8px; font-size:12.5px; font-weight:700; color:#D8A444; cursor:pointer; }
+#pv-app .ib-x{ position:absolute; top:8px; right:8px; background:none; border:none; color:#6b6560; font-size:16px; cursor:pointer; line-height:1; padding:4px; width:auto; }
+
+#pv-app .status-pill{ font-size:10.5px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; padding:4px 10px; border-radius:100px; display:inline-block; }
+#pv-app .status-pill.active{ background:rgba(111,191,139,.16); color:#6fbf8b; }
+#pv-app .status-pill.delinquent{ background:rgba(224,101,79,.16); color:#e0654f; }
+#pv-app .status-pill.paidoff{ background:rgba(255,179,67,.14); color:#D8A444; }
+
+#pv-app .loan-card{ border:1px solid rgba(255,255,255,.14); border-radius:18px; background:#1c1a17; padding:16px 16px 6px; margin-bottom:14px; cursor:pointer; }
+#pv-app .loan-card-top{ display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+#pv-app .loan-card-id{ font-size:11px; color:#6b6560; font-variant-numeric:tabular-nums; }
+#pv-app .loan-amount-row{ display:flex; justify-content:space-between; align-items:baseline; padding:10px 0; border-top:1px solid rgba(255,255,255,.14); }
+#pv-app .loan-amount-row:first-of-type{ border-top:none; padding-top:0; }
+#pv-app .loan-amount-row .lar-label{ font-size:12.5px; color:#9C9690; }
+#pv-app .loan-amount-row .lar-value{ font-weight:800; font-size:15.5px; color:#F5F1EA; font-variant-numeric:tabular-nums; }
+#pv-app .loan-amount-row .lar-value.warn{ color:#e0654f; }
+#pv-app .loan-amount-row .lar-value.gold{ color:#FFB343; }
+#pv-app .loan-card-foot{ font-size:11px; color:#D8A444; font-weight:600; padding:10px 0 12px; border-top:1px solid rgba(255,255,255,.14); margin-top:2px; text-align:center; }
+
+#pv-app .history-label{ font-size:11px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:#6b6560; margin:4px 0 8px; }
+#pv-app .history-scroll{ display:flex; gap:8px; overflow-x:auto; padding-bottom:14px; margin-bottom:2px; }
+#pv-app .history-chip{ flex-shrink:0; font-size:11.5px; background:#1c1a17; border:1px solid rgba(255,255,255,.14); border-radius:11px; padding:9px 13px; cursor:pointer; white-space:nowrap; }
+#pv-app .history-chip b{ color:#F5F1EA; font-weight:700; }
+
+#pv-app .action-item{ display:flex; align-items:center; justify-content:space-between; gap:10px; border:1px solid rgba(255,255,255,.14); border-radius:14px; padding:13px 14px; margin-bottom:14px; background:#1c1a17; }
+#pv-app .action-item .ai-text{ font-size:12.5px; color:#9C9690; line-height:1.45; flex:1; }
+#pv-app .action-item .ai-btn{ flex-shrink:0; font-size:12px; font-weight:700; color:#e0654f; background:none; border:1px solid rgba(224,101,79,.4); border-radius:100px; padding:7px 13px; cursor:pointer; }
+
+#pv-app .link-row{ display:flex; gap:18px; margin-bottom:16px; }
+#pv-app .link-row .btn-text{ padding:0; }
+
+#pv-app .card{ background:#1c1a17; border:1px solid rgba(255,255,255,.14); border-radius:16px; padding:16px; margin-bottom:12px; }
+#pv-app .card h4{ font-size:12.5px; margin:0 0 12px; letter-spacing:.01em; color:#F5F1EA; }
+#pv-app .profile-field{ display:flex; align-items:center; justify-content:space-between; padding:9px 0; border-bottom:1px solid rgba(255,255,255,.14); gap:10px; }
+#pv-app .profile-field:last-child{ border-bottom:none; }
+#pv-app .pf-label{ font-size:10px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:#6b6560; margin-bottom:3px; }
+#pv-app .pf-value{ font-size:13.5px; color:#F5F1EA; font-weight:500; }
+#pv-app .pf-value-row{ display:flex; align-items:center; gap:7px; }
+#pv-app .verified-chip{ font-size:9.5px; font-weight:700; color:#6fbf8b; background:rgba(111,191,139,.14); border-radius:100px; padding:2px 8px; }
+#pv-app .pf-edit{ width:26px; height:26px; border-radius:50%; background:#2a2620; border:1px solid rgba(255,255,255,.14); display:flex; align-items:center; justify-content:center; cursor:pointer; flex-shrink:0; }
+#pv-app .pf-input{ background:#2a2620; border:1px solid #FFB343; border-radius:8px; padding:7px 9px; color:#F5F1EA; font-family:inherit; font-size:13px; width:100%; }
+
+#pv-app .action-link-row{ display:flex; align-items:center; justify-content:space-between; padding:10px 0; border-bottom:1px solid rgba(255,255,255,.14); font-size:13px; cursor:pointer; color:#F5F1EA; }
+#pv-app .action-link-row:last-child{ border-bottom:none; }
+#pv-app .action-link-row .arrow{ color:#6b6560; }
+
+#pv-app .score-big-row{ display:flex; align-items:center; gap:16px; margin-bottom:10px; }
+#pv-app .score-ring-lg{ width:72px; height:72px; border-radius:50%; flex-shrink:0; display:flex; align-items:center; justify-content:center; background:conic-gradient(#FFB343 0turn calc(var(--pct,.74)*1turn), #2a2620 0turn); position:relative; }
+#pv-app .score-ring-lg::after{ content:''; position:absolute; inset:6px; border-radius:50%; background:#1c1a17; }
+#pv-app .score-ring-lg span{ position:relative; z-index:1; font-weight:800; font-size:20px; color:#FFB343; }
+#pv-app .score-tier{ font-size:13px; font-weight:700; color:#F5F1EA; margin:0 0 3px; }
+#pv-app .score-blurb{ font-size:11.5px; color:#9C9690; line-height:1.5; margin:0; }
+#pv-app .score-band-row{ display:flex; flex-direction:column; gap:6px; margin-top:6px; }
+#pv-app .score-band-item{ display:flex; justify-content:space-between; font-size:12px; padding:7px 10px; border-radius:9px; background:#141210; }
+#pv-app .score-band-item.current{ background:rgba(255,179,67,.12); border:1px solid rgba(255,179,67,.3); }
+#pv-app .score-band-item .sb-range{ color:#9C9690; }
+#pv-app .score-band-item .sb-tier{ font-weight:700; color:#F5F1EA; }
+
+#pv-app .detail-row{ display:flex; justify-content:space-between; padding:9px 0; border-bottom:1px solid rgba(255,255,255,.14); font-size:12.5px; }
+#pv-app .detail-row:last-child{ border-bottom:none; }
+#pv-app .detail-row .dr-label{ color:#6b6560; }
+#pv-app .detail-row .dr-value{ color:#F5F1EA; font-weight:600; font-variant-numeric:tabular-nums; text-align:right; }
+#pv-app .detail-row .dr-value.warn{ color:#e0654f; }
+#pv-app .detail-row .dr-value.gold{ color:#FFB343; }
+
+#pv-app .toast{
+  position:absolute; bottom:16px; left:16px; right:16px; background:#1c1a17; border:1px solid rgba(111,191,139,.4);
+  border-radius:12px; padding:11px 14px; font-size:12px; color:#F5F1EA; display:flex; align-items:center; gap:9px;
+  box-shadow:0 12px 30px -10px rgba(0,0,0,.6); z-index:9; animation:pvToastIn .2s ease;
+}
+@keyframes pvToastIn{ from{ opacity:0; transform:translateY(8px); } to{ opacity:1; transform:translateY(0); } }
+
+#pv-app .report-hero-label{ font-size:10px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#D8A444; background:rgba(255,179,67,.1); border:1px solid rgba(255,179,67,.28); border-radius:100px; padding:4px 10px; display:inline-block; margin-bottom:10px; }
+#pv-app .report-list-card{ border:1px solid rgba(255,255,255,.14); border-radius:16px; background:#1c1a17; padding:15px 16px; margin-bottom:12px; cursor:pointer; }
+#pv-app .report-list-card:hover{ border-color:#D8A444; }
+#pv-app .report-list-card .rlc-top{ display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; }
+#pv-app .report-list-card .rlc-title{ font-weight:700; font-size:14px; color:#F5F1EA; }
+#pv-app .report-list-card .rlc-date{ font-size:10.5px; color:#6b6560; }
+#pv-app .report-list-card .rlc-sub{ font-size:12px; color:#9C9690; margin:0; }
+#pv-app .report-unavailable{ border:1px dashed rgba(255,255,255,.18); border-radius:14px; padding:14px; margin-bottom:12px; color:#6b6560; font-size:12.5px; text-align:center; }
+#pv-app .report-set-label{ font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:#6b6560; margin:16px 0 8px; }
+#pv-app .report-set-label:first-child{ margin-top:0; }
+#pv-app .snapshot-mini-row{ display:flex; justify-content:space-between; gap:6px; margin:10px 0; }
+#pv-app .snapshot-mini-row > div{ flex:1; text-align:center; background:#141210; border-radius:10px; padding:8px 4px; }
+#pv-app .snapshot-mini-row .smr-label{ display:block; font-size:9.5px; color:#6b6560; text-transform:uppercase; letter-spacing:.04em; margin-bottom:3px; }
+#pv-app .snapshot-mini-row .smr-val{ display:block; font-weight:800; font-size:13px; color:#F5F1EA; font-variant-numeric:tabular-nums; }
+#pv-app .snapshot-mini-row .smr-val.gold{ color:#FFB343; }
+
+#pv-app .snapshot-equation{ display:flex; align-items:center; justify-content:center; gap:8px; flex-wrap:wrap; margin:10px 0 16px; text-align:center; }
+#pv-app .snapshot-equation .eq-part{ background:#1c1a17; border:1px solid rgba(255,255,255,.14); border-radius:12px; padding:12px 10px; flex:1; min-width:82px; }
+#pv-app .snapshot-equation .eq-label{ display:block; font-size:9.5px; color:#9C9690; text-transform:uppercase; letter-spacing:.04em; margin-bottom:4px; }
+#pv-app .snapshot-equation .eq-val{ display:block; font-weight:800; font-size:14px; color:#F5F1EA; }
+#pv-app .snapshot-equation .eq-val.gold{ color:#FFB343; }
+#pv-app .snapshot-equation .eq-op{ font-size:18px; color:#6b6560; font-weight:700; }
+
+#pv-app .expandable{ border:1px solid rgba(255,255,255,.14); border-radius:14px; margin-bottom:10px; overflow:hidden; }
+#pv-app .expandable-head{ padding:12px 14px; display:flex; justify-content:space-between; align-items:center; cursor:pointer; font-size:13px; font-weight:600; color:#F5F1EA; background:#1c1a17; }
+#pv-app .expandable-head .exp-arrow{ color:#6b6560; transition:transform .15s ease; }
+#pv-app .expandable.open .expandable-head .exp-arrow{ transform:rotate(90deg); }
+#pv-app .expandable-body{ display:none; padding:2px 14px 12px; background:#1c1a17; }
+#pv-app .expandable.open .expandable-body{ display:block; }
+#pv-app .breakdown-line{ display:flex; justify-content:space-between; font-size:12px; padding:6px 0; border-top:1px solid rgba(255,255,255,.1); color:#9C9690; }
+#pv-app .breakdown-line:first-child{ border-top:none; }
+#pv-app .breakdown-line b{ color:#F5F1EA; font-weight:700; }
+#pv-app .txn-row{ display:flex; justify-content:space-between; font-size:12px; padding:7px 0; border-top:1px solid rgba(255,255,255,.1); }
+#pv-app .txn-row:first-child{ border-top:none; }
+#pv-app .txn-label{ color:#F5F1EA; }
+#pv-app .txn-date{ display:block; font-size:10.5px; color:#6b6560; margin-top:1px; }
+#pv-app .txn-amt{ color:#F5F1EA; font-weight:600; font-variant-numeric:tabular-nums; }
+#pv-app .prototype-tag{ font-size:9.5px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:#e8907c; background:rgba(224,101,79,.1); border:1px solid rgba(224,101,79,.28); border-radius:100px; padding:3px 8px; display:inline-block; margin-bottom:10px; }
+#pv-app .limitation-note{ font-size:11px; color:#6b6560; line-height:1.5; margin:14px 0 4px; padding-top:12px; border-top:1px solid rgba(255,255,255,.1); }
+
+#pv-app .email-mock{ background:#f4f2ee; margin:0 -20px -20px; padding:0; flex:1; display:flex; flex-direction:column; color:#2a2620; }
+#pv-app .email-mock-topbar{ background:#fff; border-bottom:1px solid #e2ded4; padding:12px 16px; font-size:11px; color:#8a8477; }
+#pv-app .email-mock-body{ padding:18px 16px; flex:1; }
+#pv-app .email-mock-from{ font-size:11.5px; color:#8a8477; margin-bottom:4px; }
+#pv-app .email-mock-subject{ font-weight:800; font-size:15px; color:#1c1a17; margin-bottom:14px; }
+#pv-app .email-mock-greeting{ font-size:13px; color:#2a2620; line-height:1.6; margin-bottom:14px; }
+#pv-app .email-mock-btn{ display:block; width:100%; text-align:center; background:#1c1a17; color:#fff; font-weight:700; font-size:14px; padding:14px; border-radius:10px; border:none; cursor:pointer; margin-bottom:14px; }
+#pv-app .email-mock-foot{ font-size:10.5px; color:#a39c8c; line-height:1.5; }
+
+/* The prototype's screens are laid out for a 375px device while its frame renders
+   at 300px, so at 1:1 the content sits 25% too large for the frame and 13 of its
+   18 screens overflow. The phone is therefore laid out at its true 375px width and
+   scaled to 0.8: the same 300 x 649.6 footprint on the page, with the content in
+   correct proportion. Nothing inside the prototype is restyled — every internal
+   dimension keeps its designed ratio, and genuinely long screens (agreement,
+   account, reports) still scroll inside #screen-body, as Jeff designed. */
+#pv-app{width:300px;height:649.6px;}
+#pv-app .phone{width:375px;transform:scale(0.8);transform-origin:top left;}
