@@ -1288,6 +1288,34 @@ footer{display:flex;align-items:center;justify-content:space-between;gap:16px;pa
   .hero-wordmark,.hero-parent,.hero-badge,#hero-h1,.hero-sub,.hero-disclaimer,.phone-wrap,.cta-btn{animation:none !important;opacity:1 !important;transform:none !important;}
   .reveal{opacity:1 !important;transform:none !important;}
 }
+
+/* ===== Redesign draft: elements brought in from the Sarf App Figma (Frame 4 landing) ===== */
+.step-mini{margin-top:18px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 14px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text-secondary);}
+.step-mini-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0;}
+.step-mini-row + .step-mini-row{border-top:1px solid var(--border);}
+.step-mini-row b{color:var(--text-primary);font-weight:700;}
+.step-mini-big{font-size:22px;font-weight:700;color:var(--gold-light);}
+.step-ok{display:inline-flex;align-items:center;gap:6px;color:#4ade80;font-size:12px;font-weight:600;}
+.light .step-ok{color:#15803d;}
+.step-ok svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;}
+.calc-sec{padding:80px 40px;background:linear-gradient(180deg,var(--bg-card) 0%,var(--bg-deep) 100%);}
+.calc-inner{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;}
+.calc-copy .sec-heading{text-align:left;}
+.calc-copy p{font-size:15px;color:var(--text-muted);line-height:1.7;max-width:30rem;font-family:'DM Sans',sans-serif;}
+.calc-card{border-radius:var(--radius-lg);padding:28px;background:rgba(255,255,255,0.025);border:1px solid var(--gold-border);backdrop-filter:blur(12px);font-family:'DM Sans',sans-serif;}
+.light .calc-card{background:rgba(255,255,255,0.8);}
+.calc-slider{margin-bottom:22px;}
+.calc-top{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;color:var(--text-secondary);margin-bottom:10px;}
+.calc-top b{font-size:20px;color:var(--text-primary);}
+.calc-card input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:3px;background:var(--surface-2);outline:none;}
+.calc-card input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--gold);border:3px solid var(--bg-deep);box-shadow:0 0 0 1px var(--gold),0 0 12px var(--gold-glow-strong);cursor:pointer;}
+.calc-card input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--gold);border:3px solid var(--bg-deep);cursor:pointer;}
+.calc-line{display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid var(--border);font-size:14px;color:var(--text-secondary);}
+.calc-line span:last-child{color:var(--text-primary);font-weight:600;}
+.calc-line.total{font-size:16px;}
+.calc-line.total span:last-child{font-size:24px;color:var(--gold-light);font-weight:700;}
+.calc-note{font-size:12px;color:var(--text-muted);margin-top:10px;}
+@media(max-width:860px){.calc-inner{grid-template-columns:1fr;gap:28px;}.calc-sec{padding:64px 20px;}}
 </style>
 </head>
 <body>
@@ -1524,6 +1552,31 @@ footer{display:flex;align-items:center;justify-content:space-between;gap:16px;pa
 </section>
 
 <!-- WHY SARF -->
+<!-- CALCULATOR (from the Sarf App Figma, "Show your potential") -->
+<section class="calc-sec" id="calculator">
+  <div class="calc-inner">
+    <div class="calc-copy">
+      <div class="sec-badge">Calculator</div>
+      <h2 class="sec-heading reveal">See what you would <span class="gold-word">receive.</span></h2>
+      <p>Move the sliders to combine earned wages with a 0% bridge loan. Your total access is capped at $1,500, and the bridge loan at $700.</p>
+    </div>
+    <div class="calc-card reveal">
+      <div class="calc-slider">
+        <div class="calc-top"><label for="calc-earned">Earned wages</label><b id="calc-earned-v">$250</b></div>
+        <input type="range" id="calc-earned" min="0" max="800" step="10" value="250">
+      </div>
+      <div class="calc-slider">
+        <div class="calc-top"><label for="calc-bridge">0% bridge loan</label><b id="calc-bridge-v">$400</b></div>
+        <input type="range" id="calc-bridge" min="0" max="700" step="10" value="400">
+      </div>
+      <div class="calc-line"><span>Total access</span><span id="calc-total">$650.00</span></div>
+      <div class="calc-line"><span>Financial Assessment fee (first loan)</span><span id="calc-fee">&minus;$10.00</span></div>
+      <div class="calc-line total"><span>You receive</span><span id="calc-receive">$640.00</span></div>
+      <p class="calc-note">Illustrative example. Your first assessment is $10; later assessments are $20, or $35 when you request $700 or more. Amounts are subject to eligibility.</p>
+    </div>
+  </div>
+</section>
+
 <section class="why-sec" id="why-sarf">
   <div class="why-inner">
     <div class="sec-badge">Why Sarf</div>
@@ -1542,16 +1595,19 @@ footer{display:flex;align-items:center;justify-content:space-between;gap:16px;pa
         <span class="feat-tag">Step 01</span>
         <div class="feat-t">Connect your payroll</div>
         <div class="feat-d">Link your employer through our payroll integration. We verify your income, not your credit score. It takes about 60 seconds.</div>
+        <div class="step-mini" aria-hidden="true"><div class="step-mini-row"><span>Employer connected</span><span class="step-ok"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Verified</span></div><div class="step-mini-row"><span>Payroll verified</span><span class="step-ok"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Verified</span></div><div class="step-mini-row"><span>Income</span><span class="step-ok"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Verified</span></div></div>
       </div>
       <div class="feat reveal">
         <span class="feat-tag">Step 02</span>
         <div class="feat-t">Get up to $1,500 at 0%</div>
         <div class="feat-d">Access up to $700 as a 0% bridge loan, plus your earned wages, up to $1,500 in total. No interest and no origination fee. Your assessment fee is shown clearly before you continue.</div>
+        <div class="step-mini" aria-hidden="true"><div class="step-mini-row"><span>Available now</span><span class="step-mini-big">$650</span></div><div class="step-mini-row"><span>Earned wages</span><b>$250</b></div><div class="step-mini-row"><span>0% bridge loan</span><b>$400</b></div></div>
       </div>
       <div class="feat reveal">
         <span class="feat-tag">Step 03</span>
         <div class="feat-t">Repay automatically</div>
         <div class="feat-d">Your earned-wage access is deducted from your next paycheck. Any bridge loan is divided into three automatic payments beginning with the following paycheck.</div>
+        <div class="step-mini" aria-hidden="true"><div class="step-mini-row"><span>Next paycheck · Earned wages</span><b>$250.00</b></div><div class="step-mini-row"><span>Following paycheck · Bridge 1 of 3</span><b>$133.33</b></div><div class="step-mini-row"><span>Then two more paychecks</span><b>$133.33, $133.34</b></div></div>
       </div>
     </div>
   </div>
@@ -4311,6 +4367,26 @@ initCore();
 
 })();
 
+</script>
+
+<script>
+/* Calculator (redesign draft) */
+(function(){
+  var e=document.getElementById('calc-earned'), b=document.getElementById('calc-bridge');
+  if(!e||!b) return;
+  function money(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+  function calc(src){
+    var ev=+e.value, bv=+b.value;
+    if(ev+bv>1500){ if(src===e){bv=1500-ev;b.value=bv;} else {ev=1500-bv;e.value=ev;} }
+    var total=ev+bv, fee=total>0?10:0;
+    document.getElementById('calc-earned-v').textContent='$'+ev.toLocaleString('en-US');
+    document.getElementById('calc-bridge-v').textContent='$'+bv.toLocaleString('en-US');
+    document.getElementById('calc-total').textContent=money(total);
+    document.getElementById('calc-fee').textContent='\u2212'+money(fee);
+    document.getElementById('calc-receive').textContent=money(Math.max(total-fee,0));
+  }
+  e.addEventListener('input',function(){calc(e);}); b.addEventListener('input',function(){calc(b);}); calc(e);
+})();
 </script>
 </body>
 </html>
