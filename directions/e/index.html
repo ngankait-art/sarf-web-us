@@ -152,6 +152,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:4px;bac
 .demo-row{display:grid;grid-template-columns:1fr auto;gap:72px;align-items:center}
 .demo-cap{display:none}
 .demo-sec.is-pinned{padding:0}
+.demo-sec.is-sliding{overflow-x:clip}.is-sliding .demo-stage{transform-origin:50% 30%;will-change:transform,opacity}.is-sliding .demo-copy{will-change:transform,opacity}
 .is-pinned .demo-stick{position:sticky;top:var(--navh,66px);height:calc(100vh - var(--navh,66px));overflow:hidden}
 .is-pinned .demo-row{display:block;height:100%;position:relative;max-width:none;padding:0}
 .is-pinned .demo-copy{position:absolute;top:50%;left:max(40px,calc((100% - 1280px)/2 + 40px));width:min(540px,40%);transform:translateY(-50%);will-change:transform,opacity}
