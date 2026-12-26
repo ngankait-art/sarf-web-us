@@ -730,7 +730,7 @@ const SCREENS = {
   congrats:(p)=> {
     const m = money();
     const net = m.received;
-    const first = (STATE.fullName || 'Priya Shah').split(' ')[0];
+    const first = (STATE.fullName || 'Sarf Member').split(' ')[0];
     const combo = isCombo();
     return `
     <div class="centered">
@@ -743,7 +743,7 @@ const SCREENS = {
       <div class="vcard-top"><span class="vcard-logo">SARF</span><div class="vcard-chip"></div></div>
       <div class="vcard-num" id="vcard-num">•••• •••• •••• 4471</div>
       <div class="vcard-bottom">
-        <div>Card holder<b>${(STATE.fullName || 'Priya Shah').toUpperCase()}</b></div>
+        <div>Card holder<b>${(STATE.fullName || 'Sarf Member').toUpperCase()}</b></div>
         <div>Expires<b id="vcard-exp">••/••</b></div>
         <div>CVV<b id="vcard-cvv">•••</b></div>
       </div>
@@ -1327,8 +1327,8 @@ function initCore(){
    straight into a dashboard scenario sees the same name a live application
    would fall back to. Flagged in the delivered assumptions list.
 ------------------------------------------------------------------------- */
-const DEMO_FIRST = 'Priya', DEMO_LAST = 'Shah';
-const DEMO_EMAIL = 'priya.shah@gmail.com';
+const DEMO_FIRST = 'Sarf', DEMO_LAST = 'Member';
+const DEMO_EMAIL = 'member@example.com';
 const DEMO_PHONE = '(555) 214-7788';
 const DEMO_EMPLOYER = 'Meridian Logistics Group';
 const DEMO_BANK_LABEL = 'Chase •••• 4821';
